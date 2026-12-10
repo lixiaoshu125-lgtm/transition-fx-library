@@ -105,7 +105,7 @@
    "a",
    "b"
   ],
-  "filter": "[0:v]scale=w='trunc(320*(1+2*pow(clip((t-2.1)/0.4,0,1),2)))*2':h=-2:eval=frame,crop=640:360,tpad=stop_mode=clone:stop_duration=2.1[A];[1:v]setpts=PTS+2.1/TB,scale=w='trunc(320*(0.3+0.7*(1-pow(1-clip((t-2.1)/0.4,0,1),2))))*2':h=-2:eval=frame,format=yuva420p,fade=t=in:st=2.1:d=0.2:alpha=1[B];[A][B]overlay=x='(W-w)/2':y='(H-h)/2':eof_action=pass[out]"
+  "filter": "[0:v]scale=w='trunc(320*(1+2*pow(clip((t-2.1)/0.4,0,1),2)))*2':h=-2:eval=frame,setsar=1,tpad=stop_mode=clone:stop_duration=2.1[A0];color=c=black:s=640x360:r=24:d=4.6[bg];[bg][A0]overlay=x='(W-w)/2':y='(H-h)/2':shortest=1[A];[1:v]setpts=PTS+2.1/TB,scale=w='trunc(320*(0.3+0.7*(1-pow(1-clip((t-2.1)/0.4,0,1),2))))*2':h=-2:eval=frame,format=yuva420p,fade=t=in:st=2.1:d=0.2:alpha=1[B];[A][B]overlay=x='(W-w)/2':y='(H-h)/2':eof_action=pass[out]"
  },
  "tf-blur-transition": {
   "in": [
@@ -222,5 +222,225 @@
   ],
   "mode": "seq",
   "filter": "[0:v]vignette=angle=PI/3.5[out]"
+ },
+ "tf-cover": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=coverleft:duration=0.5:offset=2.0[out]"
+ },
+ "tf-barn-door": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=vertopen:duration=0.6:offset=1.9[out]"
+ },
+ "tf-clock-wipe": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=radial:duration=0.7:offset=1.8[out]"
+ },
+ "tf-pixelize": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=pixelize:duration=0.7:offset=1.8[out]"
+ },
+ "tf-slice-wipe": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=hlslice:duration=0.6:offset=1.9[out]"
+ },
+ "tf-squeeze": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=squeezeh:duration=0.5:offset=2.0[out]"
+ },
+ "tf-wind": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=hlwind:duration=0.7:offset=1.8[out]"
+ },
+ "tf-fade-grays": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=fadegrays:duration=0.8:offset=1.7[out]"
+ },
+ "tf-spin-post": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]concat=n=2:v=1:a=0,scale=1408:792,rotate=a='3*(lt(t,2.5)*pow(clip((t-2.1)/0.4,0,1),2)-gte(t,2.5)*pow(1-clip((t-2.5)/0.4,0,1),2))':c=black,scale=w='trunc(320*(1+1.2*min(1,5*(lt(t,2.5)*pow(clip((t-2.1)/0.4,0,1),2)+gte(t,2.5)*pow(1-clip((t-2.5)/0.4,0,1),2)))))*2':h=-2:eval=frame,setsar=1[s];color=c=black:s=640x360:r=24:d=5[bg];[bg][s]overlay=x='(W-w)/2':y='(H-h)/2':shortest=1,gblur=sigma=10:enable='between(t,2.2,2.8)'[out]"
+ },
+ "tf-rapid-cuts": {
+  "in": [
+   "a",
+   "b",
+   "brain",
+   "room",
+   "bun1",
+   "talk1"
+  ],
+  "filter": "[0:v]trim=0.4:0.75,setpts=PTS-STARTPTS[c0];[1:v]trim=0.4:0.75,setpts=PTS-STARTPTS[c1];[2:v]trim=0.4:0.75,setpts=PTS-STARTPTS[c2];[3:v]trim=0.4:0.75,setpts=PTS-STARTPTS[c3];[4:v]trim=0.4:0.75,setpts=PTS-STARTPTS[c4];[5:v]trim=0.4:0.75,setpts=PTS-STARTPTS[c5];[0:v]trim=1:2,setpts=PTS-STARTPTS[h];[h][c1][c2][c3][c4][c5][c0]concat=n=7:v=1:a=0[out]"
+ },
+ "tf-cut-on-action": {
+  "in": [
+   "walk"
+  ],
+  "filter": "[0:v]split[p][q];[p]trim=0:2,setpts=PTS-STARTPTS[x];[q]trim=2:4,setpts=PTS-STARTPTS,crop=320:180:60:10,scale=640:360,setsar=1[y];[x][y]concat=n=2:v=1:a=0[out]"
+ },
+ "tf-cross-cutting": {
+  "in": [
+   "talk",
+   "bun1"
+  ],
+  "filter": "[0:v]split[p][q];[1:v]split[r][s];[p]trim=0:1.2,setpts=PTS-STARTPTS[a1];[r]trim=0:1.2,setpts=PTS-STARTPTS[b1];[q]trim=1.2:2.4,setpts=PTS-STARTPTS[a2];[s]trim=1.2:2.4,setpts=PTS-STARTPTS[b2];[a1][b1][a2][b2]concat=n=4:v=1:a=0[out]"
+ },
+ "fx-reverse": {
+  "in": [
+   "walk"
+  ],
+  "filter": "[0:v]trim=0:2,setpts=PTS-STARTPTS,split[p][q];[q]reverse[r];[p][r]concat=n=2:v=1:a=0[out]",
+  "deco": "[out]drawtext=fontfile=FONT:text='正放':x=12:y=12:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=6:enable='lt(t,2)',drawtext=fontfile=FONT:text='倒放':x=12:y=12:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=6:enable='gte(t,2)'[final]"
+ },
+ "fx-echo-trails": {
+  "in": [
+   "room"
+  ],
+  "mode": "split",
+  "filter": "[0:v]tmix=frames=16[out]"
+ },
+ "fx-strobe": {
+  "in": [
+   "b"
+  ],
+  "filter": "[0:v]drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:enable='between(t,0.8,1.8)*lt(mod(t,0.1667),0.0834)'[out]"
+ },
+ "fx-low-fps": {
+  "in": [
+   "room"
+  ],
+  "mode": "seq",
+  "filter": "[0:v]fps=6,fps=24[out]"
+ },
+ "fx-bw": {
+  "in": [
+   "a"
+  ],
+  "mode": "split",
+  "filter": "[0:v]hue=s=0,eq=contrast=1.15[out]"
+ },
+ "fx-color-splash": {
+  "in": [
+   "a"
+  ],
+  "mode": "seq",
+  "filter": "[0:v]colorhold=color=0x1F7FC0:similarity=0.32:blend=0.15[out]"
+ },
+ "fx-invert-flash": {
+  "in": [
+   "b"
+  ],
+  "filter": "[0:v]negate=enable='lt(mod(t,1),0.13)'[out]"
+ },
+ "fx-mirror": {
+  "in": [
+   "b"
+  ],
+  "filter": "[0:v]crop=iw/2:ih:0:0,split[l][r];[r]hflip[rr];[l][rr]hstack=inputs=2[out]"
+ },
+ "fx-blur-bg-fill": {
+  "in": [
+   "a"
+  ],
+  "filter": "[0:v]split[bg][fg];[bg]crop=202:360,boxblur=12:2,eq=brightness=-0.08[b];[fg]scale=202:-2[f];[b][f]overlay=x=0:y=(H-h)/2,pad=640:360:(ow-iw)/2:0:color=0x16181D[out]"
+ },
+ "fx-letterbox": {
+  "in": [
+   "a"
+  ],
+  "mode": "seq",
+  "filter": "[0:v]drawbox=x=0:y=0:w=iw:h=44:color=black:t=fill,drawbox=x=0:y=ih-44:w=iw:h=44:color=black:t=fill[out]"
+ },
+ "fx-spotlight": {
+  "in": [
+   "a"
+  ],
+  "filter": "[0:v]split[m][s];[m]eq=brightness=-0.3:saturation=0.45:enable='gte(t,0.8)'[d];[s]crop=170:230:365:25[c];[d][c]overlay=x=365:y=25:enable='gte(t,0.8)'[out]"
+ },
+ "fx-censor-blur": {
+  "in": [
+   "a"
+  ],
+  "filter": "[0:v]split[m][s];[s]crop=110:110:395:30,scale=10:10,scale=110:110:flags=neighbor[c];[m][c]overlay=x=395:y=30[out]"
+ },
+ "fx-progress-bar": {
+  "in": [
+   "talk1"
+  ],
+  "filter": "color=c=0xB6FF3B:s=640x7:r=24:d=2.5[bar];[0:v][bar]overlay=x='-W+W*t/2.5':y=H-7:shortest=1[out]"
+ },
+ "fx-lens-flare": {
+  "in": [
+   "a"
+  ],
+  "filter": "gradients=s=1280x720:type=radial:c0=0xFFE9B0:c1=0x4A2600:c2=0x000000:n=3:x0=640:y0=360:x1=900:y1=360:speed=0.00001:r=24:d=2.5,crop=640:360:x='430-140*t':y=250,format=gbrp[fl];[0:v]format=gbrp[c];[c][fl]blend=all_mode=screen:shortest=1,format=yuv420p[out]"
+ },
+ "fx-vhs": {
+  "in": [
+   "room"
+  ],
+  "mode": "split",
+  "crf": 30,
+  "filter": "[0:v]rgbashift=rh=7:bh=-7,noise=alls=22:allf=t,eq=saturation=1.4:contrast=0.92,gblur=sigma=1.1,drawgrid=w=iw:h=4:t=1:color=black@0.45[out]"
+ },
+ "fx-old-film": {
+  "in": [
+   "room"
+  ],
+  "mode": "split",
+  "crf": 30,
+  "filter": "[0:v]colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131,noise=alls=28:allf=t+u,vignette=angle=PI/4,eq=brightness='0.05*sin(2*PI*t*11)':eval=frame,fps=16,fps=24[out]"
+ },
+ "fx-double-exposure": {
+  "in": [
+   "talk1",
+   "b"
+  ],
+  "filter": "[1:v]hue=s=0,eq=contrast=1.7:brightness=0.08,format=gbrp[b];[0:v]eq=brightness=-0.12,format=gbrp[a];[a][b]blend=all_mode=screen:all_opacity=0.9,format=yuv420p[out]"
+ },
+ "fx-fisheye": {
+  "in": [
+   "a"
+  ],
+  "mode": "seq",
+  "filter": "[0:v]lenscorrection=k1=0.35:k2=0.1,crop=524:296,scale=640:360,setsar=1[out]"
+ },
+ "fx-tilt-shift": {
+  "in": [
+   "b"
+  ],
+  "mode": "seq",
+  "filter": "[0:v]split=3[m][t][b];[t]crop=640:120:0:0,boxblur=11[tt];[b]crop=640:120:0:240,boxblur=11[bb];[m][tt]overlay=x=0:y=0[x];[x][bb]overlay=x=0:y=240,eq=saturation=1.4:contrast=1.08[out]"
+ },
+ "fx-zoom-pulse": {
+  "in": [
+   "b"
+  ],
+  "filter": "[0:v]scale=w='trunc(320*(1+0.09*pow(1-mod(t,0.5)/0.5,3)))*2':h=-2:eval=frame,crop=640:360[out]"
  }
 }

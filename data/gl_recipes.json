@@ -1,0 +1,13 @@
+{
+ "_说明": "gl-transitions 的预览配方：卡号 → 着色器名（tools/gl/<名字>.glsl）、转场时长、要改的参数。tools/render_gl.py 用本机 Chrome 的 WebGL 渲。素材固定用 a（桥上两人）→ b（城市远景）。",
+ "tf-cube": {"glsl": "Cube", "duration": 1.0},
+ "tf-swap": {"glsl": "Swap", "duration": 1.0},
+ "tf-doorway": {"glsl": "Doorway", "duration": 1.0},
+ "tf-cross-warp": {"glsl": "CrossWarp", "duration": 0.8},
+ "tf-morph-dissolve": {"glsl": "Morph", "duration": 0.9},
+ "tf-window-slices": {"glsl": "WindowSlices", "duration": 0.9},
+ "tf-noise-dissolve": {"glsl": "PerlinDissolve", "duration": 1.0},
+ "tf-burn": {"glsl": "BurnThrough", "duration": 1.0},
+ "tf-ripple": {"glsl": "Ripple", "duration": 1.0},
+ "tf-water-drop": {"glsl": "WaterDrop", "duration": 1.0}
+}

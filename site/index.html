@@ -123,7 +123,7 @@ function refLink(id,why){const r=refBy[id];return r?`<div class="src">→ <a hre
 function open(id){
  const e=L.find(x=>x.id===id);if(!e)return;const h=e.how||{};let how='';
  if(h.ffmpeg){const f=h.ffmpeg;how+=`<div class="how"><div class="h">ffmpeg${f.tested?'<small>✓ 这段在本机跑通，左边预览就是它渲的</small>':''}</div>${f.xfade?`<div>xfade 转场名：<b>${esc(f.xfade)}</b></div>`:''}${f.filter?code('ffmpeg '+f.inputs.map(n=>'-i '+n+'.mp4').join(' ')+' -filter_complex "'+f.filter+'" -map "[out]" out.mp4'):''}${f.note?`<div>${esc(f.note)}</div>`:''}</div>`}
- if(h.gl)how+=`<div class="how"><div class="h">gl-transitions</div>转场名：<b>${h.gl.map(esc).join('、')}</b>　<a href="https://gl-transitions.com/" target="_blank" rel="noopener">去官网看预览</a><div class="note">名字核过仓库里有，本机没渲过。</div></div>`;
+ if(h.gl)how+=`<div class="how"><div class="h">gl-transitions</div>转场名：<b>${h.gl.map(esc).join('、')}</b>　<a href="https://gl-transitions.com/" target="_blank" rel="noopener">去官网看预览</a><div class="note">${h.gl_tested?'✓ 左边预览就是用 '+esc(h.gl_tested)+' 这个着色器在本机浏览器里渲的（tools/render_gl.py）。':'名字核过仓库里有，本机没渲过。'}${h.gl_note?' '+esc(h.gl_note):''}</div></div>`;
  if(h.remotion)how+=`<div class="how"><div class="h">Remotion</div>${esc(h.remotion)}</div>`;
  if(h.hyperframes)how+=`<div class="how"><div class="h">HyperFrames 零件（到视频风格图鉴看）</div>${h.hyperframes.map(i=>refLink(i)).join('')}</div>`;
  if(h.editor)how+=`<div class="how"><div class="h">剪辑软件里（剪映 / PR）</div>${esc(h.editor)}</div>`;
@@ -137,6 +137,7 @@ function open(id){
  ${e.see_also.length?`<h4>别的库里相关的</h4>${e.see_also.map(s=>refLink(s.id,s.why)).join('')}`:''}
  ${e.related.length?`<h4>本库里相近的</h4><div class="f">${e.related.map(i=>{const r=L.find(x=>x.id===i);return r?`<span data-go="${i}">${esc(r.name_cn)}</span>`:''}).join('')}</div>`:''}
  ${e.user_notes.length?`<h4>用户意见</h4>${e.user_notes.map(n=>`<div class="src">${esc(n)}</div>`).join('')}`:''}
+ ${(e.read_more||[]).length?`<h4>想多了解这个手法（英文文章）</h4>${e.read_more.map(a=>`<div class="src">${esc(a.site)}：<a href="${a.url}" target="_blank" rel="noopener">${esc(a.title)}</a></div>`).join('')}`:''}
  <h4>出处和许可证</h4>${e.sources.map(s=>{const x=srcBy[s.key]||{};return `<div class="src"><b>${esc(x.name||s.key)}</b>${x.url?` <a href="${x.url}" target="_blank" rel="noopener">链接</a>`:''}：${esc(x.license||'')}</div>`}).join('')}`;
  document.getElementById('dlg').classList.add('on');document.getElementById('dlg').scrollTop=0;if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
 function close(){document.getElementById('dlg').classList.remove('on');document.getElementById('box').innerHTML='';history.replaceState(null,'',location.pathname)}

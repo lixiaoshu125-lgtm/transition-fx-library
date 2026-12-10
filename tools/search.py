@@ -49,6 +49,24 @@ def search(words=(), kind=None, type_=None, genre=None, mood=None, position=None
     return out[:limit]
 
 
+def get(id):
+    k = id.strip().lower()
+    for e in lib():
+        if k in (e["id"].lower(), e["name_cn"].lower(), e["name_en"].lower()) or k in [a.lower() for a in e.get("aliases") or []]:
+            return {**e, "看预览": f"{BOARD}#{e['id']}"}
+    return {"错误": f"没有这条：{id}。用 search_fx 搜一下。"}
+
+
+def find(query="", kind=None, type=None, genre=None, mood=None, position=None, way=None, limit=20):
+    r = [brief(e) for e in search(query.split(), kind, type, genre, mood, position, way, limit)]
+    return {"共找到": len(r), "列出": r, "下一步": "挑中后用 get_fx(id) 取全文（含跑通的 ffmpeg 配方）；给用户挑时发「看预览」链接（要先开看板 python -I -X utf8 tools/serve.py）。默认硬切，花哨的一条片子两三次以内。"}
+
+
+def find_refs(query=""):
+    r = [x for x in refs() if query.lower() in json.dumps(x, ensure_ascii=False).lower()]
+    return {"共找到": len(r), "列出": r[:60]}
+
+
 def facets():
     L = lib()
     c = lambda key: dict(Counter(x for e in L for x in (e.get(key) if isinstance(e.get(key), list) else [e.get(key)])))
@@ -65,7 +83,7 @@ def main():
     a = ap.parse_args()
     if a.facets: res = facets()
     elif a.get:
-        res = next((e for e in lib() if e["id"] == a.get), None) or {"错误": f"没有卡号 {a.get}"}
+        res = get(a.get)
     elif a.refs is not None:
         res = [r for r in refs() if a.refs.lower() in json.dumps(r, ensure_ascii=False).lower()]
     else:

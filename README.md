@@ -2,7 +2,7 @@
 
 给 AI 做片（剪辑、包装那一步）时查，也给人看着学剪辑。每条不只是名字，而是：长什么样（几秒预览）、什么时候用、什么时候别用、新手翻车点、怎么做出来（ffmpeg 命令 / gl-transitions / Remotion / HyperFrames / 剪映和 PR 里在哪 / 提示词）、出处和许可证。
 
-现在 32 条（第一批）：转场 20、特效 12，按宣传广告片、产品发布片、数字人口播最常用的挑（2026-12-09 用户说不做之前那种简单科普片了，「科普竖屏」只留作可选标签）。另有 88 条指向别的库的引用（运镜库的转场式运镜、风格图鉴的 HyperFrames 转场零件），不重复抄。
+现在 74 条（两批）：转场 42、特效 32，按宣传广告片、产品发布片、数字人口播最常用的挑（2026-12-09 用户说不做之前那种简单科普片了，「科普竖屏」只留作可选标签）。另有 88 条指向别的库的引用（运镜库的转场式运镜、风格图鉴的 HyperFrames 转场零件），不重复抄。
 
 只在本机，没有 GitHub 仓库，没有在线版。做到哪、哪些没核实，看 `进度.md`。
 
@@ -36,6 +36,11 @@ python -I -X utf8 tools/serve.py
 3. 别的库里已经有的，不写条目，在 `data/refs.json` 加一行引用。
 4. 来源许可证不清楚的不收，原因记进 `data/sources.json` 的「不收」。
 5. `python -I -X utf8 tools/build.py`，「问题 0 条」后提交。
+
+## 另外几样
+- gl-transitions 的预览：`tools/gl/*.glsl`（原样下载的着色器，文件头留着作者和许可证）+ `data/gl_recipes.json`，用 `python -X utf8 tools/render_gl.py` 在本机 Chrome 里逐帧渲（要装 playwright）。
+- 手法的讲解文章链接在 `data/articles.json`，build 时挂到条目的 `read_more`。
+- MCP 插件 `mcp/server.py`（search_fx、get_fx、search_refs、list_facets），试跑通过，**还没注册**，注册命令在文件头。
 
 ## 许可
 - 预览片里的画面来自 Tears of Steel 和 Big Buck Bunny，(CC) Blender Foundation，CC BY 3.0。

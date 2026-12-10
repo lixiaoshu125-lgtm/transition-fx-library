@@ -69,3 +69,5 @@
 ## build 自动加的字段
 - `ways`：怎么做出来的几种路子（ffmpeg 命令 / 代码框架零件 / 剪辑软件里做 / 提示词交给视频模型），看板和命令行按它筛。
 - `preview.video`、`preview.poster`、`how.ffmpeg.filter`、`how.ffmpeg.inputs`、`how.ffmpeg.tested`、`src_file`。
+- `how.gl_tested`：这条的预览是用哪个 gl-transitions 着色器渲的（来自 `data/gl_recipes.json`：`{卡号: {glsl, duration}}`，渲染脚本 `tools/render_gl.py`）。条目自己写 `how.gl`（文件名列表）和 `how.gl_note`（怎么用）。
+- `read_more`：讲这个手法的文章 `[{site, title, url}]`，来自 `data/articles.json`。

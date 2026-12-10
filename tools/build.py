@@ -28,6 +28,7 @@ def load(name, default):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     recipes, notes, refs, sources = load("recipes.json", {}), load("user_notes.json", {}), load("refs.json", []), load("sources.json", {})
+    glrec, articles = load("gl_recipes.json", {}), load("articles.json", {})
     src_keys = {s["key"] for s in sources.get("收", [])}
     items, seen, problems = [], {}, []
     for f in sorted((ROOT / "data" / "entries").glob("*.json")):
@@ -58,6 +59,10 @@ def main():
             if r and r.get("export", True):
                 ff = how.setdefault("ffmpeg", {})
                 ff["filter"] = r["filter"]; ff["inputs"] = r["in"]; ff["tested"] = True
+            # gl-transitions 的预览是用本机 Chrome 的 WebGL 渲的（tools/render_gl.py）
+            if i in glrec:
+                how["gl_tested"] = glrec[i]["glsl"]
+            e["read_more"] = articles.get(i, [])
             # 预览
             if (ROOT / "site" / "media" / f"{i}.mp4").is_file():
                 e["preview"] = {"video": f"media/{i}.mp4", "poster": f"media/{i}.jpg", **(e.get("preview") or {})}

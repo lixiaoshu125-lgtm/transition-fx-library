@@ -939,7 +939,7 @@
   "pitfalls": "ffmpeg 自带的 xfade=zoomin 中间会糊成一片纯色，观感差，配方里是自己用 scale + overlay 写的。放大的中心点最好对着画面里真有东西的位置。旧画面放大到 3 倍会很糊，本来就该配径向模糊盖住（配方里没加模糊）。",
   "how": {
    "ffmpeg": {
-    "note": "配方做法：A 用 scale（eval=frame）在最后 0.4 秒从 1 倍加速放到 3 倍再 crop 回原尺寸；B 延后到切点、从 0.3 倍减速长到 1 倍并淡入，overlay 在 A 的正中。把 2.1 和 0.4 换成自己的切点和时长。"
+    "note": "配方做法：A 用 scale（eval=frame）在最后 0.4 秒从 1 倍加速放到 3 倍，再 overlay 居中贴回原尺寸的底上（不用 crop，crop 对逐帧变大小的画面不会重新居中）；B 延后到切点、从 0.3 倍减速长到 1 倍并淡入，overlay 在 A 的正中。把 2.1 和 0.4 换成自己的切点和时长。"
    },
    "gl": [
     "CrossZoom",
@@ -1168,7 +1168,7 @@
   "pitfalls": "故障持续太久会让人以为视频真坏了。噪点多的那几帧码率会飙升，平台二次压缩后容易变成一片马赛克（本库这条预览就比别的大三倍）。",
   "how": {
    "ffmpeg": {
-    "note": "配方：xfade=hlslice（横条切片）做底，再用 rgbashift（红蓝各偏 14 像素）和 noise 只在切点前后 0.4 秒开启。"
+    "note": "配方：xfade=hlslice（竖条切片，从右往左换）做底，再用 rgbashift（红蓝各偏 14 像素）和 noise 只在切点前后 0.4 秒开启。"
    },
    "gl": [
     "GlitchMemories",

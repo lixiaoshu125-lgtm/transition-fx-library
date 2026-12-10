@@ -1,0 +1,1414 @@
+[
+ {
+  "id": "tf-cover",
+  "name_cn": "覆盖 / 揭开",
+  "name_en": "Cover / Reveal",
+  "aliases": [
+   "覆盖转场",
+   "揭开转场",
+   "盖住",
+   "叠层滑入",
+   "cover",
+   "reveal",
+   "stack slide"
+  ],
+  "kind": "转场",
+  "type": "推移与擦除",
+  "level": "基础",
+  "summary": "覆盖：新画面像一张卡片从右边滑进来，盖在旧画面上面，旧画面自己不动。揭开是反过来：旧画面这张卡片滑走，露出底下早就摆好的新画面。和「推移」的区别：推移是两个画面并排一起动，覆盖 / 揭开里只有一个画面在动，另一个钉在原地，所以有「叠了一层」的纵深感。预览：桥上两人原地不动，蓝灰色城市从右边滑进来盖住他们。",
+  "feel": "一页盖上一页，利落，有层次；比推移更稳，不晃。",
+  "use_when": "步骤、功能点逐个出现：「第一步……」盖上「第二步」。发布片里新产品界面盖到旧画面上。想要滑动的方向感、又不想整个画面都在晃时（推移会让两边画面都动，覆盖只动一边，竖屏上更稳）。揭开适合「拿开旧的、露出新的」：旧款滑走露出新款。",
+  "avoid_when": "前后内容不是递进关系时。实拍人物镜头之间别用，像翻幻灯片。同一条片子里覆盖和揭开、不同方向混着用会乱，一条片子定一个方向。",
+  "genres": [
+   "宣传广告",
+   "产品发布片",
+   "数字人口播"
+  ],
+  "mood": [
+   "轻快活泼",
+   "科技感"
+  ],
+  "position": [
+   "段内",
+   "段落切换"
+  ],
+  "duration": "0.3–0.5 秒（8–12 帧），要先快后慢。预览用的是 0.5 秒。",
+  "pitfalls": "匀速滑动显得呆，一定加缓动。滑进来的那张卡片边缘没有阴影时，两张图像平铺在一起，纵深感出不来；在剪辑软件里给上层加一点投影（约 20–30% 黑、模糊 20 像素以内）。竖屏上建议上下方向滑（像刷下一条），横向滑像横屏习惯。ffmpeg 的 xfade 没有阴影，配方就是平的。",
+  "how": {
+   "ffmpeg": {
+    "xfade": "coverleft（新画面从右向左盖上来）/ coverright / coverup / coverdown；揭开用 revealleft（旧画面向左滑走露出新画面）/ revealright / revealup / revealdown",
+    "note": "配方是 0.5 秒的 coverleft，offset=2.0 表示第一段 2.5 秒里在 2.0 秒处开始。要揭开把 transition 换成 revealleft。改时长改 duration，offset 要同时改成「第一段时长减 duration」。xfade 是匀速、没有阴影；要缓动看 xfade-easing。"
+   },
+   "remotion": "@remotion/transitions 的 slide() 是推移（两边一起动），没有只动一边的内置；自己在两个 <Sequence> 上，把后一个用 interpolate 做 translateX（从 100% 到 0），前一个不动，再加 boxShadow。",
+   "hyperframes": [
+    "hf-transitions-cover"
+   ],
+   "editor": "剪映 / CapCut：左侧 Transitions（转场）里有 slide 类（CapCut 资源页），覆盖式的具体哪一项没核实，找不到就用上层片段的位置关键帧（从画面外移入）自己做（位置未核实）。PR：视频过渡 > 滑动 > 推（Push）是推移；覆盖要把后一段放在上一轨，给「位置」打关键帧从右边移入（位置未核实）。"
+  },
+  "sound": "短「唰」，落点轻一下。揭开可以配反向一点的声音。",
+  "preview": {
+   "note": "预览是 coverleft：桥上两人不动，城市从右边盖上来。"
+  },
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "remotion"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-push",
+   "tf-wipe",
+   "tf-color-block-wipe"
+  ]
+ },
+ {
+  "id": "tf-barn-door",
+  "name_cn": "开门",
+  "name_en": "Barn door / Split wipe",
+  "aliases": [
+   "对开门",
+   "中间向两边展开",
+   "拉幕",
+   "双开",
+   "horizontal open",
+   "vertical open",
+   "barn doors"
+  ],
+  "kind": "转场",
+  "type": "推移与擦除",
+  "level": "基础",
+  "summary": "画面从中间一条线向两边打开，露出底下的新画面，像两扇门分开。反过来是新画面从两边向中间合拢。预览（vertopen）：从画面正中一条竖线向左右两边打开，露出城市远景，开口边缘是软的。",
+  "feel": "揭幕、亮相、「请看」。",
+  "use_when": "发布片里产品、标题、logo 亮相的那一下：旧画面像幕布向两边拉开，新画面在正中。竖屏里用上下开（vertopen）比左右开更自然，像打开一道门缝。数字人口播的开场：先是片名卡，两边拉开露出人。",
+  "avoid_when": "安静、抒情的内容。一条片子里开门和别的擦除混着用。新画面的主体不在正中时，打开的缝对不上主体，会很怪。",
+  "genres": [
+   "宣传广告",
+   "产品发布片",
+   "数字人口播"
+  ],
+  "mood": [
+   "轻快活泼",
+   "科技感"
+  ],
+  "position": [
+   "开头",
+   "段落切换",
+   "高潮"
+  ],
+  "duration": "0.4–0.8 秒（10–20 帧）；预览是 0.6 秒。",
+  "pitfalls": "ffmpeg 的开门是匀速的、软边的，太慢（超过 0.8 秒）就像一个形状奇怪的叠化；要像「门」得快，并在缝上压一条细亮线。开口位置固定在正中，新画面的主体也要在正中，偏了观众会觉得没对准。旧画面正中的字幕会被从中间吃掉，关键信息别放在正中。",
+  "how": {
+   "ffmpeg": {
+    "xfade": "horzopen（从中间向左右打开）/ horzclose（从左右向中间合拢）/ vertopen（从中间向上下打开）/ vertclose",
+    "note": "配方是 vertopen、0.6 秒、offset=1.9。抽帧看过：vertopen 是从中间竖线向左右打开；horzopen 试过一次，中间帧看着接近叠化、开口方向没看清。ffmpeg 这几个「开门」的边缘都是带渐变的软边，不是硬的门缝；要硬边、要门缝亮线，用蒙版或另外叠一条细白色矩形（本配方没做）。"
+   },
+   "remotion": "自己写：旧画面复制两份，一份用 clipPath 只留左半、translateX 向左移；另一份留右半向右移，底下放新画面。或用 interpolate 给两份分别打位移。",
+   "hyperframes": [
+    "hfpart-curtain-reveal"
+   ],
+   "editor": "剪映：转场里的「分割 / 开门」类（位置未核实）。PR：视频过渡 > 擦除 > 双侧平推门（Barn Doors）（位置未核实）。"
+  },
+  "sound": "沉一点的「唰——」两侧各一个，或幕布拉开的声音。",
+  "preview": {
+   "note": "预览是 horzopen：从中间向左右打开。"
+  },
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-wipe",
+   "tf-iris",
+   "tf-doorway"
+  ]
+ },
+ {
+  "id": "tf-clock-wipe",
+  "name_cn": "时钟擦除",
+  "name_en": "Clock wipe / Radial wipe",
+  "aliases": [
+   "径向擦除",
+   "钟表擦除",
+   "扇形擦除",
+   "转盘擦除",
+   "雷达扫描",
+   "radial wipe",
+   "sweep"
+  ],
+  "kind": "转场",
+  "type": "推移与擦除",
+  "level": "进阶",
+  "summary": "像钟表的指针从圆心转一圈，指针扫过的扇形露出新画面，转满一圈新画面铺满全屏。预览：桥上两人被一条从中心出发的扫线转着换成城市远景。",
+  "feel": "计时、倒数、进度；有点老派的科幻。",
+  "use_when": "和「时间」有关的内容：倒计时、截止日期、「24 小时内」、定时。发布片里时间线、进度（第 1 步到第 2 步）。数字人片里做「开场前的倒数」。",
+  "avoid_when": "和时间无关的普通切换，会显得为了花哨而转。竖屏里扇形从画面中心扫，上下两端要转很大的角度才能盖到，时长要给够。一条片子里别用两次以上。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "科技感",
+   "轻快活泼"
+  ],
+  "position": [
+   "段落切换",
+   "开头"
+  ],
+  "duration": "0.6–1 秒（15–24 帧）；预览是 0.7 秒。",
+  "pitfalls": "太快（不到 0.4 秒）看不出是个扇形，只觉得画面闪了一下。xfade 的 radial 固定从 12 点顺时针转，画面里有表盘、转盘时方向要对得上，对不上就别用。",
+  "how": {
+   "ffmpeg": {
+    "xfade": "radial",
+    "note": "配方是 0.7 秒的 radial，offset=1.8。抽帧看过：从 12 点方向开始、顺时针扫，扫线边缘是软的（带一段渐变），圆心固定在画面正中。要硬边、要圆心跟着主体、或带一根可见的指针，得用蒙版关键帧或 Remotion 的 clock-wipe。"
+   },
+   "remotion": "@remotion/transitions 的 clockWipe()（clock-wipe），width / height 参数要填成视频尺寸。",
+   "hyperframes": [
+    "hf-transitions-radial"
+   ],
+   "editor": "剪映：转场里的「时钟 / 圆形擦除」类（位置未核实）。PR：视频过渡 > 擦除 > 时钟式擦除（Radial Wipe）（位置未核实）。"
+  },
+  "sound": "滴答声或钟表走动的短音，转到一圈时轻「叮」。",
+  "preview": {
+   "note": "预览是 xfade 的 radial。"
+  },
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "remotion"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-wipe",
+   "tf-iris",
+   "tf-pixelize"
+  ],
+  "see_also": [
+   {
+    "id": "hf-transitions-radial",
+    "why": "放射式转场合集，圆心可以放在主体上"
+   }
+  ]
+ },
+ {
+  "id": "tf-pixelize",
+  "name_cn": "像素化转场",
+  "name_en": "Pixelize",
+  "aliases": [
+   "马赛克转场",
+   "像素转场",
+   "方块化",
+   "pixel transition",
+   "mosaic"
+  ],
+  "kind": "转场",
+  "type": "风格化转场",
+  "level": "基础",
+  "summary": "画面变成越来越大的马赛克方块，在方块最粗的时候换成新画面，再一点点变清晰。预览：桥上两人先碎成方块，再从方块里长出城市远景。",
+  "feel": "数字、游戏、复古电脑；「像素世界」。",
+  "use_when": "游戏、AI、软件、8-bit 复古风内容。「数据变成像素」的意思：从真实画面进入数字世界、从照片进入代码。发布片里切到界面录屏的那一下。",
+  "avoid_when": "温情、高级、严肃的内容。每次都用就成了模板。想要高端质感时别用，它天生有点「素材库味道」。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "科技感",
+   "复古怀旧",
+   "轻快活泼"
+  ],
+  "position": [
+   "段落切换",
+   "开头"
+  ],
+  "duration": "0.5–0.8 秒（12–20 帧）；预览是 0.7 秒。",
+  "pitfalls": "方块最大的那几帧要真的看不出原画面，不然只是一个糊一下的叠化。画面上有字幕或 logo 时，字也会被打成方块，要把字幕放在转场之上的图层。方块变大时画面上的细线条会闪，压缩后容易出现色块（码率飙一下）。",
+  "how": {
+   "ffmpeg": {
+    "xfade": "pixelize",
+    "note": "配方是 0.7 秒的 pixelize，offset=1.8。方块大小的变化曲线是 xfade 固定的，不能改；要自己控制最大方块多大，用 scale 缩小再用 neighbor 放大自己做（可参考 fx-censor-blur 的写法），在切点前后各加几帧。"
+   },
+   "remotion": "没有同名内置；自己用 canvas 或 CSS（image-rendering: pixelated）把画面缩到很小再放大。",
+   "hyperframes": [
+    "hfpart-grid-pixelate-wipe",
+    "hfpart-ordered-dither-pass"
+   ],
+   "editor": "剪映：转场里的「像素」「马赛克」类，或特效里的「马赛克」加关键帧（位置未核实）。PR：视频效果 > 风格化 > 马赛克，给水平块 / 垂直块数打关键帧，从很多变到几个再变回来（位置未核实）。"
+  },
+  "sound": "8-bit 的「哔哔」，数字风格的短音。",
+  "preview": {
+   "note": "预览是 xfade 的 pixelize。"
+  },
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-glitch-transition",
+   "fx-censor-blur",
+   "tf-noise-dissolve"
+  ]
+ },
+ {
+  "id": "tf-slice-wipe",
+  "name_cn": "切片擦除",
+  "name_en": "Slice wipe / Blinds",
+  "aliases": [
+   "百叶窗",
+   "条带擦除",
+   "分条转场",
+   "切条",
+   "blinds",
+   "strips",
+   "venetian blinds"
+  ],
+  "kind": "转场",
+  "type": "推移与擦除",
+  "level": "进阶",
+  "summary": "画面被切成很多细条，每一条错开时间滑走，露出新画面，像一扇百叶窗被一条条翻开。和「擦除」的区别：擦除是一整条线扫过，切片是很多条、错落着换。预览：桥上两人被切成细条，一条条换成城市远景。",
+  "feel": "机械、整齐又有节奏，像数据在一行行刷新。",
+  "use_when": "列表、表格、数据类画面的切换；科技感的产品发布片里换章节。想要比普通擦除更「有设计」的时候，一条片子用一次。",
+  "avoid_when": "实拍人物特写（脸会被切成条，很怪）。竖屏人脸占满时。慢节奏、抒情的片子。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "科技感",
+   "轻快活泼"
+  ],
+  "position": [
+   "段落切换"
+  ],
+  "duration": "0.5–0.8 秒（12–20 帧）；预览是 0.6 秒。",
+  "pitfalls": "条太细在手机上变成一团闪烁的噪点，xfade 里条数是固定的，不能改。条的方向要和画面里主要线条的方向配合。预览（hlslice）里是竖条、从右往左一条条换（抽帧看过）；hr / vu / vd 三个方向没看过，用之前先出一个样。",
+  "how": {
+   "ffmpeg": {
+    "xfade": "hlslice / hrslice / vuslice / vdslice（四个方向）",
+    "note": "配方是 hlslice、0.6 秒、offset=1.9。四个方向换名字即可。切片的条数、错开程度固定，想要自己控制，用 gl-transitions 的 WindowSlices（见「窗格切换」）。"
+   },
+   "remotion": "没有同名内置；自己用 N 个相同的 <div> 各自 clipPath 一条，用 interpolate 给每条不同的延迟。",
+   "hyperframes": [
+    "hf-transitions-grid",
+    "hfpart-slit-scan-reveal"
+   ],
+   "editor": "剪映：转场里的「百叶窗」类（位置未核实）。PR：视频过渡 > 擦除 > 百叶窗（Venetian Blinds）（位置未核实）。"
+  },
+  "sound": "一连串细碎的「咔咔咔」或快速的「唰」。",
+  "preview": {
+   "note": "预览是 hlslice。"
+  },
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-wipe",
+   "tf-window-slices",
+   "tf-wind"
+  ]
+ },
+ {
+  "id": "tf-squeeze",
+  "name_cn": "挤压",
+  "name_en": "Squeeze",
+  "aliases": [
+   "压扁转场",
+   "压缩转场",
+   "挤压转场",
+   "squeeze h",
+   "squeeze v",
+   "crush"
+  ],
+  "kind": "转场",
+  "type": "推移与擦除",
+  "level": "进阶",
+  "summary": "旧画面被压扁成一条线消失，新画面从它让出来的地方露出来。画面本身变形，不是被盖住。预览（squeezeh）：桥上两人被上下压扁成画面中间的一条横带，城市远景从上下两边露出来。",
+  "feel": "关掉、啪的一下收起来，像老电视关机或把东西收进去。",
+  "use_when": "「收起来」「关掉」的意思：关掉一个界面、收起旧的方案；老式电视关机感的复古片。卡通、轻松的广告里换场景。",
+  "avoid_when": "严肃、高级的内容。人脸占满画面时（脸被压扁很滑稽，除非本来就想搞笑）。一条片子里最多一次。",
+  "genres": [
+   "宣传广告",
+   "数字人口播"
+  ],
+  "mood": [
+   "轻快活泼",
+   "复古怀旧"
+  ],
+  "position": [
+   "段落切换",
+   "结尾"
+  ],
+  "duration": "0.3–0.5 秒（8–12 帧）；预览是 0.5 秒。",
+  "pitfalls": "太慢会看到人脸被明显压扁，滑稽过头，0.5 秒以内为好。压成横线（squeezeh）像老电视关机，配「啵」的一声才成立；竖屏里人是竖着的，压成横线时人会先变成矮胖，介意就换别的转场。squeezev 的方向没核实。",
+  "how": {
+   "ffmpeg": {
+    "xfade": "squeezeh / squeezev",
+    "note": "配方是 squeezeh、0.5 秒、offset=2.0。抽帧看过：squeezeh 是上下往中间压，压成一条横线；squeezev 没看过，按名字应该是左右往中间压成竖线，用之前先出样。"
+   },
+   "remotion": "没有同名内置；给旧画面用 interpolate 做 scaleX（1 到 0），新画面放在底下，transform-origin 设在画面中心。",
+   "editor": "剪映 / PR：给上层片段的「缩放」做关键帧，把宽度（取消「等比缩放」）从 100% 压到 0%，底下放新画面（位置未核实）。"
+  },
+  "sound": "老电视关机的「啵」，或短促的压缩声。",
+  "preview": {
+   "note": "预览是 squeezeh。"
+  },
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-barn-door",
+   "tf-iris",
+   "tf-push"
+  ]
+ },
+ {
+  "id": "tf-wind",
+  "name_cn": "风吹",
+  "name_en": "Wind wipe",
+  "aliases": [
+   "风吹擦除",
+   "吹散",
+   "拖尾擦除",
+   "风转场",
+   "wind",
+   "wind blow"
+  ],
+  "kind": "转场",
+  "type": "风格化转场",
+  "level": "进阶",
+  "summary": "旧画面像被风从一边吹散，变成横向的细丝飘走，露出新画面。边缘是长短不一的横向拖尾，不是整齐的线。预览：桥上两人被风吹成横向的细丝，露出城市远景。",
+  "feel": "轻、快、飘；有速度的擦除。",
+  "use_when": "有速度、有风感的内容：运动、户外、赛车、快递、「快」这个卖点。从一个场景快速到另一个场景，比普通擦除更带劲。",
+  "avoid_when": "文字多的画面（字被吹成细丝看不清）。稳重的企业宣传片。不要和别的擦除混在同一段。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "轻快活泼",
+   "紧张冲击"
+  ],
+  "position": [
+   "段落切换",
+   "高潮"
+  ],
+  "duration": "0.5–0.8 秒（12–20 帧）；预览是 0.7 秒。",
+  "pitfalls": "吹的方向要和画面里主体的运动方向一致（人往右走就向右吹），反着吹会很怪。画面里有大面积纯色（天空、白墙）时拖尾看不出来，效果很弱。竖屏里横向吹不如上下吹（vuwind / vdwind）自然。",
+  "how": {
+   "ffmpeg": {
+    "xfade": "hlwind / hrwind / vuwind / vdwind（左、右、上、下四个方向）",
+    "note": "配方是 hlwind、0.7 秒、offset=1.8。拖尾的长短是 xfade 固定的，不能改。"
+   },
+   "remotion": "没有同名内置；可参考 linear-blur 或 blur-slide，加一层方向模糊。",
+   "editor": "剪映：转场里的「风吹 / 拖尾」类（位置未核实）。PR：没有同名内置，可以用「方向模糊」配合擦除自己做（位置未核实）。"
+  },
+  "sound": "风声「呼」，短而有速度感。",
+  "preview": {
+   "note": "预览是 hlwind。"
+  },
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-wipe",
+   "tf-whip-post",
+   "tf-slice-wipe"
+  ]
+ },
+ {
+  "id": "tf-fade-grays",
+  "name_cn": "褪色叠化",
+  "name_en": "Fade through gray",
+  "aliases": [
+   "经灰叠化",
+   "褪色转场",
+   "黑白过渡",
+   "fadegrays",
+   "desaturate dissolve"
+  ],
+  "kind": "转场",
+  "type": "叠化与淡变",
+  "level": "进阶",
+  "summary": "旧画面先褪成黑白，在黑白里叠化到新画面，新画面再恢复颜色。比普通叠化多了一步「颜色抽走再回来」。预览：桥上两人变灰、叠到城市远景，城市再恢复蓝灰色调。",
+  "feel": "回忆、沉淀、一段结束；比闪黑轻，比叠化多一点情绪。",
+  "use_when": "怀旧、回顾、时间过去的片段；品牌片「从前到现在」的过渡。想要比叠化更有情绪、又不想像闪黑那样把画面全断掉时。",
+  "avoid_when": "快节奏、明亮欢快的广告。两段画面本来颜色就很淡时，褪色看不出区别。一条片子用一两次。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "柔和抒情",
+   "复古怀旧"
+  ],
+  "position": [
+   "段落切换",
+   "结尾"
+  ],
+  "duration": "0.6–1.2 秒（15–30 帧）；预览是 0.8 秒。",
+  "pitfalls": "太短（不到 0.4 秒）看不出褪色，只当普通叠化。城市远景这种本来偏冷灰的画面褪色差别小，用颜色丰富的画面才看得出。时长够长，叠化期间两段画面都在动会乱，尽量让其中一段静止或慢。",
+  "how": {
+   "ffmpeg": {
+    "xfade": "fadegrays",
+    "note": "配方是 0.8 秒的 fadegrays，offset=1.7。中间黑白的程度是固定的。想控制褪色多少，用两段各自加 hue=s 渐变（enable 控制）再套 fade 叠化。"
+   },
+   "remotion": "fade() 配合给两个画面加 CSS filter: grayscale(…)，用 interpolate 控制灰度在切点前后拉满。",
+   "hyperframes": [
+    "hfpart-fade-through"
+   ],
+   "editor": "剪映：先叠化，再给两段加「黑白」滤镜并做关键帧强度（位置未核实）。PR：交叉溶解 + 给两段加「黑白」效果，对「色彩」打关键帧（位置未核实）。"
+  },
+  "sound": "声音可以略微收窄（低通），像记忆里的声音；再放回正常。",
+  "preview": {
+   "note": "预览是 xfade 的 fadegrays。"
+  },
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-cross-dissolve",
+   "tf-dip-to-black",
+   "fx-bw"
+  ]
+ },
+ {
+  "id": "tf-spin-post",
+  "name_cn": "旋转转场（后期做）",
+  "name_en": "Spin transition in post",
+  "aliases": [
+   "旋转转场",
+   "转场旋转",
+   "滚动转场",
+   "spin",
+   "roll transition",
+   "rotate zoom"
+  ],
+  "kind": "转场",
+  "type": "缩放与模糊",
+  "level": "进阶",
+  "summary": "画面加速旋转，同时放大、变糊，在最糊的时候换成新画面，新画面反方向转着停住。预览：桥上两人转着放大变糊，换成城市远景，再反转着稳住。",
+  "feel": "晕眩、冲、「翻到另一个世界」。",
+  "use_when": "有冲击的转折：换到完全不同的场景、产品升级前后、卡点高潮。短视频开头抓人。一条片子用一次。",
+  "avoid_when": "文字、界面类画面（转着看不清）。稳重的片子。连续用多次观众会晕。口播人脸之间别用。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "紧张冲击",
+   "轻快活泼"
+  ],
+  "position": [
+   "开头",
+   "高潮",
+   "段落切换"
+  ],
+  "duration": "0.6–0.9 秒；预览里旋转 0.4 秒加反转 0.4 秒，共约 0.8 秒（19 帧）。",
+  "pitfalls": "旋转角度太大会晕，预览里是 3 弧度（约 170 度）。只转不放大四角会露黑：要放大到约 2.1 倍才盖得住任意角度，而且要在刚开始转的时候就放大到位。切点必须落在最糊的那一帧。转的方向前后要相反（去时一个方向，来时反向转着停）才像一个整体动作。",
+  "how": {
+   "ffmpeg": {
+    "note": "配方是自己写的：两段 concat 成一条，先放大到 2.2 倍（1408x792），rotate 让角度在切点前 0.4 秒加速转到 3 弧度、切点后反向转回；再用 scale（eval=frame）按时间缩回去，不转的时候正好是原大小，一开始转就很快放大到 2.2 倍把四角的黑盖住；用 overlay 居中贴到 640x360 的底上（不用 crop：crop 对逐帧变大小的画面不会重新居中，这里踩过坑）；最后 gblur 在 2.2–2.8 秒开启。要改：切点秒数 2.5、转场半长 0.4、最大角度 3、模糊 sigma=10。"
+   },
+   "remotion": "两个 <Sequence> 共用一个 transform：scale 和 rotate 用 interpolate 控制，前半转出去后半转回来；加 filter: blur()。",
+   "hyperframes": [
+    "hfpart-zoom-through-transition",
+    "hf-swirl-vortex"
+   ],
+   "editor": "剪映：转场里的「旋转」类（位置未核实）。PR：把两段放在同一嵌套序列里，给「变换」的缩放和旋转打关键帧（先加速再回落），加方向 / 高斯模糊（位置未核实）。",
+   "prompt": {
+    "cn": "镜头结尾：摄影机沿镜头轴线快速旋转，画面转成一团模糊。（下一个镜头开头：从旋转的模糊中转停，画面稳住。）",
+    "en": "At the end of the shot the camera rapidly rolls around its lens axis until the image smears into a spin blur. (Next shot: starts in a rotating blur and spins to a stop.)",
+    "note": "没在模型上试过这两句。真拍 / 真生成的旋转转场见运镜库 cm-spin-transition。"
+   }
+  },
+  "sound": "由低到高的「嗖——」，落点一个短促的撞击。",
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-zoom-through",
+   "tf-whip-post",
+   "tf-blur-transition"
+  ],
+  "see_also": [
+   {
+    "id": "cm-spin-transition",
+    "why": "拍出来 / 让视频模型生成的真旋转转场，含提示词和翻车点"
+   }
+  ]
+ },
+ {
+  "id": "tf-rapid-cuts",
+  "name_cn": "快切（卡点连切）",
+  "name_en": "Rapid cuts / Flash montage",
+  "aliases": [
+   "连切",
+   "闪切",
+   "卡点剪",
+   "快剪",
+   "蒙太奇连切",
+   "闪回快切",
+   "montage",
+   "fast cuts",
+   "flash cut"
+  ],
+  "kind": "转场",
+  "type": "剪切",
+  "level": "基础",
+  "summary": "一连串很短的镜头硬切连放，每个镜头只有几帧到半秒。预览：先一个 1 秒的镜头，然后 6 个约 0.35 秒（8 帧）的镜头连切。",
+  "feel": "快、紧、信息量大；心跳加速、「要出大事了」。",
+  "use_when": "广告和发布片开头和高潮最常用的手法之一：开头 2–3 秒用几个快切抓人；产品功能点罗列（一个镜头一个功能）；发布片倒数最后几秒冲向 logo。口播片里的高光集锦。",
+  "avoid_when": "全片都用就没有重点，观众累。每个镜头的内容不要复杂（要读的字、要看清的细节放不进 0.35 秒）。深情、慢节奏的内容。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "紧张冲击",
+   "轻快活泼"
+  ],
+  "position": [
+   "开头",
+   "高潮"
+  ],
+  "duration": "每个镜头 6–12 帧（0.25–0.5 秒，24 帧时）；预览里每个是 8 帧。一串快切 5–8 个就够，之后接一个至少 1.5–2 秒的长镜头让人喘气。",
+  "pitfalls": "（1）要卡音乐拍子：每个镜头长度取拍子的整数分之一，120 BPM 时一拍 12 帧、半拍 6 帧；预览没有配音乐、没卡拍，实际用要对着节拍重排。（2）每个镜头的主体放在画面同一个位置（比如都在偏中间偏上），眼睛才跟得上，主体位置乱跳 0.35 秒内看不清。（3）连切之后一定接一个长一点的镜头，不然观众喘不过气，也不知道看什么。（4）每个镜头自己的运动方向和构图要有一点连续性，彼此毫无关联会像随机乱放。",
+  "how": {
+   "ffmpeg": {
+    "note": "配方：6 个不同片段各 trim 取 0.35 秒（0.4–0.75 秒），前面接一个 1 秒的长镜头（a 的 1–2 秒），最后再用 concat 接起来。把 trim 的 0.35 换成你要的帧数除以帧率；片段多了建议先每段单独剪好存文件再 concat，别把几十个 trim 写进一条命令。"
+   },
+   "remotion": "一个 <Series>，每个 <Series.Sequence> 的 durationInFrames 取 6–12，素材各放一个；节拍可从音频分析得到再算帧数。",
+   "hyperframes": [
+    "hf-beat-freeze-cut"
+   ],
+   "editor": "剪映：先放好音乐，按「节拍」功能自动打点（位置未核实），再把每段素材拖到点上对齐；PR：给音乐打标记（M 键），剪辑时吸附到标记。"
+  },
+  "sound": "必须配音乐的鼓点，每个切点对着一个拍子。切点上可以加极短的「啪」声，也可以不加。",
+  "preview": {
+   "note": "预览没有声音，只展示节奏：1 秒镜头 + 6 个约 0.35 秒镜头；实际要卡拍。"
+  },
+  "sources": [
+   {
+    "key": "craft"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-hard-cut",
+   "tf-smash-cut",
+   "fx-zoom-pulse",
+   "fx-shake"
+  ]
+ },
+ {
+  "id": "tf-cut-on-action",
+  "name_cn": "动作顺接",
+  "name_en": "Cut on action / Match on action",
+  "aliases": [
+   "动作剪辑",
+   "动作匹配剪辑",
+   "顺势切",
+   "动作切",
+   "action cut",
+   "cutting on action"
+  ],
+  "kind": "转场",
+  "type": "剪切",
+  "level": "进阶",
+  "summary": "同一个动作做到一半时切到另一个景别或机位，动作接着做完，观众注意力在动作上，就感觉不到切点。预览：人在街上走，走到一半从全景切到同一动作的近景（预览的近景是从同一镜头裁出来的，只是示意，不是真的第二个机位）。",
+  "feel": "顺滑、流畅，像没有剪过；动作有力量。",
+  "use_when": "产品演示里人拿起、转动、按下产品：在手伸出去的一半切到近景，看清按键。人物走进门、转身、坐下。发布片里展示产品使用的一连串动作。数字人片里换景别时挑手势做到一半的时刻。",
+  "avoid_when": "两个镜头里的动作不是同一个（方向、速度不一样）。完全静止的画面里没有动作可以接，别勉强。",
+  "genres": [
+   "宣传广告",
+   "产品发布片",
+   "数字人口播"
+  ],
+  "mood": [
+   "稳定克制",
+   "轻快活泼"
+  ],
+  "position": [
+   "段内"
+  ],
+  "duration": "0 帧（硬切）。",
+  "pitfalls": "最大的坑：两个镜头的动作必须是同一个动作、同一个方向、同一个速度。切点放在动作最快的那一帧附近（挥手的中间、起身最快的时刻），此时观众的眼睛被动作带着走，感觉不到切点。后一个镜头要比前一个晚两三帧接上（动作往前走一点），不要同一帧对同一帧，同帧切会像卡了一下。预览里的近景是同一镜头放大 2 倍裁出来的，画面会糊，实际用要两个景别分别拍或分别出。",
+  "how": {
+   "ffmpeg": {
+    "note": "配方：同一条素材（walk）取 0–2 秒作为全景；2–4 秒用 crop（320x180 起点 270,20）放大 2 倍当作近景，两段 concat。切点在 2 秒，动作是连续的。实际用时第二段的开始时间可以比第一段结尾再晚 2–3 帧。"
+   },
+   "remotion": "两个 <Sequence> 首尾相接，素材来自同一动作的两个景别，第二个的 startFrom 比第一个结束时的素材时间多 2–3 帧。",
+   "hyperframes": [
+    "hf-avatar-match-cut"
+   ],
+   "editor": "剪映 / PR：两个景别的素材放上下两轨，对着动作的同一个动作点（比如手碰到按键）对齐；剪辑点放在动作中间；前一个镜头多留 2–3 帧、后一个镜头少 2–3 帧是常用做法。",
+   "prompt": {
+    "cn": "（用 AI 生成素材时）同一场景同一个人，同一个动作（例如伸手拿起杯子）出两个景别：一条全景，一条近景；两条动作的起点、方向、速度完全一致，动作在画面里一直在运动，不要中途停住。",
+    "en": "Same scene, same person, same action (for example reaching for and picking up a cup), generated in two framings: one wide, one close-up. The action must start from the same pose, move in the same direction and at the same speed, and keep moving without pausing.",
+    "note": "没在模型上试过这两句。AI 出同一动作两个景别很难对齐：优先用同一张参考图、固定相同的开始姿势和运动描述，并出多条挑最接近的；对不上的地方在剪辑里多留 5–10 帧余量再剪。"
+   }
+  },
+  "sound": "切点上声音不断（环境声、音乐连续），动作自带的声响（脚步、按键）要和画面对齐，不要重复两次。",
+  "preview": {
+   "note": "预览的近景是从同一镜头裁出来的示意，不是真正的第二个机位。"
+  },
+  "sources": [
+   {
+    "key": "craft"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-match-cut",
+   "tf-hard-cut",
+   "tf-jump-cut"
+  ],
+  "see_also": [
+   {
+    "id": "cm-match-move",
+    "why": "运镜库的匹配运动转场：靠前后镜头运动方向一致来接"
+   }
+  ]
+ },
+ {
+  "id": "tf-cross-cutting",
+  "name_cn": "交叉剪辑",
+  "name_en": "Cross-cutting / Intercut / Parallel editing",
+  "aliases": [
+   "平行剪辑",
+   "交叉蒙太奇",
+   "来回切",
+   "双线剪辑",
+   "intercutting",
+   "parallel editing",
+   "cross cut"
+  ],
+  "kind": "转场",
+  "type": "剪切",
+  "level": "进阶",
+  "summary": "两条线来回切：A、B、A、B，让观众觉得两件事同时发生，或者互相有关系。预览：说话的人和草地上的兔子来回切四段，每段约 1.2 秒。",
+  "feel": "紧张、对照、「同一时间」；信息被放在一起互相映衬。",
+  "use_when": "广告里的用法：用户的麻烦和产品的解法来回切（一边加班到深夜，一边产品一键完成）；两个人各自做事，最后汇到一起；倒计时和现场来回切；使用前使用后对比，一镜旧一镜新。发布片里「过去的做法」和「新做法」交替出现。",
+  "avoid_when": "两条线之间没有关系时（观众找不到联系只觉得乱）。一条线内容太长时（每条线连续超过 4 秒，就不是交叉了）。画面构图、色调完全不同时，需要靠别的东西（颜色、音乐）串起来。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "紧张冲击",
+   "轻快活泼"
+  ],
+  "position": [
+   "段内",
+   "高潮"
+  ],
+  "duration": "0 帧（硬切）；每段 1–3 秒，越到后面越短（1.5 秒、1 秒、0.5 秒）会越来越紧张。",
+  "pitfalls": "（1）两条线必须有一个共同点：同一个时间、同一个声音、同一个颜色、同一个节奏。（2）切得越来越快才有推进感；匀速来回切观众会觉得没有结果。（3）最后两条线要汇合（同框、同一个动作、同一个字幕），不然悬在那儿。（4）一定要有能区分 A 和 B 的特征（人物、色调、场景），不然观众搞不清现在看哪条。预览里的段落长度是匀速的，只展示基本样子。",
+  "how": {
+   "ffmpeg": {
+    "note": "配方：两条素材（talk 和 bun1）各 split 成两份，每份 trim 出前后两个 1.2 秒，按 A1、B1、A2、B2 的顺序 concat。两条线各自的素材要连续（A2 接着 A1 的时间接，不是重头来），这样看上去才像两条线各自在进行。"
+   },
+   "remotion": "<Series> 里按 A、B、A、B 排，每个 <Series.Sequence> 里的素材用 startFrom 接着上一个同线片段的时间；每段 durationInFrames 逐渐缩短。",
+   "editor": "剪映 / PR：先把 A 线、B 线各自剪成一条完整的，再分别每隔几秒切开交错排列。要一起拖动一条线，把两条线放在不同的轨道上最后合并。"
+  },
+  "sound": "用一条连续的音乐把两条线串起来；两条线的现场声可以交叉带入（L 剪 / J 剪），让切换更顺。",
+  "preview": {
+   "note": "预览是 talk 和 bun1 的素材，内容不相关，只展示 A-B-A-B 的结构。"
+  },
+  "sources": [
+   {
+    "key": "craft"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-hard-cut",
+   "tf-l-cut",
+   "tf-j-cut",
+   "fx-split-screen"
+  ]
+ },
+ {
+  "id": "tf-cube",
+  "name_cn": "立方体翻转",
+  "name_en": "Cube",
+  "aliases": [
+   "立方体转场",
+   "3D 立方体",
+   "方块旋转",
+   "cube rotate",
+   "3D cube"
+  ],
+  "kind": "转场",
+  "type": "风格化转场",
+  "level": "进阶",
+  "summary": "两个画面是一个立方体相邻的两个面，立方体向一侧转四分之一圈，旧画面转走，新画面转到正面。地面有倒影。预览：桥上两人所在的面转走，城市远景的面转过来。",
+  "feel": "3D、数码、早年手机 / PPT 的炫酷转场；「翻到下一面」。",
+  "use_when": "产品多面展示、功能分页：一面一个功能，转到下一面。科技感的发布片里换大章节。和「两面」有关的内容：旧版 / 新版。",
+  "avoid_when": "追求自然、高级质感的片子（一眼看是模板）。一条片子不要超过一次。人脸占满画面时（透视会把脸拉歪）。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "科技感",
+   "轻快活泼"
+  ],
+  "position": [
+   "段落切换"
+  ],
+  "duration": "0.8–1.2 秒（20–30 帧）；预览是 1.0 秒。",
+  "pitfalls": "透视和倒影让画面变形，边缘处的字会被拉歪，关键信息放在画面中间。转动期间画面缩小，竖屏尤其明显，边上会露出背景色。ffmpeg 没有这个转场，必须用 gl-transitions 或 Remotion。倒影在手机小屏上基本看不出，可以去掉。",
+  "how": {
+   "gl": [
+    "Cube"
+   ],
+   "gl_note": "Remotion 的 @remotion/transitions 有同名 cube() 可以直接用。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 Cube.glsl，做法见仓库 tools/render_gl.py。ffmpeg 里没有；xfade-easing 可能有改写版（没试过）。",
+   "remotion": "@remotion/transitions 的 cube()，配 springTiming 或 linearTiming；方向参数可以调。",
+   "hyperframes": [
+    "hf-transitions-3d"
+   ],
+   "editor": "剪映：转场里的「立方体」「3D」类（位置未核实）。PR：视频过渡 > 3D 运动 > 立方体旋转（Cube Spin）（位置未核实）。"
+  },
+  "sound": "「嗖」配一个机械的「咔」，落到位时轻一下。",
+  "preview": {
+   "note": "预览是用 gl-transitions 的 Cube 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "remotion"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-swap",
+   "tf-doorway",
+   "tf-push"
+  ]
+ },
+ {
+  "id": "tf-swap",
+  "name_cn": "前后交换",
+  "name_en": "Swap",
+  "aliases": [
+   "卡片交换",
+   "前后换位",
+   "换位转场",
+   "swap cards",
+   "card swap",
+   "3D swap"
+  ],
+  "kind": "转场",
+  "type": "风格化转场",
+  "level": "进阶",
+  "summary": "两个画面像两张立着的卡片，一张退到后面，另一张换到前面来，带透视和地面倒影。预览：桥上两人这张卡退到后面，城市远景从侧边绕到前面。",
+  "feel": "两样东西互相交换、对比、轮流上场。",
+  "use_when": "对比或二选一的内容：旧版 / 新版、方案 A / 方案 B。团队成员轮流介绍。发布片里展示两个产品并列、然后轮到第二个。",
+  "avoid_when": "只是想换一个镜头（交换动作太抢戏）。画面信息很密的界面截图（卡片缩小后字看不清）。一条片子里一次。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "科技感",
+   "轻快活泼"
+  ],
+  "position": [
+   "段落切换"
+  ],
+  "duration": "0.8–1.2 秒（20–30 帧）；预览是 1.0 秒。",
+  "pitfalls": "中间有一段两张卡片都缩小、互相重叠，如果两个画面颜色差不多会分不清谁在前。背景（卡片之外的区域）会露出来，要提前决定是黑色还是品牌色。ffmpeg 里没有，只能用 gl-transitions 或 Remotion。",
+  "how": {
+   "gl": [
+    "Swap"
+   ],
+   "gl_note": "Remotion 的 @remotion/transitions 有同名 swap() 可以直接用。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 Swap.glsl，做法见仓库 tools/render_gl.py。ffmpeg 里没有；xfade-easing 可能有改写版（没试过）。",
+   "remotion": "@remotion/transitions 的 swap()。",
+   "hyperframes": [
+    "hf-transitions-3d"
+   ],
+   "editor": "剪映 / PR：没有同名内置转场；要做在两个画面上各自打「位置 + 缩放 + 3D 旋转」的关键帧，前一个往后退、后一个往前来（位置未核实）。"
+  },
+  "sound": "两声错开的「嗖」，一声退、一声进。",
+  "preview": {
+   "note": "预览是用 gl-transitions 的 Swap 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "remotion"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-cube",
+   "tf-doorway",
+   "fx-split-screen"
+  ]
+ },
+ {
+  "id": "tf-doorway",
+  "name_cn": "穿门",
+  "name_en": "Doorway",
+  "aliases": [
+   "开门穿越",
+   "门后推进",
+   "双开门",
+   "doors",
+   "double doors",
+   "gate transition"
+  ],
+  "kind": "转场",
+  "type": "风格化转场",
+  "level": "进阶",
+  "summary": "旧画面从中间像两扇门向里（朝观众这边）打开，新画面从门后的暗处由远及近推上来，带地面倒影。预览：桥上两人的画面像对开门打开，中间露出小小的城市远景，随后推满全屏。",
+  "feel": "推门进去、揭晓、「走进另一个空间」。",
+  "use_when": "「进入」的意思：进入产品的世界、进入新篇章、从外部走进内部。发布片里从品牌 logo 或外景推进产品内部。数字人片里切到「下面我带大家进去看」。",
+  "avoid_when": "只是普通换镜头，太戏剧化。新画面有大量文字或界面时（推上来的过程中字小看不清）。一条片子里最多一次。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "科技感",
+   "紧张冲击"
+  ],
+  "position": [
+   "开头",
+   "段落切换",
+   "高潮"
+  ],
+  "duration": "0.8–1.2 秒（20–30 帧）；预览是 1.0 秒。",
+  "pitfalls": "门打开时中间露出的新画面又小又暗，上面还有黑色区域（从预览看，新画面上方有一块黑），所以要保证门打开的过程不能停太久（超过 0.5 秒会看到一个小图停在中间）。倒影在竖屏里占空间，可以关掉（着色器有 reflection 参数，范围 0–1；perspective 范围 0–1；depth 范围 1–10，是我从着色器里读到的，没改过试）。ffmpeg 里没有，只能 gl-transitions。",
+  "how": {
+   "gl": [
+    "Doorway"
+   ],
+   "gl_note": "Remotion 的 @remotion/transitions 没有同名的。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 Doorway.glsl，做法见仓库 tools/render_gl.py；着色器带 reflection、perspective、depth 三个可调参数。ffmpeg 里没有；xfade-easing 可能有改写版（没试过）。",
+   "hyperframes": [
+    "hf-vfx-portal"
+   ],
+   "editor": "剪映 / PR：没有同名内置；要做用蒙版把旧画面从中间分成左右两半，各自做向外 + 缩小的关键帧，新画面从小到大做缩放关键帧（位置未核实）。"
+  },
+  "sound": "沉重的开门声（吱呀 + 低频），推进时用上升的音。",
+  "preview": {
+   "note": "预览是用 gl-transitions 的 Doorway 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-barn-door",
+   "tf-cube",
+   "tf-zoom-through"
+  ],
+  "see_also": [
+   {
+    "id": "cm-through-screen-mirror",
+    "why": "拍出来的「穿进屏幕 / 镜子」做法"
+   }
+  ]
+ },
+ {
+  "id": "tf-cross-warp",
+  "name_cn": "扭曲叠化",
+  "name_en": "Cross warp",
+  "aliases": [
+   "交叉扭曲",
+   "流动叠化",
+   "拉扯叠化",
+   "warp dissolve",
+   "crosswarp",
+   "cross-warp"
+  ],
+  "kind": "转场",
+  "type": "叠化与淡变",
+  "level": "进阶",
+  "summary": "叠化的同时，两个画面沿横向被拉扯着互相「流」过去：旧画面向一边拉长、新画面从另一边收回来。比普通叠化更有方向感，像画面被水冲着换了。预览：桥上两人横向拉扯着融成城市远景。",
+  "feel": "柔而有动感，比叠化「活」，比擦除「软」。",
+  "use_when": "想要叠化的柔和、又要比叠化多一点动感的时候：生活方式、旅行、品牌宣传片的换场景。两个画面颜色和亮度相近时效果最好。",
+  "avoid_when": "文字、界面画面（被拉扯后字形扭曲）。快节奏的口播和快剪。人脸（被拉长很怪）。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "柔和抒情",
+   "轻快活泼"
+  ],
+  "position": [
+   "段落切换"
+  ],
+  "duration": "0.6–1 秒（15–24 帧）；预览是 0.8 秒。",
+  "pitfalls": "拉扯的方向是横向的，竖屏里横向拉扯变形更明显，主体别放在边缘。画面中的直线会弯，建筑、桌面等有大直线的画面变形显眼。ffmpeg 没有，需要 gl-transitions 或 Remotion。",
+  "how": {
+   "gl": [
+    "CrossWarp"
+   ],
+   "gl_note": "Remotion 的 @remotion/transitions 有同名 crosswarp() 可以直接用。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 CrossWarp.glsl，做法见仓库 tools/render_gl.py。ffmpeg 里没有；xfade-easing 可能有改写版（没试过）。",
+   "remotion": "@remotion/transitions 的 crosswarp()。",
+   "hyperframes": [
+    "hf-cross-warp-morph"
+   ],
+   "editor": "剪映 / PR：没有同名内置；近似做法是叠化加「变形稳定器 / 波浪变形」关键帧（位置未核实）。"
+  },
+  "sound": "柔和的「呼」，音高缓缓上扬。",
+  "preview": {
+   "note": "预览是用 gl-transitions 的 CrossWarp 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "remotion"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-cross-dissolve",
+   "tf-morph-dissolve",
+   "tf-blur-transition"
+  ]
+ },
+ {
+  "id": "tf-morph-dissolve",
+  "name_cn": "变形叠化",
+  "name_en": "Morph dissolve",
+  "aliases": [
+   "颜色位移叠化",
+   "融化转场",
+   "变形转场",
+   "morph",
+   "displacement dissolve"
+  ],
+  "kind": "转场",
+  "type": "叠化与淡变",
+  "level": "进阶",
+  "summary": "叠化时，每个画面按对方的颜色互相位移，像一个画面「融」成另一个。注意：这不是真正的形状变形（morph）：它是按颜色算出的位移，不会把物体变成另一个物体。预览：桥上两人的画面像被水波推着，融成城市远景。",
+  "feel": "梦幻、液体、融化。",
+  "use_when": "梦境、想象、艺术感的内容；化妆、饮品、护肤等偏液体质感的广告。比普通叠化更有「变」的感觉，又不用切到不相关的动画。",
+  "avoid_when": "要让观众觉得「A 变成了 B」的真正变形时，它做不到。信息类、界面类画面。一条片子一次。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "柔和抒情",
+   "科技感"
+  ],
+  "position": [
+   "段落切换"
+  ],
+  "duration": "0.7–1.2 秒（16–30 帧）；预览是 0.9 秒。",
+  "pitfalls": "位移幅度（着色器里的 strength，默认 0.1）太大画面会碎，太小看不出和普通叠化的区别。位移是根据颜色算出来的，颜色对比大的画面位移明显、颜色接近的画面基本没有效果，不同素材效果差很多。ffmpeg 没有这个转场。",
+  "how": {
+   "gl": [
+    "Morph"
+   ],
+   "gl_note": "Remotion 的 @remotion/transitions 没有同名的。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 Morph.glsl，做法见仓库 tools/render_gl.py；strength 参数默认 0.1，范围可调。ffmpeg 里没有；xfade-easing 可能有改写版（没试过）。",
+   "hyperframes": [
+    "hfpart-morph-swap",
+    "hf-domain-warp-dissolve"
+   ],
+   "editor": "剪映 / PR：没有同名内置；近似做法是叠化 + 「置换映射」（Displacement Map）效果，PR 里叫「置换图」（位置未核实）。"
+  },
+  "sound": "水波或气泡的柔和声音，音色偏水。",
+  "preview": {
+   "note": "预览是用 gl-transitions 的 Morph 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-cross-warp",
+   "tf-cross-dissolve",
+   "tf-noise-dissolve"
+  ],
+  "see_also": [
+   {
+    "id": "cm-morph-motion",
+    "why": "真正靠运动和形状相似「变」过去的拍法"
+   }
+  ]
+ },
+ {
+  "id": "tf-window-slices",
+  "name_cn": "窗格切换",
+  "name_en": "Window slices",
+  "aliases": [
+   "竖条翻转",
+   "窗格擦除",
+   "条带翻转",
+   "百叶翻页",
+   "window blinds",
+   "slices"
+  ],
+  "kind": "转场",
+  "type": "推移与擦除",
+  "level": "进阶",
+  "summary": "画面被竖条分成十来条窗格，逐条翻成新画面，从一边扫到另一边。预览：桥上两人的画面被竖条分开，一条条翻成城市远景。",
+  "feel": "整齐、有节奏、像一排窗户依次亮起；机械感。",
+  "use_when": "数据、排行榜、列表类内容；科技感发布片里切换大章节。想要比普通擦除更有设计感，又不想太花。",
+  "avoid_when": "人脸特写（脸被竖条分开）。文字或界面占满的画面（竖条边缘切到字）。一条片子里不要和别的擦除混用。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "科技感",
+   "轻快活泼"
+  ],
+  "position": [
+   "段落切换"
+  ],
+  "duration": "0.6–1 秒（15–24 帧）；预览是 0.9 秒。",
+  "pitfalls": "条数太多（几十条）会变成噪点，太少（三四条）又像普通擦除；十来条是比较舒服的数量，改 count 参数时要先出样。竖屏上竖条会变得很窄很高，每条翻起来更像百叶，可以换成横条（需要改着色器，没试）。ffmpeg 里最接近的是 hlslice，但不是同一个东西（见「切片擦除」）。",
+  "how": {
+   "gl": [
+    "WindowSlices"
+   ],
+   "gl_note": "Remotion 的 @remotion/transitions 没有同名的。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 WindowSlices.glsl，做法见仓库 tools/render_gl.py。ffmpeg 里最接近的是 xfade 的 hlslice / hrslice（见 tf-slice-wipe），不是同一个效果；xfade-easing 可能有改写版（没试过）。",
+   "hyperframes": [
+    "hf-transitions-grid"
+   ],
+   "editor": "剪映：转场里的「百叶窗」类（位置未核实）。PR：视频过渡 > 擦除 > 百叶窗（Venetian Blinds）（位置未核实）。"
+  },
+  "sound": "一串依次响起的「嗒嗒嗒」，快而整齐。",
+  "preview": {
+   "note": "预览是用 gl-transitions 的 WindowSlices 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-slice-wipe",
+   "tf-wipe",
+   "tf-cube"
+  ]
+ },
+ {
+  "id": "tf-noise-dissolve",
+  "name_cn": "噪波溶解",
+  "name_en": "Noise dissolve / Perlin dissolve",
+  "aliases": [
+   "云雾溶解",
+   "柏林噪声溶解",
+   "不规则溶解",
+   "烟雾转场",
+   "Perlin dissolve",
+   "cloud dissolve"
+  ],
+  "kind": "转场",
+  "type": "风格化转场",
+  "level": "进阶",
+  "summary": "画面沿着云雾一样不规则的边界一块块溶解成新画面，有的地方先换、有的地方后换，边界是流动的。预览：桥上两人的画面像被云雾吃掉，一块块换成城市远景。",
+  "feel": "有机、自然、像烟雾或墨水散开；比叠化「硬」一点、比擦除「软」。",
+  "use_when": "自然、艺术、质感类的内容：美妆、饮品、户外品牌的广告。发布片里想要柔和但不是叠化的换场。比较「高级」的一种换场方式。",
+  "avoid_when": "快节奏、强节奏的片子。文字信息密集的画面（溶解边缘会把字吃掉一部分）。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "柔和抒情",
+   "科技感"
+  ],
+  "position": [
+   "段落切换"
+  ],
+  "duration": "0.8–1.5 秒（20–36 帧）；预览是 1.0 秒。",
+  "pitfalls": "边界太硬会像「破图」，太软就是叠化；调边缘羽化。溶解进行到一半时，画面是两边混着的斑块，如果两段颜色差别大会很花。ffmpeg 的 dissolve 只是随机像素点溶解（颗粒状），不是云雾状，不能当替代。",
+  "how": {
+   "gl": [
+    "PerlinDissolve"
+   ],
+   "gl_note": "Remotion 的 @remotion/transitions 的 dissolve 是另一种实现，不是同一个效果。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 PerlinDissolve.glsl，做法见仓库 tools/render_gl.py。ffmpeg 里没有；xfade-easing 可能有改写版（没试过）。",
+   "hyperframes": [
+    "hf-domain-warp-dissolve",
+    "hf-transitions-dissolve"
+   ],
+   "editor": "剪映 / PR：没有同名内置；近似做法是用「云雾」或「噪波」素材做亮度蒙版（亮度键 / 轨道遮罩）来控制新画面显出（位置未核实）。"
+  },
+  "sound": "低而柔的「呼——」，像烟雾散开。",
+  "preview": {
+   "note": "预览是用 gl-transitions 的 PerlinDissolve 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-cross-dissolve",
+   "tf-morph-dissolve",
+   "tf-burn"
+  ]
+ },
+ {
+  "id": "tf-burn",
+  "name_cn": "烧穿",
+  "name_en": "Burn through",
+  "aliases": [
+   "燃烧转场",
+   "烧毁转场",
+   "火烧转场",
+   "烧纸",
+   "burn",
+   "burn dissolve",
+   "film burn"
+  ],
+  "kind": "转场",
+  "type": "风格化转场",
+  "level": "进阶",
+  "summary": "旧画面像被火从亮处烧穿，带一圈橙色的灼烧边，烧掉的地方露出新画面。预览：桥上两人的画面从亮的地方开始被烧出洞，橙边扩大，露出城市远景。",
+  "feel": "戏剧、毁灭、重生；「旧的完了」。",
+  "use_when": "「旧时代结束」的意思：淘汰旧方案、「告别过去」、品牌焕新、颠覆性产品发布。游戏、冒险、热血风格的宣传片。一条片子只用一次，放在最有分量的那个转折点上。",
+  "avoid_when": "温和、日常、亲子类内容。科技感很强但冷色调的片子（橙色灼烧边很突兀）。多次使用就变成特效秀。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "紧张冲击",
+   "复古怀旧"
+  ],
+  "position": [
+   "高潮",
+   "段落切换"
+  ],
+  "duration": "0.8–1.5 秒（20–36 帧）；预览是 1.0 秒。",
+  "pitfalls": "是程序生成的灼烧，不如真实拍摄的火焰素材有层次；要质感就用实拍火焰、烧纸素材用「滤色」叠。灼烧边是橙色的，会和画面里的主色冲突，实际用要看一下配色。烧的起点取决于画面亮度，亮的地方先烧，所以预览里怎么烧取决于素材，换素材会不同。ffmpeg 没有；Remotion 的 film-burn 是另一个效果（见「漏光转场」）。",
+  "how": {
+   "gl": [
+    "BurnThrough"
+   ],
+   "gl_note": "Remotion 的 @remotion/transitions 的 film-burn() 是胶片漏光式的光，不是烧穿，不能直接指过去。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 BurnThrough.glsl，做法见仓库 tools/render_gl.py。ffmpeg 里没有；xfade-easing 可能有改写版（没试过）。",
+   "hyperframes": [
+    "hf-ridged-burn"
+   ],
+   "editor": "剪映 / PR：没有同名内置；常见做法是找「火焰烧纸」转场素材，放在两段之间，混合模式选「滤色」，再用素材的亮度做遮罩（位置未核实）。"
+  },
+  "sound": "火焰的「呼」加噼啪声，烧穿的瞬间一个低沉的「轰」。",
+  "preview": {
+   "note": "预览是用 gl-transitions 的 BurnThrough 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-light-leak-transition",
+   "tf-noise-dissolve",
+   "tf-dip-to-white"
+  ]
+ },
+ {
+  "id": "tf-ripple",
+  "name_cn": "水波纹",
+  "name_en": "Ripple",
+  "aliases": [
+   "涟漪转场",
+   "波纹转场",
+   "水纹",
+   "ripple transition",
+   "water ripple",
+   "wave"
+  ],
+  "kind": "转场",
+  "type": "风格化转场",
+  "level": "基础",
+  "summary": "画面从中心荡开一圈圈波纹，像水面被扰动，在波纹里叠化成新画面。预览：桥上两人的画面中心荡出圈圈波纹，波纹里换成城市远景。",
+  "feel": "水、柔、想象、进入梦或回忆。",
+  "use_when": "水、饮品、清洁、护肤等和水有关的产品广告。回忆、梦境、想象的开场。想要柔和有趣、又比叠化更有设计感的换场。",
+  "avoid_when": "非水相关的科技、硬朗内容（太软）。文字、界面类画面（被波纹扭曲后读不出）。一条片子一次。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "柔和抒情",
+   "轻快活泼"
+  ],
+  "position": [
+   "段落切换",
+   "开头"
+  ],
+  "duration": "0.8–1.2 秒（20–30 帧）；预览是 1.0 秒。",
+  "pitfalls": "波纹的圆心默认在画面中央，要让它在产品或主体位置才合理。波纹圈数多、幅度大时画面看着晕，竖屏小屏尤其明显。和「水滴扩散」很像，区别是波纹是整个画面在晃，水滴是一道环向外扩、环经过的地方才变。ffmpeg 没有这个转场。",
+  "how": {
+   "gl": [
+    "Ripple"
+   ],
+   "gl_note": "Remotion 的 @remotion/transitions 有同名 ripple() 可以直接用。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 Ripple.glsl，做法见仓库 tools/render_gl.py。ffmpeg 里没有；xfade-easing 可能有改写版（没试过）。",
+   "remotion": "@remotion/transitions 的 ripple()。",
+   "hyperframes": [
+    "hf-ripple-waves"
+   ],
+   "editor": "剪映：转场里的「水波」类（位置未核实）。PR：视频过渡 > 扭曲 > 水波（Ripple）类，或用「波形变形」效果给「波形高度」打关键帧（位置未核实）。"
+  },
+  "sound": "水滴落入水面的声音「叮咚」，之后是柔和的水波回响。",
+  "preview": {
+   "note": "预览是用 gl-transitions 的 Ripple 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "remotion"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-water-drop",
+   "tf-cross-warp",
+   "tf-morph-dissolve"
+  ]
+ },
+ {
+  "id": "tf-water-drop",
+  "name_cn": "水滴扩散",
+  "name_en": "Water drop",
+  "aliases": [
+   "水滴转场",
+   "折射波环",
+   "水滴涟漪",
+   "drop transition",
+   "shockwave",
+   "water drop"
+  ],
+  "kind": "转场",
+  "type": "风格化转场",
+  "level": "进阶",
+  "summary": "像一滴水落在画面中心，一圈带折射的波环向外扩散，环经过的地方变成新画面，环外还是旧画面。预览：桥上两人的画面中心「滴」了一下，波环向外扩，扫过的地方换成城市远景。",
+  "feel": "一个冲击点、扩散；冲击波；「一滴落下，世界变了」。",
+  "use_when": "有一个明确的「触发点」时：点击按钮、按下启动、产品亮相。发布片里把圆心放在产品上，波环向外扩。饮品、水类广告。",
+  "avoid_when": "没有触发点的普通换场。信息类、界面类画面。别和水波纹同时出现在一条片子里。",
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "科技感",
+   "紧张冲击"
+  ],
+  "position": [
+   "段落切换",
+   "高潮"
+  ],
+  "duration": "0.8–1.2 秒（20–30 帧）；预览是 1.0 秒。",
+  "pitfalls": "圆心要放在画面中有意义的位置（产品、按钮），默认的正中不一定对。环经过的地方折射变形明显，画面上的字被折射后可能读不出，关键信息别放在环扫过的位置。环速度要配合声音：落点一下「滴」，扩散过程配上扬音。ffmpeg 没有这个转场。",
+  "how": {
+   "gl": [
+    "WaterDrop"
+   ],
+   "gl_note": "Remotion 的 @remotion/transitions 没有同名的（有 ripple() 但是另一种）。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 WaterDrop.glsl，做法见仓库 tools/render_gl.py。ffmpeg 里没有；xfade-easing 可能有改写版（没试过）。",
+   "hyperframes": [
+    "hf-ripple-waves",
+    "hf-chromatic-radial-split"
+   ],
+   "editor": "剪映 / PR：没有同名内置；近似做法是「冲击波」「水波」类特效素材或「波形变形」效果打关键帧（位置未核实）。"
+  },
+  "sound": "落点一声清脆的「滴」，随后上扬的「咻——」配合波环扩散。",
+  "preview": {
+   "note": "预览是用 gl-transitions 的 WaterDrop 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-ripple",
+   "tf-iris",
+   "tf-cross-warp"
+  ]
+ }
+]

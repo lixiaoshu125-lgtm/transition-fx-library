@@ -1,0 +1,154 @@
+{
+ "_说明": "讲这个手法的文章（英文），卡号 → 文章。2026-12-09 由 Claude Sonnet 子代理联网查到并打开核对过标题；主会话没有二次打开。只放链接，不抄内容。",
+ "tf-hard-cut": [
+  {
+   "site": "StudioBinder",
+   "title": "What is a Film Cut — Editing Cuts and Transitions Explained",
+   "url": "https://www.studiobinder.com/blog/what-is-a-film-cut-definition/"
+  },
+  {
+   "site": "No Film School",
+   "title": "Eight Essential Cuts Every Video Editor Needs to Know",
+   "url": "https://nofilmschool.com/essential-cuts-every-video-editor-needs-know"
+  }
+ ],
+ "tf-jump-cut": [
+  {
+   "site": "StudioBinder",
+   "title": "What is a Film Cut — Editing Cuts and Transitions Explained",
+   "url": "https://www.studiobinder.com/blog/what-is-a-film-cut-definition/"
+  },
+  {
+   "site": "No Film School",
+   "title": "Eight Essential Cuts Every Video Editor Needs to Know",
+   "url": "https://nofilmschool.com/essential-cuts-every-video-editor-needs-know"
+  }
+ ],
+ "tf-cutaway": [
+  {
+   "site": "StudioBinder",
+   "title": "What is a Film Cut — Editing Cuts and Transitions Explained",
+   "url": "https://www.studiobinder.com/blog/what-is-a-film-cut-definition/"
+  },
+  {
+   "site": "No Film School",
+   "title": "Eight Essential Cuts Every Video Editor Needs to Know",
+   "url": "https://nofilmschool.com/essential-cuts-every-video-editor-needs-know"
+  }
+ ],
+ "tf-smash-cut": [
+  {
+   "site": "No Film School",
+   "title": "Eight Essential Cuts Every Video Editor Needs to Know",
+   "url": "https://nofilmschool.com/essential-cuts-every-video-editor-needs-know"
+  }
+ ],
+ "tf-match-cut": [
+  {
+   "site": "StudioBinder",
+   "title": "Match Cuts & Creative Transitions with Examples – Editing Techniques",
+   "url": "https://www.studiobinder.com/blog/match-cut/"
+  }
+ ],
+ "tf-j-cut": [
+  {
+   "site": "StudioBinder",
+   "title": "What is a J-Cut in Film — Editing Techniques Explained",
+   "url": "https://www.studiobinder.com/blog/what-is-a-j-cut-in-film/"
+  }
+ ],
+ "tf-l-cut": [
+  {
+   "site": "StudioBinder",
+   "title": "What is an L Cut in Film — Editing Transitions Explained",
+   "url": "https://www.studiobinder.com/blog/what-is-an-l-cut-in-film/"
+  }
+ ],
+ "tf-cross-cutting": [
+  {
+   "site": "StudioBinder",
+   "title": "What is Cross Cutting and Parallel Editing in Film?",
+   "url": "https://www.studiobinder.com/blog/cross-cutting-parallel-editing-definition/"
+  }
+ ],
+ "tf-cut-on-action": [
+  {
+   "site": "Videomaker",
+   "title": "Cutting on Action",
+   "url": "https://www.videomaker.com/article/c10/13536-cutting-on-action/"
+  },
+  {
+   "site": "StudioBinder",
+   "title": "What is a Match on Action Cut — Definition & Creative Examples",
+   "url": "https://www.studiobinder.com/blog/what-is-a-match-on-action-cut/"
+  }
+ ],
+ "tf-rapid-cuts": [
+  {
+   "site": "StudioBinder",
+   "title": "What is a Montage? Definition, Examples & 6 Ways to Use Them",
+   "url": "https://studiobinder.com/blog/what-is-a-montage-definition"
+  }
+ ],
+ "tf-whip-post": [
+  {
+   "site": "No Film School",
+   "title": "How to Do a Whip Pan in Film and Video",
+   "url": "https://nofilmschool.com/how-to-do-a-whip-pan"
+  }
+ ],
+ "fx-speed-ramp": [
+  {
+   "site": "StudioBinder",
+   "title": "How to Speed Ramp in Premiere — A Guide for Video Editors",
+   "url": "https://www.studiobinder.com/blog/how-to-speed-ramp-in-premiere/"
+  },
+  {
+   "site": "Adobe",
+   "title": "Create action speed ramps with Premiere.",
+   "url": "https://www.adobe.com/creativecloud/video/hub/guides/premiere-pro-speed-ramp"
+  }
+ ],
+ "fx-freeze-frame": [
+  {
+   "site": "StudioBinder",
+   "title": "What is a Freeze Frame — The Best Examples & Why They Work",
+   "url": "https://www.studiobinder.com/blog/what-is-a-freeze-frame/"
+  }
+ ],
+ "fx-split-screen": [
+  {
+   "site": "StudioBinder",
+   "title": "Split Screen Film Examples — How Split Screens Tell a Story",
+   "url": "https://www.studiobinder.com/blog/split-screen-film-examples/"
+  }
+ ],
+ "fx-film-grain": [
+  {
+   "site": "Adobe",
+   "title": "Film grain effect | What is film grain",
+   "url": "https://www.adobe.com/creativecloud/video/discover/film-grain"
+  }
+ ],
+ "fx-light-leak": [
+  {
+   "site": "Videomaker",
+   "title": "Here’s how to make your own light leaks in 5 minutes",
+   "url": "https://www.videomaker.com/how-to/hacks/heres-how-to-make-your-own-light-leaks-in-5-minutes/"
+  }
+ ],
+ "fx-lens-flare": [
+  {
+   "site": "StudioBinder",
+   "title": "What is Lens Flare? How to Get It & How to Avoid It",
+   "url": "https://studiobinder.com/blog/what-is-lens-flare"
+  }
+ ],
+ "fx-color-grade": [
+  {
+   "site": "Adobe",
+   "title": "Why you should use orange and teal color grading",
+   "url": "https://www.adobe.com/creativecloud/video/hub/features/why-use-orange-teal-grading"
+  }
+ ]
+}

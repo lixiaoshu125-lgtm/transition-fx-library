@@ -10,7 +10,8 @@
    - `python -I -X utf8 tools/search.py --mood 科技感`、`--way "ffmpeg 命令"`、`--type 光效与质感`
    - `python -I -X utf8 tools/search.py --get tf-cross-dissolve`（取一条全文，含跑通的 ffmpeg 配方）
    - `python -I -X utf8 tools/search.py --facets`（有哪些分类）、`--refs 甩`（查别的库里的）
-3. **看板**：`python -I -X utf8 tools/serve.py`，然后 `http://127.0.0.1:8785/site/index.html#卡号`。给用户挑时发这个链接让他看预览，不要只给文字描述。
+3. **MCP**（还没注册，注册命令在 `mcp/server.py` 文件头）：search_fx、get_fx、search_refs、list_facets，和命令行是同一套。
+4. **看板**：`python -I -X utf8 tools/serve.py`，然后 `http://127.0.0.1:8785/site/index.html#卡号`。给用户挑时发这个链接让他看预览，不要只给文字描述。
 
 ## 怎么挑
 1. **默认硬切**（`tf-hard-cut`）。一条片子九成以上的衔接都是硬切；只有要让观众感到「换话题了 / 时间过去了 / 这里是重点」才加别的。先问这一下切换要表达什么，再去搜。
@@ -36,3 +37,6 @@
 
 ## 加条目 / 改条目
 见 README.md「继续加条目」。改完跑 `python -I -X utf8 tools/build.py`，看到「问题 0 条」再提交。
+
+## 用剪映 / CapCut 自带特效转场前
+CapCut（国际版）素材协议写明自带特效、滤镜、贴纸多为非商用或只许有限商用，音乐库仅限个人非商用；给客户做的片子以每个素材自带的标记为准，优先用本库里能用 ffmpeg / 代码做的办法。剪映中国版的协议没查到。详见 `data/sources.json` 的「不收」。
