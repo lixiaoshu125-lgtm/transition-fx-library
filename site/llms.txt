@@ -1,0 +1,93 @@
+# 转场特效库（transition-fx-library）
+
+74 条（转场 42、特效 32）：做片到剪辑、包装那一步，两个镜头之间怎么接、要不要加效果。每条有中英名、别名、几秒预览、什么时候用 / 别用、新手翻车点、建议时长、怎么做（本机跑通的 ffmpeg filter、gl-transitions / Remotion / HyperFrames 的名字、剪辑软件里在哪、提示词）、配什么声音、出处许可证。按宣传广告片、产品发布片、数字人口播挑的。更新于 2026-12-09。
+
+## 怎么读（AI 直接抓下面的地址）
+- 全部条目（JSON 数组）：https://lixiaoshu125-lgtm.github.io/transition-fx-library/library.json
+- 别的库里已有的转场（运镜库、视频风格图鉴，只给名字和去哪查）：https://lixiaoshu125-lgtm.github.io/transition-fx-library/refs.json
+- 来源和许可证、哪些没收和为什么：https://lixiaoshu125-lgtm.github.io/transition-fx-library/sources.json
+- 某一条的网页：https://lixiaoshu125-lgtm.github.io/transition-fx-library/#卡号
+- 预览片：https://lixiaoshu125-lgtm.github.io/transition-fx-library/media/卡号.mp4
+- 字段说明：https://github.com/lixiaoshu125-lgtm/transition-fx-library/blob/main/data/SCHEMA.md
+
+## 用法
+- 默认硬切；花哨的转场 / 特效一条片子两三次以内。
+- how.ffmpeg.tested 为真的 filter 在本机 ffmpeg 9 上跑通过（640x360、24 帧的示例片段，换素材要改秒数和尺寸）。
+- 提示词都没在视频模型上试过；剪辑软件里的位置标了「位置未核实」的是凭经验写的。
+- 剪映 / CapCut 自带特效转场不要默认能商用，见 sources.json 的「不收」。
+
+## 全部条目
+- tf-hard-cut｜硬切（Hard cut / Straight cut）｜转场 / 剪切｜上一个镜头的最后一帧直接接下一个镜头的第一帧，中间什么都不加。
+- tf-jump-cut｜跳切（Jump cut）｜转场 / 剪切｜同一个机位、同一个人，把中间一段剪掉直接接上，人会「跳」一下。口播里常把后一段放大 10–20%，让这一跳看起来像换了景别。
+- tf-cutaway｜插入镜头（B-roll 盖口播）（Cutaway / B-roll insert）｜转场 / 剪切｜口播画面中间切出去放几秒别的画面（讲到的东西、图表、现场），再切回人。声音一直是口播。
+- tf-rapid-cuts｜快切（卡点连切）（Rapid cuts / Flash montage）｜转场 / 剪切｜一连串很短的镜头硬切连放，每个镜头只有几帧到半秒。
+- tf-j-cut｜J 剪（声音先到）（J-cut）｜转场 / 剪切｜下一个镜头的声音先出来，过半秒到一秒画面才切过去。时间线上声音轨比画面轨先开始，形状像字母 J。预览底部的两行色条画的就是这个错位。
+- tf-l-cut｜L 剪（声音拖后）（L-cut）｜转场 / 剪切｜画面已经切到下一个镜头了，上一个镜头的声音还在继续。时间线上声音轨比画面轨长出一截，形状像字母 L。
+- tf-match-cut｜匹配剪辑（Match cut）｜转场 / 剪切｜前后两个镜头里，主体的形状、位置或动作对得上，硬切过去像「变」了一下。预览是位置匹配：人站在画面中间，切到站在同一位置的兔子。
+- tf-smash-cut｜猛切（Smash cut）｜转场 / 剪切｜从很安静的画面突然硬切到很吵、很激烈的画面（或者反过来），声音也在同一帧突变。
+- tf-cut-on-action｜动作顺接（Cut on action / Match on action）｜转场 / 剪切｜同一个动作做到一半时切到另一个景别或机位，动作接着做完，观众注意力在动作上，就感觉不到切点。
+- tf-cross-cutting｜交叉剪辑（Cross-cutting / Intercut / Parallel editing）｜转场 / 剪切｜两条线来回切：A、B、A、B，让观众觉得两件事同时发生，或者互相有关系。
+- tf-cross-dissolve｜叠化（Cross dissolve）｜转场 / 叠化与淡变｜上一个镜头慢慢变透明，下一个镜头同时慢慢显出来，中间有一段两个画面叠在一起。
+- tf-dip-to-black｜闪黑（Dip to black / Fade through black）｜转场 / 叠化与淡变｜上一个镜头暗下去变成全黑，再从黑里亮出下一个镜头。
+- tf-dip-to-white｜闪白（Dip to white / Flash）｜转场 / 叠化与淡变｜上一个镜头迅速变亮成全白，再从白里显出下一个镜头，像闪光灯闪了一下。
+- tf-fade-in-out｜淡入 / 淡出（Fade in / Fade out）｜转场 / 叠化与淡变｜片子开头从黑慢慢亮起来（淡入），片子结尾慢慢暗到黑（淡出）。
+- tf-fade-grays｜褪色叠化（Fade through gray）｜转场 / 叠化与淡变｜旧画面先褪成黑白，在黑白里叠化到新画面，新画面再恢复颜色。比普通叠化多了一步「颜色抽走再回来」。
+- tf-cross-warp｜扭曲叠化（Cross warp）｜转场 / 叠化与淡变｜叠化的同时，两个画面沿横向被拉扯着互相「流」过去：旧画面向一边拉长、新画面从另一边收回来。比普通叠化更有方向感，像画面被水冲着换了。
+- tf-morph-dissolve｜变形叠化（Morph dissolve）｜转场 / 叠化与淡变｜叠化时，每个画面按对方的颜色互相位移，像一个画面「融」成另一个。注意：这不是真正的形状变形（morph）：它是按颜色算出的位移，不会把物体变成另一个物体。
+- tf-push｜推移（滑动）（Push / Slide）｜转场 / 推移与擦除｜新画面从一边进来，把旧画面整个推出去，两个画面像并排的两页一起移动。
+- tf-wipe｜擦除（划像）（Wipe）｜转场 / 推移与擦除｜一条边界线扫过画面，线扫过的地方露出新画面。两个画面本身都不动，只是分界线在动。
+- tf-cover｜覆盖 / 揭开（Cover / Reveal）｜转场 / 推移与擦除｜覆盖：新画面像一张卡片从右边滑进来，盖在旧画面上面，旧画面自己不动。揭开是反过来：旧画面这张卡片滑走，露出底下早就摆好的新画面。和「推移」的区别：推移是两个画面并排一起动，覆盖 / 揭开里只有一个画面在动，另一个钉在原地，所以有「叠了一层」的纵深感。
+- tf-barn-door｜开门（Barn door / Split wipe）｜转场 / 推移与擦除｜画面从中间一条线向两边打开，露出底下的新画面，像两扇门分开。反过来是新画面从两边向中间合拢。预览（vertopen）：从画面正中一条竖线向左右两边打开，露出城市远景，开口边缘是软的。
+- tf-iris｜圆形擦除（光圈）（Iris wipe / Circle open）｜转场 / 推移与擦除｜新画面从一个小圆点开始，圆越来越大直到盖满全屏（圈入）；反过来是画面缩成一个圆点消失（圈出）。
+- tf-clock-wipe｜时钟擦除（Clock wipe / Radial wipe）｜转场 / 推移与擦除｜像钟表的指针从圆心转一圈，指针扫过的扇形露出新画面，转满一圈新画面铺满全屏。
+- tf-slice-wipe｜切片擦除（Slice wipe / Blinds）｜转场 / 推移与擦除｜画面被切成很多细条，每一条错开时间滑走，露出新画面，像一扇百叶窗被一条条翻开。和「擦除」的区别：擦除是一整条线扫过，切片是很多条、错落着换。
+- tf-squeeze｜挤压（Squeeze）｜转场 / 推移与擦除｜旧画面被压扁成一条线消失，新画面从它让出来的地方露出来。画面本身变形，不是被盖住。预览（squeezeh）：桥上两人被上下压扁成画面中间的一条横带，城市远景从上下两边露出来。
+- tf-window-slices｜窗格切换（Window slices）｜转场 / 推移与擦除｜画面被竖条分成十来条窗格，逐条翻成新画面，从一边扫到另一边。
+- tf-blur-transition｜模糊转场（Blur transition / Blur dissolve）｜转场 / 缩放与模糊｜旧画面变模糊，在最糊的时候换成新画面，再变清楚。像相机失焦再对上焦。
+- tf-zoom-through｜缩放穿越（Zoom through / Zoom transition）｜转场 / 缩放与模糊｜旧画面快速放大冲向观众，新画面从中心由小变大顶上来，像穿过上一个画面进到了下一个。
+- tf-whip-post｜甩镜转场（后期做）（Whip pan transition (in post)）｜转场 / 缩放与模糊｜画面像被猛地往一边甩，拖出很强的横向模糊，模糊里换成新画面再停住。这里是用后期（滑动 + 方向模糊）做出来的，不是真的甩摄影机。
+- tf-spin-post｜旋转转场（后期做）（Spin transition in post）｜转场 / 缩放与模糊｜画面加速旋转，同时放大、变糊，在最糊的时候换成新画面，新画面反方向转着停住。
+- tf-pixelize｜像素化转场（Pixelize）｜转场 / 风格化转场｜画面变成越来越大的马赛克方块，在方块最粗的时候换成新画面，再一点点变清晰。
+- tf-ripple｜水波纹（Ripple）｜转场 / 风格化转场｜画面从中心荡开一圈圈波纹，像水面被扰动，在波纹里叠化成新画面。
+- tf-glitch-transition｜故障转场（Glitch transition）｜转场 / 风格化转场｜切换的那几帧画面像信号出错：红蓝色边错开、横条撕裂、雪花噪点，然后恢复成新画面。
+- tf-color-block-wipe｜色块扫屏（图形转场）（Color block wipe / Graphic wipe）｜转场 / 风格化转场｜一块纯色（品牌色）从一边扫过全屏，盖住画面的瞬间底下换成新画面，色块扫走后露出来。常带第二条颜色跟在后面。
+- tf-light-leak-transition｜漏光转场（Light leak transition）｜转场 / 风格化转场｜一片橙红色的暖光漫过画面，最亮的时候底下叠化成新画面，光再退掉。像老胶片相机漏进了光。
+- tf-wind｜风吹（Wind wipe）｜转场 / 风格化转场｜旧画面像被风从一边吹散，变成横向的细丝飘走，露出新画面。边缘是长短不一的横向拖尾，不是整齐的线。
+- tf-cube｜立方体翻转（Cube）｜转场 / 风格化转场｜两个画面是一个立方体相邻的两个面，立方体向一侧转四分之一圈，旧画面转走，新画面转到正面。地面有倒影。
+- tf-swap｜前后交换（Swap）｜转场 / 风格化转场｜两个画面像两张立着的卡片，一张退到后面，另一张换到前面来，带透视和地面倒影。
+- tf-doorway｜穿门（Doorway）｜转场 / 风格化转场｜旧画面从中间像两扇门向里（朝观众这边）打开，新画面从门后的暗处由远及近推上来，带地面倒影。
+- tf-noise-dissolve｜噪波溶解（Noise dissolve / Perlin dissolve）｜转场 / 风格化转场｜画面沿着云雾一样不规则的边界一块块溶解成新画面，有的地方先换、有的地方后换，边界是流动的。
+- tf-burn｜烧穿（Burn through）｜转场 / 风格化转场｜旧画面像被火从亮处烧穿，带一圈橙色的灼烧边，烧掉的地方露出新画面。
+- tf-water-drop｜水滴扩散（Water drop）｜转场 / 风格化转场｜像一滴水落在画面中心，一圈带折射的波环向外扩散，环经过的地方变成新画面，环外还是旧画面。
+- fx-freeze-frame｜定格（Freeze frame）｜特效 / 速度与时间｜画面突然停在某一帧不动，常同时变黑白、加描边或贴上文字标注，停一两秒再继续或切走。
+- fx-reverse｜倒放（Reverse）｜特效 / 速度与时间｜同一段画面从后往前播：走出去的人倒着走回来，散开的零件自己飞回去装好，洒出的液体收回瓶子。
+- fx-low-fps｜抽帧（Stop-motion look / Low frame rate）｜特效 / 速度与时间｜把帧率故意降低，动作一格一格往前跳，像定格动画、剪纸动画。
+- fx-speed-ramp｜变速（速度坡）（Speed ramp）｜特效 / 速度与时间｜同一个镜头里速度在变：先正常，突然加快冲过去，到关键的那一下又慢下来。预览分三段：正常、4 倍快、0.5 倍慢。
+- fx-shake｜画面抖动（Camera shake / Screen shake）｜特效 / 镜头动感｜整个画面在短时间内上下左右快速晃动，像被撞了一下或者地震。预览中间一秒在抖。
+- fx-zoom-pulse｜缩放脉冲（Zoom pulse / Beat zoom）｜特效 / 镜头动感｜画面跟着节拍一下一下地跳：每一拍突然放大一点点，然后缓缓回到原大小，像随着鼓点在呼吸。
+- fx-echo-trails｜残影（Echo / Motion trails）｜特效 / 镜头动感｜画面里动的东西身后拖出一串半透明的重影，不动的背景保持清楚。做法是把前后十几帧叠在一起。
+- fx-fisheye｜鱼眼畸变（Fisheye / Lens distortion）｜特效 / 镜头动感｜画面被拉弯：中间微微鼓出来，四条边变成向外鼓的弧线，笔直的栏杆、墙边在边缘处都弯了（桶形畸变）。
+- fx-light-leak｜漏光（Light leak overlay）｜特效 / 光效与质感｜画面一角或一边蒙着一片橙黄色的柔光，像阳光漏进了镜头。预览右半边是加了漏光的。
+- fx-film-grain｜胶片颗粒（Film grain）｜特效 / 光效与质感｜整个画面蒙上一层细小的、每帧都在变的随机噪点，像用胶片拍的。预览右半边加了颗粒（为了看得出来加得偏重）。
+- fx-rgb-glitch｜RGB 故障（RGB split / Glitch effect）｜特效 / 光效与质感｜画面的红色和蓝色通道被左右错开几个像素，物体边缘出现红蓝色边，常伴随一闪而过的噪点。预览里每秒闪一次。
+- fx-glow｜发光（柔光）（Glow / Bloom）｜特效 / 光效与质感｜画面里亮的地方向四周晕开一圈柔和的光，整体变亮、变柔、对比变低。预览右半边是加了发光的。
+- fx-strobe｜频闪（Strobe）｜特效 / 光效与质感｜画面按很快的节奏一明一暗地闪，像舞台上的频闪灯。
+- fx-invert-flash｜反色闪（Invert flash / Negative flash）｜特效 / 光效与质感｜画面的颜色瞬间反转（黑变白、蓝变橙），一闪又回来，像底片的负片。
+- fx-lens-flare｜镜头光晕（Lens flare）｜特效 / 光效与质感｜画面里有一团明亮的光，边缘柔和地扩散到周围，像镜头直对强光时拍到的光晕。
+- fx-vhs｜录像带质感（VHS / CRT）｜特效 / 光效与质感｜让画面看起来像老式录像带、老电视里放出来的：边缘有红蓝色边、有噪点、有一道道横向扫描线、画面略糊、颜色偏浓。
+- fx-old-film｜老电影（Old film / Sepia）｜特效 / 光效与质感｜让画面像一部上世纪的老电影：整体偏棕褐色，颗粒很重，四角发暗，亮度一闪一闪，帧率也比现在低、动作有点跳。
+- fx-double-exposure｜双重曝光（Double exposure）｜特效 / 光效与质感｜两个画面重叠在一起，亮的部分互相透出来，像老相机两次曝光在同一张底片上。
+- fx-tilt-shift｜移轴小人国（Tilt-shift / Miniature）｜特效 / 光效与质感｜让真实的城市、街道看起来像一个手工做的微缩模型：画面上下两端是糊的，只有中间一条清楚，颜色更鲜艳。
+- fx-vignette｜暗角（Vignette）｜特效 / 调色｜画面四个角和边缘比中间暗，亮度从中心向外慢慢降下去。预览前半是原片，后半加了暗角（为了看得出来加得偏重）。
+- fx-bw｜黑白（Black & white）｜特效 / 调色｜把画面的颜色全部去掉，只剩明暗。预览左半是原片、右半是去色并稍微提了对比度的黑白。
+- fx-color-grade｜调色风格（青橙）（Color grade / Teal & orange look）｜特效 / 调色｜统一改变整个画面的颜色倾向。预览是最常见的「青橙」：暗部偏青蓝、亮部和肤色偏橙，对比和饱和略提。右半边是调过的。
+- fx-color-splash｜局部留色（Color splash / Selective color）｜特效 / 调色｜整个画面变黑白，只留下某一种颜色。
+- fx-split-screen｜分屏（Split screen）｜特效 / 版式｜一个画面里同时放两个或更多画面，各占一块，中间有分隔线。
+- fx-pip｜画中画（Picture-in-picture (PiP)）｜特效 / 版式｜主画面铺满，角落里再放一个小窗口播另一个画面。
+- fx-mirror｜镜像对称（Mirror）｜特效 / 版式｜把画面的一半翻转过来拼到另一半，左右完全对称，中间有一条对称轴。
+- fx-blur-bg-fill｜模糊背景填充（横转竖）（Blurred background fill）｜特效 / 版式｜把横屏画面缩小放在竖屏画面的中间，上下空出的地方，用同一个画面放大并模糊后铺满。
+- fx-letterbox｜电影黑边（Letterbox / Cinematic bars）｜特效 / 版式｜在画面上下各盖一条黑色横条，看起来像宽银幕电影。注意：是遮住了一部分画面，不是把画面压扁。
+- fx-zoom-callout｜放大标注（Zoom callout / Magnify）｜特效 / 强调标注｜在画面上框出一小块，同时在旁边弹出这一块的放大图，两者用同样的边框对应起来。
+- fx-spotlight｜聚光强调（Spotlight / Dim the rest）｜特效 / 强调标注｜画面里只让一小块保持原样，其余部分变暗、变灰，观众的眼睛自然落到亮的那块。
+- fx-censor-blur｜打码（Pixelate / Blur censor）｜特效 / 强调标注｜把画面里一块区域变成马赛克或糊掉，让里面的东西认不出来。
+- fx-progress-bar｜进度条（Progress bar）｜特效 / 强调标注｜在画面边缘放一条细条，随着时间从一头长到另一头，告诉观众这一段还剩多久。

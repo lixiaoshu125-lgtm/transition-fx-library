@@ -37,6 +37,9 @@ python -I -X utf8 tools/serve.py
 4. 来源许可证不清楚的不收，原因记进 `data/sources.json` 的「不收」。
 5. `python -I -X utf8 tools/build.py`，「问题 0 条」后提交。
 
+## 在线版
+https://lixiaoshu125-lgtm.github.io/transition-fx-library/ （GitHub 公开仓库 https://github.com/lixiaoshu125-lgtm/transition-fx-library ，推 main 后 `.github/workflows/pages.yml` 把 `site/` 发布上去）。AI 直接抓 `llms.txt` / `library.json`。
+
 ## 另外几样
 - gl-transitions 的预览：`tools/gl/*.glsl`（原样下载的着色器，文件头留着作者和许可证）+ `data/gl_recipes.json`，用 `python -X utf8 tools/render_gl.py` 在本机 Chrome 里逐帧渲（要装 playwright）。
 - 手法的讲解文章链接在 `data/articles.json`，build 时挂到条目的 `read_more`。

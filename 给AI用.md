@@ -10,6 +10,7 @@
    - `python -I -X utf8 tools/search.py --mood 科技感`、`--way "ffmpeg 命令"`、`--type 光效与质感`
    - `python -I -X utf8 tools/search.py --get tf-cross-dissolve`（取一条全文，含跑通的 ffmpeg 配方）
    - `python -I -X utf8 tools/search.py --facets`（有哪些分类）、`--refs 甩`（查别的库里的）
+0. **在线版**（任何能联网的 AI 都能抓，推 main 后自动更新）：https://lixiaoshu125-lgtm.github.io/transition-fx-library/ ，说明和全部条目索引 `https://lixiaoshu125-lgtm.github.io/transition-fx-library/llms.txt`，全部条目 `https://lixiaoshu125-lgtm.github.io/transition-fx-library/library.json`，别的库的引用 `refs.json`，来源许可证 `sources.json`。
 3. **MCP**（还没注册，注册命令在 `mcp/server.py` 文件头）：search_fx、get_fx、search_refs、list_facets，和命令行是同一套。
 4. **看板**：`python -I -X utf8 tools/serve.py`，然后 `http://127.0.0.1:8785/site/index.html#卡号`。给用户挑时发这个链接让他看预览，不要只给文字描述。
 

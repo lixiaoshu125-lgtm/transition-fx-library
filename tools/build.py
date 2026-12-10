@@ -98,6 +98,23 @@ def main():
         "window.LIB=" + json.dumps(items, ensure_ascii=False) + ";\nwindow.REFS=" + json.dumps(refs, ensure_ascii=False)
         + ";\nwindow.SOURCES=" + json.dumps(sources, ensure_ascii=False) + ";\nwindow.META=" + json.dumps(meta, ensure_ascii=False) + ";\n",
         encoding="utf-8")
+    # 在线版给 AI 读的文件：整库 JSON、别的库的引用、来源许可证、llms.txt
+    B = "https://lixiaoshu125-lgtm.github.io/transition-fx-library/"
+    (ROOT / "site" / "library.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "site" / "refs.json").write_text(json.dumps(refs, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "site" / "sources.json").write_text(json.dumps(sources, ensure_ascii=False), encoding="utf-8")
+    kc = Counter(e["kind"] for e in items)
+    idx = "\n".join(f"- {e['id']}｜{e['name_cn']}（{e['name_en']}）｜{e['kind']} / {e['type']}｜{e['summary'].split('预览：')[0].strip()}" for e in items)
+    (ROOT / "site" / "llms.txt").write_text(
+        f"# 转场特效库（transition-fx-library）\n\n{len(items)} 条（转场 {kc.get('转场', 0)}、特效 {kc.get('特效', 0)}）：做片到剪辑、包装那一步，两个镜头之间怎么接、要不要加效果。"
+        f"每条有中英名、别名、几秒预览、什么时候用 / 别用、新手翻车点、建议时长、怎么做（本机跑通的 ffmpeg filter、gl-transitions / Remotion / HyperFrames 的名字、剪辑软件里在哪、提示词）、配什么声音、出处许可证。"
+        f"按宣传广告片、产品发布片、数字人口播挑的。更新于 {meta['built']}。\n\n"
+        f"## 怎么读（AI 直接抓下面的地址）\n- 全部条目（JSON 数组）：{B}library.json\n- 别的库里已有的转场（运镜库、视频风格图鉴，只给名字和去哪查）：{B}refs.json\n"
+        f"- 来源和许可证、哪些没收和为什么：{B}sources.json\n- 某一条的网页：{B}#卡号\n- 预览片：{B}media/卡号.mp4\n"
+        f"- 字段说明：https://github.com/lixiaoshu125-lgtm/transition-fx-library/blob/main/data/SCHEMA.md\n\n"
+        f"## 用法\n- 默认硬切；花哨的转场 / 特效一条片子两三次以内。\n- how.ffmpeg.tested 为真的 filter 在本机 ffmpeg 9 上跑通过（640x360、24 帧的示例片段，换素材要改秒数和尺寸）。\n"
+        f"- 提示词都没在视频模型上试过；剪辑软件里的位置标了「位置未核实」的是凭经验写的。\n- 剪映 / CapCut 自带特效转场不要默认能商用，见 sources.json 的「不收」。\n\n## 全部条目\n{idx}\n",
+        encoding="utf-8")
     (ROOT / "data" / "build-problems.txt").write_text("\n".join(problems), encoding="utf-8")
     print(f"共 {len(items)} 条：", dict(Counter(e["kind"] for e in items)), f"；别的库的引用 {len(refs)} 条")
     print(f"问题 {len(problems)} 条" + ("（见 data/build-problems.txt）" if problems else ""))
