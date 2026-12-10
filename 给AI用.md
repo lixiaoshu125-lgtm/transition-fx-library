@@ -1,0 +1,38 @@
+# 给 AI 用：转场特效库
+
+写给 Claude（或别的 AI 助手）。本机 `C:\Users\langh\repos\transition-fx-library`，只在本地，没有在线版。做片到「剪辑、包装」那一步时查：两个镜头之间怎么接、要不要加效果、加了怎么用代码或剪辑软件做出来。
+
+## 怎么读
+1. **读文件**：`library.json`（全部条目）；字段含义见 `data/SCHEMA.md`；来源和许可证见 `data/sources.json`；别的库里已有的转场见 `data/refs.json`。
+2. **命令行**：
+   - `python -I -X utf8 tools/search.py 口播 切`（关键词，空格分开都要命中）
+   - `python -I -X utf8 tools/search.py --kind 转场 --genre 数字人口播 --position 段落切换`
+   - `python -I -X utf8 tools/search.py --mood 科技感`、`--way "ffmpeg 命令"`、`--type 光效与质感`
+   - `python -I -X utf8 tools/search.py --get tf-cross-dissolve`（取一条全文，含跑通的 ffmpeg 配方）
+   - `python -I -X utf8 tools/search.py --facets`（有哪些分类）、`--refs 甩`（查别的库里的）
+3. **看板**：`python -I -X utf8 tools/serve.py`，然后 `http://127.0.0.1:8785/site/index.html#卡号`。给用户挑时发这个链接让他看预览，不要只给文字描述。
+
+## 怎么挑
+1. **默认硬切**（`tf-hard-cut`）。一条片子九成以上的衔接都是硬切；只有要让观众感到「换话题了 / 时间过去了 / 这里是重点」才加别的。先问这一下切换要表达什么，再去搜。
+2. 按片种、位置搜：`--genre 科普竖屏 --position 段落切换`。看 `use_when` 和 `avoid_when`，两条都要读。
+3. 一条片子里花哨的转场（故障、缩放穿越、甩镜、漏光）加起来两三次以内，同一种不要连着用；并列的内容用同一种、同一个方向。
+4. 口播和数字人片先看这几条：`tf-jump-cut`、`tf-cutaway`、`tf-l-cut`、`tf-j-cut`、`fx-pip`、`fx-split-screen`、`fx-zoom-callout`。
+5. 素材来源杂（不同模型、实拍混 AI）想统一质感：`fx-color-grade`、`fx-film-grain`，全片统一加在最后一步。
+6. 要「拍出来的转场」（甩镜、遮挡、穿越）让视频模型生成：去运镜库查（条目的 `see_also` 写了卡号），那里有提示词和各模型写法。要 HyperFrames 的转场零件：去视频风格图鉴查（`how.hyperframes` 里的卡号）。
+
+## 怎么做出来
+- `how.ffmpeg.filter`（`tested: true`）是在本机 ffmpeg 9.0.2 上跑通的 filter_complex，预览片就是它渲的。里面的数字是按 640x360、每段 2.5 秒写的：换成自己的素材要改 offset（= 第一段时长 − 转场时长）、分辨率、时间点。`how.ffmpeg.note` 写了哪些数字要改。
+- xfade 两段输入的分辨率、帧率、像素比例要一致，不一致先 `scale`、`fps`、`setsar=1`。xfade 自带转场都是匀速的，要缓动看 `xfade-easing`（本机没试过）。
+- `how.gl` 的名字核过 gl-transitions 仓库里有，但本机没渲过。`how.remotion` 的名字来自 Remotion 源码目录，本机没跑过；公司用 Remotion 前先看许可证门槛（`data/sources.json`）。
+- `how.editor`（剪映 / PR 里在哪）是凭经验写的，标了「位置未核实」的没有对着软件核过。
+- `how.prompt` 的提示词都**没有在视频模型上试过**。
+- 转场和特效大多数应该在后期用代码或剪辑软件做，不要交给视频模型。
+- 声音：`sound` 字段写了配什么声音，具体素材到声音库 `C:\Users\langh\repos\sound-library` 找。带声音的做法（J 剪、L 剪、猛切）本机没验过声音。
+
+## 规矩
+- 「什么时候用 / 别用 / 翻车点」是按通行剪辑经验写的，没有经过用户逐条认可，也没在用户的片子里验证过。和用户的意见（`user_notes`）冲突时以用户的为准。
+- 预览素材是 Blender 开放电影（CC BY 3.0）的片段，只用来看效果怎么动，不是成片样子。预览无声。
+- 生成任何视频之前（包括小样）先说哪几段、怎么做、多少钱，等用户明确同意。这个库的预览全是本机 ffmpeg 渲的，没花钱。
+
+## 加条目 / 改条目
+见 README.md「继续加条目」。改完跑 `python -I -X utf8 tools/build.py`，看到「问题 0 条」再提交。

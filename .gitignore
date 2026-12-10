@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
 .claude/
-# 素材原片只留本机
+# 素材原片和检查用的抽帧图只留本机
 research/src/
+research/check/

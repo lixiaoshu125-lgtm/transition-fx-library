@@ -1,0 +1,391 @@
+[
+ {
+  "id": "tf-hard-cut", "name_cn": "硬切", "name_en": "Hard cut / Straight cut", "aliases": ["直切", "切", "标准剪辑", "cut"],
+  "kind": "转场", "type": "剪切", "level": "基础",
+  "summary": "上一个镜头的最后一帧直接接下一个镜头的第一帧，中间什么都不加。",
+  "feel": "观众几乎注意不到，注意力留在内容上。",
+  "use_when": "默认就用它。一条片子九成以上的镜头衔接都该是硬切：口播换句、换画面、同一段里的任何切换。切点放在一句话说完、一个动作做完、或音乐的拍子上。",
+  "avoid_when": "要让观众明确感到「换了一个话题 / 时间过去了」时，硬切太轻，换叠化、闪黑或图形转场。两个镜头景别和机位几乎一样时硬切会像跳了一下（那叫跳切，要么故意用，要么插一个别的画面盖住）。",
+  "genres": ["科普竖屏", "数字人口播", "宣传广告"], "mood": ["稳定克制", "轻快活泼"], "position": ["段内"],
+  "duration": "0 帧。",
+  "pitfalls": "新手最常见的错不是硬切太多，而是不敢硬切、每个镜头之间都加转场，片子立刻显得业余。切点没对上语音的停顿或音乐的拍子，会觉得「抢」或者「拖」。",
+  "how": {
+   "ffmpeg": {"note": "把两段各自剪好再用 concat 接起来。两段的分辨率、帧率、像素比例必须一致，不一致先 scale、fps、setsar=1。"},
+   "remotion": "相邻两个 <Sequence> 直接首尾相接；用 @remotion/transitions 时 presentation 选 none()。",
+   "editor": "所有剪辑软件：两段素材在时间线上挨着放就是硬切。剪映里按「分割」后删掉不要的部分。"
+  },
+  "sound": "不加转场音效。前后两段的环境声差别大时，声音各留 2–4 帧的淡入淡出，免得「啪」一声。",
+  "sources": [{"key": "craft"}, {"key": "own"}], "related": ["tf-jump-cut", "tf-smash-cut", "tf-j-cut", "tf-cutaway"]
+ },
+ {
+  "id": "tf-jump-cut", "name_cn": "跳切", "name_en": "Jump cut", "aliases": ["跳剪", "跳接", "气口剪掉", "口播跳切", "punch-in cut"],
+  "kind": "转场", "type": "剪切", "level": "基础",
+  "summary": "同一个机位、同一个人，把中间一段剪掉直接接上，人会「跳」一下。口播里常把后一段放大 10–20%，让这一跳看起来像换了景别。",
+  "feel": "节奏变快、干脆；放大那一下有「强调」的感觉。",
+  "use_when": "口播和数字人：剪掉停顿、口误、吸气，把一段话压紧；在重点句那里切到放大的画面。数字人分段生成、每段之间接不上时，用放大的跳切盖住接缝。",
+  "avoid_when": "庄重、抒情的内容（品牌片、情感类）。跳得太密（不到 2 秒一跳）会让人烦。放大超过约 130% 画面会糊。",
+  "genres": ["科普竖屏", "数字人口播"], "mood": ["轻快活泼", "紧张冲击"], "position": ["段内", "高潮"],
+  "duration": "0 帧；放大幅度 110%–120%，放大那段至少留 1.5 秒再切回。",
+  "pitfalls": "前后两段人的位置只差一点点时最难看（像卡顿），要么差得明显（放大 15% 以上、或者重新构图把人挪一挪），要么插 B-roll 盖住。放大后人的眼睛高度要保持在画面同一位置，否则头会上下跳。切在一句话中间会吞字。",
+  "how": {
+   "ffmpeg": {"note": "配方里 trim 取两段、第二段 scale 放大到 115% 再 crop 回原尺寸（裁中间）。要让眼睛位置不动，把 crop 的 y 往上调。"},
+   "remotion": "两个 <Sequence> 首尾相接，第二个里给视频加 transform: scale(1.15)。",
+   "hyperframes": ["hf-avatar-match-cut"],
+   "editor": "剪映：分割后删掉中间那段；选中后一段，在「画面 > 基础 > 缩放」调到 115% 左右。也可用「智能剪口播」自动删停顿（位置未核实）。"
+  },
+  "sound": "一般不加。想强调可以在放大那一下配很轻的「嗖」或低频「咚」。",
+  "sources": [{"key": "craft"}, {"key": "own"}], "related": ["tf-hard-cut", "tf-cutaway"],
+  "see_also": [{"id": "cm-jump-cut-punch", "why": "运镜库从「口播后期运镜」的角度写了跳切放大，含示意片"}, {"id": "cm-keyword-snap-zoom", "why": "不切、直接急推到关键词的做法"}]
+ },
+ {
+  "id": "tf-j-cut", "name_cn": "J 剪（声音先到）", "name_en": "J-cut", "aliases": ["J cut", "声音先入", "音频前置", "预叠声"],
+  "kind": "转场", "type": "剪切", "level": "进阶",
+  "summary": "下一个镜头的声音先出来，过半秒到一秒画面才切过去。时间线上声音轨比画面轨先开始，形状像字母 J。预览底部的两行色条画的就是这个错位。",
+  "feel": "切换变得很顺，观众被声音「带」到下一个镜头，感觉不到剪辑。",
+  "use_when": "从 B-roll 回到口播：人还没出现先听到他说话。段落切换：下一段的音乐或环境声先进来。采访、对话里切到下一个说话的人。",
+  "avoid_when": "要制造突然感（反转、吓一跳）时别用，那时用猛切。前后两段声音互相打架（两个人同时说话）时别叠。",
+  "genres": ["科普竖屏", "数字人口播", "宣传广告"], "mood": ["稳定克制", "柔和抒情"], "position": ["段内", "段落切换"],
+  "duration": "声音提前 0.3–1 秒（8–24 帧）。",
+  "pitfalls": "提前太多（超过 1.5 秒）观众会困惑「谁在说话」。提前进来的声音要从小声淡入，不要突然满音量。口播片里画面轨和声音轨一旦错开，后面再整体挪动容易对不上口型，挪之前先把音画锁在一起。",
+  "how": {
+   "ffmpeg": {"note": "画面照常 concat；声音单独处理：B 段的音频用 adelay 提前量对齐到切点之前，再和 A 段音频 amix 或 acrossfade。例：切点在 2.5 秒、提前 0.8 秒：[1:a]adelay=1700|1700,afade=t=in:st=1.7:d=0.3[b];[0:a]afade=t=out:st=1.7:d=0.8[a];[a][b]amix=inputs=2:normalize=0。这条命令没在本机跑过（本机保持静音，没验声音）。"},
+   "remotion": "<Sequence> 里画面和 <Audio> 分开放，<Audio> 的 from 比画面早 0.3–1 秒。",
+   "editor": "剪映：选中片段点「分离音频」，把下一段的音频条往左拖出一截。PR：按住 Alt 单独拖音频的剪辑点，或用「滚动编辑工具」只滚音频。"
+  },
+  "sound": "这条本身就是声音的做法。提前进来的可以是人声、音乐，也可以只是环境声。",
+  "preview": {"note": "预览是无声的示意：底部色条画出画面轨和声音轨怎么错开，白线是播放位置。"},
+  "sources": [{"key": "craft"}, {"key": "own"}], "related": ["tf-l-cut", "tf-hard-cut", "tf-cutaway"]
+ },
+ {
+  "id": "tf-l-cut", "name_cn": "L 剪（声音拖后）", "name_en": "L-cut", "aliases": ["L cut", "声音延后", "音频后置", "拖声"],
+  "kind": "转场", "type": "剪切", "level": "进阶",
+  "summary": "画面已经切到下一个镜头了，上一个镜头的声音还在继续。时间线上声音轨比画面轨长出一截，形状像字母 L。",
+  "feel": "话还在说、画面已经在给证据，信息密度高又不乱。",
+  "use_when": "口播最常用的一招：人说着话，画面切到他正在讲的东西（产品、图表、现场），声音不断。这其实就是「B-roll 盖口播」的起点。对话里切到听的人看反应。",
+  "avoid_when": "这句话需要看到人的表情才有说服力时（承诺、道歉、关键观点），别切走。",
+  "genres": ["科普竖屏", "数字人口播", "宣传广告"], "mood": ["稳定克制"], "position": ["段内"],
+  "duration": "声音拖后多久都行，常见是一整句（1–5 秒）。",
+  "pitfalls": "切过去的画面和正在说的话没关系，观众会走神。画面切走的时间点要落在句子里的重音或关键词上，不要落在句子开头的虚词上。",
+  "how": {
+   "ffmpeg": {"note": "声音整条用口播的音轨不动（-map 0:a），画面在中途换成另一段：对画面做 trim + concat，音频直接取原口播。等于「换画面不换声音」。这条思路没在本机验声音（本机保持静音）。"},
+   "remotion": "口播的 <Audio> 贯穿全程；画面用 <Sequence> 在中间换成别的素材。",
+   "editor": "剪映：把 B-roll 放到口播上面一层（画中画轨）盖住画面，口播的声音自然还在。PR：按住 Alt 把视频剪辑点往左拖。"
+  },
+  "sound": "这条本身就是声音的做法。",
+  "preview": {"note": "预览是无声的示意：底部色条画出画面轨和声音轨怎么错开，白线是播放位置。"},
+  "sources": [{"key": "craft"}, {"key": "own"}], "related": ["tf-j-cut", "tf-cutaway"]
+ },
+ {
+  "id": "tf-match-cut", "name_cn": "匹配剪辑", "name_en": "Match cut", "aliases": ["相似转场", "图形匹配", "动作匹配", "同位置换景", "graphic match", "match on action"],
+  "kind": "转场", "type": "剪切", "level": "进阶",
+  "summary": "前后两个镜头里，主体的形状、位置或动作对得上，硬切过去像「变」了一下。预览是位置匹配：人站在画面中间，切到站在同一位置的兔子。",
+  "feel": "巧、有设计感；把两样东西在观众脑子里连起来（「它就像它」）。",
+  "use_when": "科普里做类比：圆的细胞切到圆的星球、过去的机器切到现在的机器。广告里同一个产品换场景、同一个人换衣服换地点。开头用一个漂亮的匹配剪辑很抓人。",
+  "avoid_when": "两样东西没有意义上的联系，只是形状像，会显得为了炫而炫。素材对不齐时别硬做。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["轻快活泼", "科技感"], "position": ["开头", "段落切换", "高潮"],
+  "duration": "0 帧（硬切）；想柔一点可以加 4–8 帧叠化。",
+  "pitfalls": "位置和大小差一点就不成立，要在后期用缩放、平移把两个主体对齐（预览里两段都裁切过才对上）。前一个镜头结尾和后一个镜头开头的运动方向、速度也要一致。用 AI 生成时两段分开出很难对齐，要用同一张构图图当参考或者用首尾帧。",
+  "how": {
+   "ffmpeg": {"note": "配方里对两段分别 crop + scale，把主体挪到画面同一位置再 concat。crop 的数字要对着画面一点点调。"},
+   "hyperframes": ["hfpart-match-cut", "hfpart-text-match-cut", "hfpart-type-match-cut"],
+   "editor": "剪映 / PR：把后一段叠在前一段上面、不透明度调到 50%，移动缩放到主体重合，再把不透明度调回 100% 并把它接到前一段后面。",
+   "prompt": {"cn": "（出图阶段）两张图用同一构图：主体在画面正中，占画面高度三分之二，正面，背景不同。再各自生成视频，开头和结尾各留半秒不动。", "en": "Same composition for both shots: subject centered, filling two thirds of the frame height, front view; only the background changes. Hold still for half a second at the start and end.", "note": "视频模型不会自己做匹配剪辑，提示词只负责让两段构图一致，对齐和切点在后期做。没在模型上试过这两句。"}
+  },
+  "sound": "切的那一下配一个短促的音效（敲击、拍手、鼓点）会更「对上了」。",
+  "sources": [{"key": "craft"}, {"key": "own"}], "related": ["tf-hard-cut", "tf-smash-cut"],
+  "see_also": [{"id": "cm-match-move", "why": "运镜库里的「匹配运动转场」：靠前后镜头运动方向一致来接"}, {"id": "cm-morph-motion", "why": "变形着过去而不是切过去"}]
+ },
+ {
+  "id": "tf-cutaway", "name_cn": "插入镜头（B-roll 盖口播）", "name_en": "Cutaway / B-roll insert", "aliases": ["切出", "插入画面", "空镜盖口播", "B 卷", "insert shot"],
+  "kind": "转场", "type": "剪切", "level": "基础",
+  "summary": "口播画面中间切出去放几秒别的画面（讲到的东西、图表、现场），再切回人。声音一直是口播。",
+  "feel": "不闷、有证据；观众看到了他说的东西。",
+  "use_when": "口播和科普的主力做法：每说到一个具体的东西就给画面。用来盖住跳切的接缝、数字人两段之间的接缝、数字人口型或手不自然的地方。",
+  "avoid_when": "说的是观点、情绪、承诺，需要看人脸时。B-roll 和话对不上时宁可不放。",
+  "genres": ["科普竖屏", "数字人口播", "宣传广告"], "mood": ["稳定克制", "轻快活泼"], "position": ["段内"],
+  "duration": "每次 1.5–4 秒；竖屏口播里人脸连续出现一般不超过 5–8 秒就该有一次插入或换景别。",
+  "pitfalls": "插入太短（不到 1 秒）观众看不清是什么。插入画面全是和内容无关的「氛围素材」会很假。回到口播时人的姿势和切出去之前差太多会别扭，尽量在一句话结束处回来。",
+  "how": {
+   "ffmpeg": {"note": "配方：口播 trim 出前后两段，中间 concat 进 B-roll。声音整条用口播原音轨（-map 0:a），不跟着画面剪。"},
+   "remotion": "口播视频铺满全程，B-roll 用 <Sequence from durationInFrames> 叠在上面一层。",
+   "editor": "剪映：B-roll 拖到主轨上方的画中画轨，盖住对应那几秒；记得把 B-roll 自带的声音关掉。"
+  },
+  "sound": "B-roll 自带的环境声可以留一点点（-20 dB 左右）增加真实感，不要盖过人声。",
+  "sources": [{"key": "craft"}, {"key": "own"}], "related": ["tf-l-cut", "tf-jump-cut", "fx-pip", "fx-split-screen"]
+ },
+ {
+  "id": "tf-smash-cut", "name_cn": "猛切", "name_en": "Smash cut", "aliases": ["撞切", "突切", "反差切", "smash"],
+  "kind": "转场", "type": "剪切", "level": "进阶",
+  "summary": "从很安静的画面突然硬切到很吵、很激烈的画面（或者反过来），声音也在同一帧突变。预览：安静的草地直接切到机器人。",
+  "feel": "吓一跳、反转、好笑。",
+  "use_when": "反转和包袱：「你以为……其实……」的那个「其实」。从铺垫直接砸进高潮。科普里从日常场景切到惊人的事实。",
+  "avoid_when": "一条片子用一两次就够，多了没效果。前后反差不够大时它就只是一个普通硬切。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["紧张冲击", "轻快活泼"], "position": ["开头", "高潮"],
+  "duration": "0 帧。前面那个安静的镜头要够长（至少 2 秒），反差才立得住。",
+  "pitfalls": "效果一半靠声音：切之前把音乐和环境声收得很轻甚至停一拍，切的那一帧声音突然进来。只切画面不动声音就没有「猛」。切点常落在一句话说到一半的地方（话被打断）。",
+  "how": {
+   "ffmpeg": {"note": "画面就是 concat。关键在音频：前一段音频结尾不要淡出，后一段开头不要淡入，两段音量差拉开。"},
+   "editor": "所有剪辑软件：硬切，去掉切点上的任何音频过渡；在切点前 0.3–0.5 秒把背景音乐压低或静音。"
+  },
+  "sound": "切点前静一拍，切点上进重音（鼓、撞击、音乐高潮）。到声音库按「冲击」「hit」找。",
+  "preview": {"note": "预览无声，只能看到画面反差；实际效果要配声音。"},
+  "sources": [{"key": "craft"}, {"key": "own"}], "related": ["tf-hard-cut", "tf-match-cut", "tf-dip-to-white"]
+ },
+ {
+  "id": "tf-cross-dissolve", "name_cn": "叠化", "name_en": "Cross dissolve", "aliases": ["交叉溶解", "溶解", "叠变", "淡入淡出转场", "crossfade", "mix"],
+  "kind": "转场", "type": "叠化与淡变", "level": "基础",
+  "summary": "上一个镜头慢慢变透明，下一个镜头同时慢慢显出来，中间有一段两个画面叠在一起。",
+  "feel": "柔和、时间在流动、回忆。",
+  "use_when": "表示时间过去了、换了地点、进入回忆。抒情段落里连接几个空镜。两个镜头硬切太跳又不想引人注意时，加 4–6 帧的极短叠化（叫「软切」）。",
+  "avoid_when": "快节奏的科普和口播里几乎不用长叠化，会拖节奏、显得老气。不要每个镜头之间都加。口播人脸叠人脸会出现「两个头」，很难看。",
+  "genres": ["宣传广告", "科普竖屏"], "mood": ["柔和抒情", "稳定克制"], "position": ["段落切换", "结尾"],
+  "duration": "常规 0.5–1 秒（12–24 帧）；软切 4–6 帧；抒情可到 1.5–2 秒。",
+  "pitfalls": "两段素材要在切点两边各留出半个转场时长的「余量」，素材不够长时软件会定格最后一帧，看着像卡住。叠化期间两个画面都在动、方向相反会很乱。",
+  "how": {
+   "ffmpeg": {"xfade": "fade（匀速）/ fadeslow / fadefast / dissolve（颗粒状溶解）", "note": "xfade 的 offset = 第一段时长 − 转场时长；两段的分辨率、帧率、时间基要一致。要缓入缓出看 xfade-easing。"},
+   "gl": ["Fade"],
+   "remotion": "@remotion/transitions 的 fade()；另有 dissolve（见 presentations 目录）。",
+   "hyperframes": ["hf-transitions-dissolve", "hfpart-fade-through"],
+   "editor": "剪映：转场 > 叠化 > 叠化（位置未核实）。PR：视频过渡 > 溶解 > 交叉溶解（默认转场，快捷键 Ctrl+D）。达芬奇：Cross Dissolve。"
+  },
+  "sound": "声音同步做交叉淡化（ffmpeg 的 acrossfade），时长和画面一样或略长。",
+  "sources": [{"key": "ffmpeg"}, {"key": "gl-transitions"}, {"key": "remotion"}, {"key": "own"}], "related": ["tf-dip-to-black", "tf-blur-transition", "tf-fade-in-out"]
+ },
+ {
+  "id": "tf-dip-to-black", "name_cn": "闪黑", "name_en": "Dip to black / Fade through black", "aliases": ["黑场过渡", "淡入黑", "经黑转场", "fade to black"],
+  "kind": "转场", "type": "叠化与淡变", "level": "基础",
+  "summary": "上一个镜头暗下去变成全黑，再从黑里亮出下一个镜头。",
+  "feel": "一章结束、喘口气、沉一下。",
+  "use_when": "大段落之间：讲完一个部分换下一个部分。时间跨度很大的跳转。严肃内容里给观众一个消化的停顿。",
+  "avoid_when": "短视频前 3 秒别出现黑场（会被划走）。一条 1 分钟的竖屏片最多用一两次。节奏快的片子里它等于踩了一脚刹车。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["稳定克制", "柔和抒情"], "position": ["段落切换", "结尾"],
+  "duration": "0.5–1 秒；想干脆就 8–12 帧（那种快的也叫「闪黑」）。",
+  "pitfalls": "黑场停太久（超过半秒全黑）在手机上像视频卡了或结束了。背景音乐不要跟着断，音乐压低一点连过去。",
+  "how": {
+   "ffmpeg": {"xfade": "fadeblack", "note": "要中间黑得久一点：改成前段 fade=t=out、后段 fade=t=in 再 concat，中间可垫几帧黑。"},
+   "gl": ["FadeColor"],
+   "remotion": "两个 <Sequence> 各自做 opacity 的淡出 / 淡入，底色黑；或 fade() 配黑色中间帧。",
+   "hyperframes": ["hfpart-fade-through"],
+   "editor": "剪映：转场 > 叠化 > 闪黑（位置未核实）。PR：视频过渡 > 溶解 > 渐隐为黑色（Dip to Black）。"
+  },
+  "sound": "声音压低但不断；可以配一个低沉的「呼」。",
+  "sources": [{"key": "ffmpeg"}, {"key": "gl-transitions"}, {"key": "own"}], "related": ["tf-dip-to-white", "tf-cross-dissolve", "tf-fade-in-out"]
+ },
+ {
+  "id": "tf-dip-to-white", "name_cn": "闪白", "name_en": "Dip to white / Flash", "aliases": ["白闪", "闪光转场", "曝光过渡", "flash cut", "fade through white"],
+  "kind": "转场", "type": "叠化与淡变", "level": "基础",
+  "summary": "上一个镜头迅速变亮成全白，再从白里显出下一个镜头，像闪光灯闪了一下。",
+  "feel": "亮、提神、「咔嚓」；回忆闪回、灵光一现。",
+  "use_when": "卡点：音乐重拍上闪一下换画面。产品亮相、揭晓答案的那一下。闪回。连续几张照片或截图快速切换时每次带一个极短的白闪。",
+  "avoid_when": "深色调、安静的片子里白闪很刺眼。夜里看手机的人会被晃到，别连着闪很多次；连续高频闪烁有引发光敏不适的风险。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["轻快活泼", "紧张冲击"], "position": ["段落切换", "高潮", "开头"],
+  "duration": "很短：4–10 帧（0.15–0.4 秒）。超过半秒就成了「白场过渡」，味道不一样。",
+  "pitfalls": "闪白没对上音乐的拍子就是白晃一下。白闪时长太长会像曝光失误。画面上有白底字幕时，闪白那几帧字会消失。",
+  "how": {
+   "ffmpeg": {"xfade": "fadewhite", "note": "配方里 duration=0.5 是为了预览看得清，实际卡点用 0.2–0.3。"},
+   "gl": ["FadeColor"],
+   "hyperframes": ["hf-flash-through-white", "hf-transitions-light"],
+   "editor": "剪映：转场 > 叠化 > 闪白（位置未核实）。PR：视频过渡 > 溶解 > 渐隐为白色（Dip to White）。"
+  },
+  "sound": "相机快门「咔嚓」、短促的「嗖」或镲片。到声音库按「闪」「shutter」「whoosh」找。",
+  "sources": [{"key": "ffmpeg"}, {"key": "gl-transitions"}, {"key": "own"}], "related": ["tf-dip-to-black", "tf-light-leak-transition", "tf-smash-cut"]
+ },
+ {
+  "id": "tf-fade-in-out", "name_cn": "淡入 / 淡出", "name_en": "Fade in / Fade out", "aliases": ["渐显", "渐隐", "黑起", "黑落", "fade from black", "fade to black"],
+  "kind": "转场", "type": "叠化与淡变", "level": "基础",
+  "summary": "片子开头从黑慢慢亮起来（淡入），片子结尾慢慢暗到黑（淡出）。",
+  "feel": "开始了 / 结束了；正式、完整。",
+  "use_when": "片尾：最后一个画面或 logo 淡出到黑，音乐一起收。横屏的品牌片、宣传片开头。",
+  "avoid_when": "竖屏短视频的开头不要淡入：第一帧就要是有内容的画面，从黑起会丢掉前半秒的注意力，封面帧也会变黑。",
+  "genres": ["宣传广告", "科普竖屏"], "mood": ["稳定克制", "柔和抒情"], "position": ["开头", "结尾"],
+  "duration": "淡出 0.5–1.5 秒；淡入 0.3–1 秒。",
+  "pitfalls": "只淡画面不淡声音，结尾会「戛然而止」。淡出的时候画面上的字幕、logo 要一起淡，别留一层浮在黑底上。",
+  "how": {
+   "ffmpeg": {"note": "fade=t=in:st=开始秒:d=时长，fade=t=out:st=开始秒:d=时长。声音用 afade，参数一样。"},
+   "remotion": "用 interpolate(frame, [0, 15], [0, 1]) 控制 opacity。",
+   "editor": "剪映：选中片段 > 动画 > 入场动画「渐显」、出场动画「渐隐」（位置未核实）。PR：片头片尾各加一个「渐隐为黑色」。"
+  },
+  "sound": "音乐同步淡出，时长比画面略长一点更自然。",
+  "sources": [{"key": "ffmpeg"}, {"key": "own"}], "related": ["tf-dip-to-black", "tf-cross-dissolve"]
+ },
+ {
+  "id": "tf-push", "name_cn": "推移（滑动）", "name_en": "Push / Slide", "aliases": ["推入", "滑入", "平移转场", "左移", "上移", "slide", "push"],
+  "kind": "转场", "type": "推移与擦除", "level": "基础",
+  "summary": "新画面从一边进来，把旧画面整个推出去，两个画面像并排的两页一起移动。",
+  "feel": "翻到下一页、下一条、下一步；有方向感。",
+  "use_when": "并列的内容：第一点、第二点、第三点；步骤一、步骤二。界面录屏之间翻页。竖屏里上下推像刷短视频，适合「下一个例子」。",
+  "avoid_when": "前后内容不是并列关系时别用。实拍人物镜头之间用推移会显得像幻灯片。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["轻快活泼", "科技感"], "position": ["段内", "段落切换"],
+  "duration": "0.3–0.5 秒（8–12 帧），要带缓动（先快后慢）。",
+  "pitfalls": "匀速移动很生硬，一定要加缓动。同一组并列内容方向要统一（都向左或都向上），方向乱变观众会晕。推移过程中画面上的字看不清，别让关键信息落在这几帧。",
+  "how": {
+   "ffmpeg": {"xfade": "slideleft / slideright / slideup / slidedown", "note": "xfade 自带的是匀速；要缓动用 xfade-easing 的 expr，或在 Remotion / HyperFrames 里做。"},
+   "remotion": "@remotion/transitions 的 slide({direction: 'from-right'})，timing 用 springTiming() 就有缓动。另有 push-cut。",
+   "hyperframes": ["hf-transitions-push", "hfpart-shared-axis-z"],
+   "editor": "剪映：转场 > 幻灯片（或「运镜」）里的 左移 / 右移 / 上移 / 下移（位置未核实）。PR：视频过渡 > 滑动 > 推（Push）。"
+  },
+  "sound": "短「嗖」（whoosh），方向感和画面一致。",
+  "sources": [{"key": "ffmpeg"}, {"key": "remotion"}, {"key": "xfade-easing"}, {"key": "own"}], "related": ["tf-wipe", "tf-whip-post", "tf-color-block-wipe"]
+ },
+ {
+  "id": "tf-wipe", "name_cn": "擦除（划像）", "name_en": "Wipe", "aliases": ["划变", "线性擦除", "划入", "扫换", "linear wipe"],
+  "kind": "转场", "type": "推移与擦除", "level": "基础",
+  "summary": "一条边界线扫过画面，线扫过的地方露出新画面。两个画面本身都不动，只是分界线在动。",
+  "feel": "老电影、漫画分格；「与此同时，另一边」。",
+  "use_when": "前后对比（改造前 / 改造后、旧款 / 新款）：擦到一半停住就是对比图。换地点、换角色线。配合一个真实的遮挡物（柱子、人走过）来擦会很高级。",
+  "avoid_when": "单纯为了换镜头而擦，会显得像九十年代的婚礼录像。一条片子里别混用好几种擦除方向和形状。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["轻快活泼", "复古怀旧"], "position": ["段内", "段落切换"],
+  "duration": "0.4–0.8 秒。",
+  "pitfalls": "硬边的擦除线很像 PPT，给边缘一点羽化（ffmpeg 用 smoothleft）或者在线上压一条色条（见「色块扫屏」）。",
+  "how": {
+   "ffmpeg": {"xfade": "wipeleft / wiperight / wipeup / wipedown（硬边）；smoothleft 等（软边）；wipetl 等（斜向）；diagtl 等（斜向软边）", "note": "要做「停在一半的前后对比」不用 xfade，用 crop + hstack 或 blend 自己控制分界线位置。"},
+   "gl": ["DirectionalWipe", "LumaWipe"],
+   "remotion": "@remotion/transitions 的 wipe({direction: 'from-left'})；clock-wipe 是时钟指针式。",
+   "hyperframes": ["hfpart-directional-wipe", "hfpart-before-after-wipe", "hfpart-curtain-reveal"],
+   "editor": "剪映：转场里的「向左擦除 / 向右擦除」（分类名未核实）。PR：视频过渡 > 擦除 > 划出（Wipe）、渐变擦除（Gradient Wipe，可加羽化）。"
+  },
+  "sound": "轻的「唰」。做前后对比时可以不配。",
+  "sources": [{"key": "ffmpeg"}, {"key": "gl-transitions"}, {"key": "remotion"}, {"key": "own"}], "related": ["tf-push", "tf-iris", "tf-color-block-wipe"],
+  "see_also": [{"id": "cm-occlusion-transition", "why": "拍的时候就用遮挡物划过镜头的做法"}, {"id": "seedcam-obj08-wipereveal", "why": "遮挡物划开揭示主体"}]
+ },
+ {
+  "id": "tf-iris", "name_cn": "圆形擦除（光圈）", "name_en": "Iris wipe / Circle open", "aliases": ["圈入圈出", "圆形展开", "圆形划像", "光圈转场", "iris in", "iris out", "circle reveal"],
+  "kind": "转场", "type": "推移与擦除", "level": "进阶",
+  "summary": "新画面从一个小圆点开始，圆越来越大直到盖满全屏（圈入）；反过来是画面缩成一个圆点消失（圈出）。",
+  "feel": "卡通、默片、俏皮；「看这里」。",
+  "use_when": "轻松搞笑的内容收尾（圈出停在人脸上）。把注意力引到画面上某一个点：圆心放在那个点上。从一个圆形的东西（镜头、眼睛、按钮）展开到下一个场景。",
+  "avoid_when": "严肃、高级感的片子。圆心随便放在正中间、和画面内容没关系时就只是花哨。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["轻快活泼", "复古怀旧"], "position": ["段落切换", "结尾"],
+  "duration": "0.5–0.8 秒。",
+  "pitfalls": "ffmpeg 自带的 circleopen 圆心固定在画面正中、边缘是软的，想要圆心跟着主体、或者硬边带描边，得用 Remotion / HyperFrames 或剪辑软件的蒙版关键帧。竖屏里圆要扩到盖住上下两端，时长要给够。",
+  "how": {
+   "ffmpeg": {"xfade": "circleopen（圈入）/ circleclose（圈出）；rectcrop、circlecrop 是先缩到黑再放开", "note": "圆心只能在正中。"},
+   "gl": ["CircleOpen", "ZoomInCircles"],
+   "remotion": "@remotion/transitions 的 iris()。",
+   "hyperframes": ["hf-sdf-iris", "hfpart-iris-reveal", "hf-transitions-radial"],
+   "editor": "剪映：转场里的「圆形遮罩」类，或给上层片段加「圆形蒙版」打关键帧（位置未核实）。PR：视频过渡 > 划像 > 圆划像（Iris Round）。"
+  },
+  "sound": "上扬的「咻」或卡通感的「啵」。",
+  "sources": [{"key": "ffmpeg"}, {"key": "gl-transitions"}, {"key": "remotion"}, {"key": "own"}], "related": ["tf-wipe", "tf-zoom-through"],
+  "see_also": [{"id": "cm-into-eye", "why": "真的推进眼睛 / 圆形物体里再出来的拍法"}]
+ },
+ {
+  "id": "tf-zoom-through", "name_cn": "缩放穿越", "name_en": "Zoom through / Zoom transition", "aliases": ["推近转场", "放大转场", "穿越转场", "缩放转场", "zoom in transition", "cross zoom"],
+  "kind": "转场", "type": "缩放与模糊", "level": "进阶",
+  "summary": "旧画面快速放大冲向观众，新画面从中心由小变大顶上来，像穿过上一个画面进到了下一个。",
+  "feel": "冲、深入、「钻进去看」。",
+  "use_when": "从整体进到细节（地图 → 城市、设备 → 芯片、标题 → 正文）。科普里「我们放大来看」。卡点、节奏快的开头。",
+  "avoid_when": "前后内容没有「进去」的关系时。连续用三次以上会晕。口播人脸之间别用。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["紧张冲击", "科技感"], "position": ["开头", "段落切换", "高潮"],
+  "duration": "0.3–0.5 秒，旧画面加速放大、新画面减速到位。",
+  "pitfalls": "ffmpeg 自带的 xfade=zoomin 中间会糊成一片纯色，观感差，配方里是自己用 scale + overlay 写的。放大的中心点最好对着画面里真有东西的位置。旧画面放大到 3 倍会很糊，本来就该配径向模糊盖住（配方里没加模糊）。",
+  "how": {
+   "ffmpeg": {"note": "配方做法：A 用 scale（eval=frame）在最后 0.4 秒从 1 倍加速放到 3 倍再 crop 回原尺寸；B 延后到切点、从 0.3 倍减速长到 1 倍并淡入，overlay 在 A 的正中。把 2.1 和 0.4 换成自己的切点和时长。"},
+   "gl": ["CrossZoom", "SimpleZoom", "DreamyZoom"],
+   "remotion": "@remotion/transitions 的 cross-zoom、zoom-blur、zoom-in-out、dreamy-zoom（presentations 目录里有，参数没逐个看）。",
+   "hyperframes": ["hfpart-zoom-through-transition", "hf-cinematic-zoom", "hf-transitions-scale", "hfpart-parallax-zoom"],
+   "editor": "剪映：转场 > 运镜 > 推近 / 拉远（位置未核实）。PR：用「变换」效果给缩放打关键帧并开运动模糊，或装转场预设。"
+  },
+  "sound": "由低到高的「嗖」（riser + whoosh），落点配一个轻的撞击。",
+  "sources": [{"key": "gl-transitions"}, {"key": "remotion"}, {"key": "own"}], "related": ["tf-whip-post", "tf-blur-transition", "tf-iris"],
+  "see_also": [{"id": "cm-zoom-transition", "why": "拍的时候急推接急拉的做法"}, {"id": "cm-push-into-black", "why": "推进一个物体（黑）再出来"}, {"id": "cm-through-screen-mirror", "why": "穿进屏幕 / 镜子"}]
+ },
+ {
+  "id": "tf-blur-transition", "name_cn": "模糊转场", "name_en": "Blur transition / Blur dissolve", "aliases": ["模糊过渡", "虚化转场", "失焦转场", "blur cross", "defocus"],
+  "kind": "转场", "type": "缩放与模糊", "level": "基础",
+  "summary": "旧画面变模糊，在最糊的时候换成新画面，再变清楚。像相机失焦再对上焦。",
+  "feel": "柔、梦、思绪飘走又回来。",
+  "use_when": "进入回忆或想象、从现实切到示意动画。生活方式类、情感类内容换场景。比叠化稍微「现代」一点的柔和过渡。",
+  "avoid_when": "信息密集的科普段落（糊的那几帧什么也看不清）。画面上有字幕时，字也会一起糊，要把字幕放在转场之上的图层。",
+  "genres": ["宣传广告", "科普竖屏"], "mood": ["柔和抒情"], "position": ["段落切换"],
+  "duration": "0.4–0.8 秒。",
+  "pitfalls": "模糊程度不够就只是一个看不清的叠化；要糊到认不出形状再换。ffmpeg 的 hblur 只有横向模糊，味道接近「横向甩」。",
+  "how": {
+   "ffmpeg": {"xfade": "hblur（横向模糊）", "note": "要各向同性的失焦感：两段各自用 gblur 配 enable 在切点前后加模糊，中间再套一个短 fade。"},
+   "gl": ["Dreamy"],
+   "remotion": "@remotion/transitions 的 blur-slide、linear-blur、zoom-blur。",
+   "hyperframes": ["hf-transitions-blur"],
+   "editor": "剪映：转场 > 模糊（位置未核实）。PR：两段各加「高斯模糊」打关键帧，中间叠化。"
+  },
+  "sound": "柔的气声或反向的钢琴 / 铃音。",
+  "sources": [{"key": "ffmpeg"}, {"key": "gl-transitions"}, {"key": "remotion"}, {"key": "own"}], "related": ["tf-cross-dissolve", "tf-whip-post", "tf-zoom-through"]
+ },
+ {
+  "id": "tf-whip-post", "name_cn": "甩镜转场（后期做）", "name_en": "Whip pan transition (in post)", "aliases": ["甩镜", "快摇转场", "横甩", "swish pan", "whip"],
+  "kind": "转场", "type": "缩放与模糊", "level": "进阶",
+  "summary": "画面像被猛地往一边甩，拖出很强的横向模糊，模糊里换成新画面再停住。这里是用后期（滑动 + 方向模糊）做出来的，不是真的甩摄影机。",
+  "feel": "快、有劲、「转头一看」。",
+  "use_when": "换地点、换话题时保持高能量。vlog、探店、产品多场景快切。卡点。",
+  "avoid_when": "安静、高级的片子。前后两个镜头本身都是静止的大头口播时，甩一下会很突兀。",
+  "genres": ["宣传广告", "科普竖屏"], "mood": ["紧张冲击", "轻快活泼"], "position": ["段落切换", "高潮"],
+  "duration": "0.2–0.4 秒（6–10 帧），越短越像真的。",
+  "pitfalls": "模糊方向必须和滑动方向一致。没有模糊只有滑动，就成了「推移」。后期甩镜的破绽是起点和落点太稳，在前一个镜头结尾、后一个镜头开头各加两三帧同方向的小位移会真很多。",
+  "how": {
+   "ffmpeg": {"note": "配方：xfade=slideleft 做 0.3 秒滑动，再用 gblur（sigma=40 横向、sigmaV=0.5 竖向几乎不糊）只在切点前后 0.5 秒开启。"},
+   "gl": ["DirectionalWarp"],
+   "hyperframes": ["hf-whip-pan", "hfpart-whip-pan-cut"],
+   "editor": "剪映：转场 > 运镜 里的「向左 / 向右」甩类（名称未核实）。PR：两段各加「方向模糊」+ 位置关键帧，或把「变换」效果的快门角度调到 180 以上。",
+   "prompt": {"cn": "镜头结尾：摄影机突然向右快速甩动，画面变成横向的运动模糊。（下一个镜头开头：从向右的运动模糊中甩停，画面稳住。）", "en": "At the end of the shot the camera whips rapidly to the right, the image smearing into horizontal motion blur. (Next shot: starts in a rightward motion blur and snaps to a stop.)", "note": "真甩镜头的做法和各模型写法在运镜库 cm-whip-transition，那里更全。"}
+  },
+  "sound": "短而利落的「嗖」，几乎是这个转场的标配。",
+  "sources": [{"key": "ffmpeg"}, {"key": "gl-transitions"}, {"key": "own"}], "related": ["tf-push", "tf-blur-transition", "tf-zoom-through"],
+  "see_also": [{"id": "cm-whip-transition", "why": "拍出来 / 让视频模型生成的真甩镜，含提示词和翻车点"}, {"id": "cm-spin-transition", "why": "旋转着甩过去"}]
+ },
+ {
+  "id": "tf-glitch-transition", "name_cn": "故障转场", "name_en": "Glitch transition", "aliases": ["毛刺转场", "信号干扰", "RGB 分离转场", "glitch", "digital distortion"],
+  "kind": "转场", "type": "风格化转场", "level": "进阶",
+  "summary": "切换的那几帧画面像信号出错：红蓝色边错开、横条撕裂、雪花噪点，然后恢复成新画面。",
+  "feel": "科技、赛博、出事了、系统被入侵。",
+  "use_when": "科技、AI、游戏、网络安全类话题。讲「出错了」「崩了」「被黑了」的那一下。潮流感的开头。",
+  "avoid_when": "和科技无关的内容（美食、亲子、医疗）。用多了观众会累，一条片子两三次以内。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["科技感", "紧张冲击"], "position": ["开头", "段落切换", "高潮"],
+  "duration": "0.2–0.4 秒。",
+  "pitfalls": "故障持续太久会让人以为视频真坏了。噪点多的那几帧码率会飙升，平台二次压缩后容易变成一片马赛克（本库这条预览就比别的大三倍）。",
+  "how": {
+   "ffmpeg": {"note": "配方：xfade=hlslice（横条切片）做底，再用 rgbashift（红蓝各偏 14 像素）和 noise 只在切点前后 0.4 秒开启。"},
+   "gl": ["GlitchMemories", "GlitchDisplace"],
+   "hyperframes": ["hf-glitch", "hfpart-chromatic-aberration-wipe", "hf-transitions-distortion"],
+   "editor": "剪映：转场 > 故障（位置未核实）。PR / AE：调整图层上加「波形变形」「色彩平衡 RGB 偏移」，持续几帧。"
+  },
+  "sound": "电流声、数字「滋滋」声。到声音库按「glitch」「电流」找。",
+  "sources": [{"key": "ffmpeg"}, {"key": "gl-transitions"}, {"key": "own"}], "related": ["fx-rgb-glitch", "tf-dip-to-white"]
+ },
+ {
+  "id": "tf-color-block-wipe", "name_cn": "色块扫屏（图形转场）", "name_en": "Color block wipe / Graphic wipe", "aliases": ["图形转场", "色块转场", "MG 转场", "形状转场", "shape transition", "panel wipe"],
+  "kind": "转场", "type": "风格化转场", "level": "进阶",
+  "summary": "一块纯色（品牌色）从一边扫过全屏，盖住画面的瞬间底下换成新画面，色块扫走后露出来。常带第二条颜色跟在后面。",
+  "feel": "设计过、品牌感、动画片头。",
+  "use_when": "科普片换章节：色块上可以顺便带章节号或小标题。品牌片里用品牌色串起全片。从实拍切到动画信息页。",
+  "avoid_when": "每个镜头都扫一次就成了模板片。色块颜色和片子配色不搭时很扎眼。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["轻快活泼", "科技感"], "position": ["段落切换", "开头"],
+  "duration": "0.5–0.7 秒，色块盖满全屏的时间点就是画面的切点。",
+  "pitfalls": "底下画面的切点必须藏在色块完全盖住的那一帧，早一帧晚一帧都会穿帮。匀速扫很呆，要先快后慢。颜色用片子已有的强调色，不要临时挑一个。",
+  "how": {
+   "ffmpeg": {"note": "配方：画面是 concat 硬切（切点 2.5 秒）；两块全屏纯色（color 源）用 overlay 从右到左移过去，x 用时间表达式，主色块在 2.5 秒时正好盖满；第二块晚 0.07 秒跟着。改颜色改 c=，改方向改 x 的表达式。配方是匀速的。"},
+   "remotion": "自定义 presentation，或在两个 <Sequence> 上面叠一层 <AbsoluteFill> 色块做位移动画。",
+   "hyperframes": ["hf-transitions-cover", "hfpart-curtain-reveal", "hf-hw-scribble-transition"],
+   "editor": "剪映：转场 > MG 动画 / 幻灯片 类里的色块转场（位置未核实）；或自己放一个纯色素材打位置关键帧。AE：形状图层 + 位置关键帧 + 缓动。"
+  },
+  "sound": "有质感的「唰」，色块盖满时可以加一个轻的「嗒」。",
+  "sources": [{"key": "ffmpeg"}, {"key": "own"}], "related": ["tf-wipe", "tf-push"]
+ },
+ {
+  "id": "tf-light-leak-transition", "name_cn": "漏光转场", "name_en": "Light leak transition", "aliases": ["光效转场", "炫光转场", "胶片烧光", "film burn", "light flash"],
+  "kind": "转场", "type": "风格化转场", "level": "进阶",
+  "summary": "一片橙红色的暖光漫过画面，最亮的时候底下叠化成新画面，光再退掉。像老胶片相机漏进了光。",
+  "feel": "温暖、怀旧、夏天、旅行。",
+  "use_when": "生活方式、旅行、情感类内容换场景。回忆段落。想要比闪白更暖更柔的「亮一下」。",
+  "avoid_when": "冷色调的科技片。数据、界面类画面（暖光会把数字盖住）。",
+  "genres": ["宣传广告"], "mood": ["复古怀旧", "柔和抒情"], "position": ["段落切换"],
+  "duration": "0.6–1.2 秒，光比底下的叠化长一些。",
+  "pitfalls": "程序生成的渐变光比较「平」，不如真实拍摄的漏光素材有层次；要质感就找实拍的漏光素材用「滤色」叠。光的混合模式必须是滤色（screen）或相加，用普通叠加会把画面盖成一片橙色。",
+  "how": {
+   "ffmpeg": {"note": "配方：底下是 0.4 秒的 xfade=fade；用 gradients 源生成橙色渐变、模糊、fade 控制它亮起和退去，再用 blend=all_mode=screen 叠上去。两路都先转 format=gbrp，否则滤色的颜色不对。"},
+   "remotion": "@remotion/transitions 的 film-burn。",
+   "hyperframes": ["hf-light-leak", "hf-transitions-light"],
+   "editor": "剪映：转场 > 光效（位置未核实）。PR / 达芬奇：把漏光素材放上层，混合模式选「滤色」，盖在切点上。"
+  },
+  "sound": "柔和的气声、胶片机的轻微转动声。",
+  "sources": [{"key": "ffmpeg"}, {"key": "remotion"}, {"key": "own"}], "related": ["fx-light-leak", "tf-dip-to-white", "fx-film-grain"]
+ }
+]

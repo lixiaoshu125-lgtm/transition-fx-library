@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>转场特效库</title>
+<style>
+:root{--bg:#fff;--line:#dcdfe5;--text:#16181d;--dim:#5d6470;--accent:#c2560a;--chip:#f0f1f4;--soft:#f6f7f9;--ok:#1a7f4b;--warn:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0 6px 0 0;white-space:nowrap}
+.count{color:var(--dim);white-space:nowrap}
+#q{flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-family:inherit}
+button{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+button.on{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:600}
+.wrap{display:flex;align-items:flex-start}
+aside{width:228px;flex:none;padding:12px 10px 40px 16px;position:sticky;top:57px;max-height:calc(100vh - 57px);overflow:auto}
+aside h3{font-size:12.5px;margin:14px 0 6px;font-weight:600}
+.f{display:flex;flex-wrap:wrap;gap:5px}
+.f span{background:var(--chip);border:1px solid transparent;border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer;user-select:none;white-space:nowrap}
+.f span i{font-style:normal;color:var(--dim);margin-left:4px;font-size:11px}
+.f span.on{background:var(--accent);color:#fff}.f span.on i{color:#ffe3cc}
+main{flex:1;min-width:0;padding:14px 16px 60px}
+.tip{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-bottom:12px;color:#3a404a;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card:hover{border-color:#9aa1ad;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.pv{position:relative;aspect-ratio:16/9;background:#eef0f3;overflow:hidden}
+.pv video{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.62);border-radius:5px;padding:1px 7px;font-size:11px;color:#fff}
+.badge.fx{background:rgba(194,86,10,.9)}
+.card .b{padding:9px 11px 11px}
+.card .t{font-weight:600;font-size:14.5px}
+.card .e{color:var(--dim);font-size:12px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .s{font-size:12.5px;color:#3a404a;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.tag.ty{color:var(--accent);border-color:#e8b98f}
+#dlg{position:fixed;inset:0;background:rgba(20,24,32,.45);display:none;z-index:20;overflow:auto;padding:24px 12px}
+#dlg.on{display:block}
+.box{max-width:1040px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px 26px;position:relative}
+.box h2{margin:0;font-size:22px}
+.box .en{color:var(--dim);margin-bottom:10px}
+.x{position:absolute;right:14px;top:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}aside{display:none}}
+.box video{width:100%;border-radius:8px;background:#000;display:block}
+.note{color:var(--dim);font-size:12px;margin-top:5px}
+.row{margin:9px 0}.row b{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-bottom:1px}
+.row.yes b{color:var(--ok)}.row.no b{color:var(--warn)}
+h4{margin:20px 0 8px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+.how{border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:8px 0;background:var(--soft)}
+.how .h{font-weight:600;font-size:13px;margin-bottom:3px}
+.how .h small{font-weight:400;color:var(--ok);margin-left:6px}
+pre{background:#16181d;color:#e6e8ec;border-radius:6px;padding:9px 60px 9px 11px;font:12px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-all;margin:6px 0 2px;position:relative}
+.cp{position:absolute;right:6px;top:6px;padding:2px 8px;font-size:11px;background:#2b2f38;color:#fff;border-color:#444}
+.refs h3{font-size:14px;margin:18px 0 8px}
+.reft{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.reft a{display:block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--text);font-size:13px}
+.reft a small{display:block;color:var(--dim);font-size:11.5px}
+.reft a:hover{border-color:var(--accent)}
+.src{font-size:12.5px;color:#3a404a;margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+ <h1>转场特效库</h1>
+ <span id="tabs"></span>
+ <input id="q" placeholder="搜名字、别名、用途，比如：口播、卡点、回忆、对比、xfade">
+ <span class="count" id="count"></span>
+</header>
+<div class="wrap">
+ <aside id="side"></aside>
+ <main>
+  <div class="tip" id="tip"></div>
+  <div class="grid" id="grid"></div>
+  <div class="refs" id="refs" style="display:none"></div>
+ </main>
+</div>
+<div id="dlg"><div class="box" id="box"></div></div>
+<script src="library.js"></script>
+<script>
+const L=window.LIB,R=window.REFS,S=window.SOURCES,M=window.META;
+const st={tab:'全部',q:'',f:{type:new Set(),genres:new Set(),position:new Set(),mood:new Set(),ways:new Set()}};
+const FACETS=[['type','类型'],['genres','片种'],['position','用在片子哪'],['mood','情绪'],['ways','怎么做出来']];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const arr=v=>Array.isArray(v)?v:[v];
+const srcBy=Object.fromEntries((S['收']||[]).map(s=>[s.key,s]));
+const refBy=Object.fromEntries(R.map(r=>[r.id,r]));
+function match(e,skip){
+ if(st.tab==='转场'||st.tab==='特效'){if(e.kind!==st.tab)return false}
+ for(const [k] of FACETS){if(k===skip)continue;const s=st.f[k];if(s.size&&!arr(e[k]).some(x=>s.has(x)))return false}
+ if(st.q){const h=JSON.stringify(e).toLowerCase();if(!st.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>h.includes(w)))return false}
+ return true}
+function draw(){
+ const tabs=['全部','转场','特效','别的库里已有的'];
+ document.getElementById('tabs').innerHTML=tabs.map(t=>`<button class="${st.tab===t?'on':''}" data-tab="${t}">${t}${t==='别的库里已有的'?' '+R.length:t==='全部'?' '+L.length:' '+L.filter(e=>e.kind===t).length}</button>`).join(' ');
+ const isRef=st.tab==='别的库里已有的';
+ document.getElementById('grid').style.display=isRef?'none':'';document.getElementById('refs').style.display=isRef?'':'none';
+ document.getElementById('side').style.visibility=isRef?'hidden':'';
+ const tip=document.getElementById('tip');
+ if(isRef){tip.innerHTML='这些在运镜库和视频风格图鉴里已经有完整的卡（做法、示例片、提示词），这里不重复，只告诉你去哪查。点开会跳到那个库的在线看板。';drawRefs();document.getElementById('count').textContent=R.length+' 条引用';return}
+ tip.innerHTML='新手先记一条：<b>默认用硬切</b>，只有要让观众感到「换话题了 / 时间过去了 / 这里是重点」才加转场或特效。卡片上的小片会自己循环播，点开看什么时候用、怎么做。预览素材是两部开放电影的片段，只用来看效果怎么动。';
+ const list=L.filter(e=>match(e));
+ document.getElementById('count').textContent=list.length+' / '+L.length+' 条';
+ let h='';
+ for(const [k,name] of FACETS){
+  const base=L.filter(e=>match(e,k));const c={};base.forEach(e=>arr(e[k]).forEach(x=>c[x]=(c[x]||0)+1));
+  let opts=k==='type'?[...M.types['转场'],...M.types['特效']]:k==='genres'?M.genres:k==='position'?M.positions:k==='mood'?M.moods:M.ways;
+  opts=opts.filter(o=>c[o]||st.f[k].has(o));
+  h+=`<h3>${name}</h3><div class="f">`+opts.map(o=>`<span class="${st.f[k].has(o)?'on':''}" data-k="${k}" data-v="${esc(o)}">${esc(o)}<i>${c[o]||0}</i></span>`).join('')+'</div>'}
+ document.getElementById('side').innerHTML=h;
+ document.getElementById('grid').innerHTML=list.map(e=>`<div class="card" data-id="${e.id}"><div class="pv">${e.preview?`<video muted loop playsinline preload="none" poster="${e.preview.poster}" data-src="${e.preview.video}"></video>`:''}<span class="badge ${e.kind==='特效'?'fx':''}">${e.kind}</span></div><div class="b"><div class="t">${esc(e.name_cn)}</div><div class="e">${esc(e.name_en)}</div><div class="s">${esc(e.summary)}</div><div class="tags"><span class="tag ty">${esc(e.type)}</span>${e.position.map(p=>`<span class="tag">${esc(p)}</span>`).join('')}</div></div></div>`).join('')||'<p style="color:var(--dim)">没有符合的条目，去掉几个筛选试试。</p>';
+ document.querySelectorAll('.card video').forEach(v=>io.observe(v))}
+const io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+function drawRefs(){
+ const g={};R.forEach(r=>{const k=r.lib+'｜'+r.group;(g[k]=g[k]||[]).push(r)});
+ document.getElementById('refs').innerHTML=Object.entries(g).map(([k,v])=>`<h3>${esc(k)}（${v.length}）</h3><div class="reft">`+v.map(r=>`<a href="${r.url}" target="_blank" rel="noopener">${esc(r.name_cn)}<small>${esc(r.name_en)} · ${esc(r.id)}</small></a>`).join('')+'</div>').join('')}
+function code(t){return `<pre><button class="cp">复制</button><code>${esc(t)}</code></pre>`}
+function refLink(id,why){const r=refBy[id];return r?`<div class="src">→ <a href="${r.url}" target="_blank" rel="noopener">${esc(r.name_cn)}</a>（${esc(r.lib)}，卡号 ${esc(id)}）${why?'：'+esc(why):''}</div>`:''}
+function open(id){
+ const e=L.find(x=>x.id===id);if(!e)return;const h=e.how||{};let how='';
+ if(h.ffmpeg){const f=h.ffmpeg;how+=`<div class="how"><div class="h">ffmpeg${f.tested?'<small>✓ 这段在本机跑通，左边预览就是它渲的</small>':''}</div>${f.xfade?`<div>xfade 转场名：<b>${esc(f.xfade)}</b></div>`:''}${f.filter?code('ffmpeg '+f.inputs.map(n=>'-i '+n+'.mp4').join(' ')+' -filter_complex "'+f.filter+'" -map "[out]" out.mp4'):''}${f.note?`<div>${esc(f.note)}</div>`:''}</div>`}
+ if(h.gl)how+=`<div class="how"><div class="h">gl-transitions</div>转场名：<b>${h.gl.map(esc).join('、')}</b>　<a href="https://gl-transitions.com/" target="_blank" rel="noopener">去官网看预览</a><div class="note">名字核过仓库里有，本机没渲过。</div></div>`;
+ if(h.remotion)how+=`<div class="how"><div class="h">Remotion</div>${esc(h.remotion)}</div>`;
+ if(h.hyperframes)how+=`<div class="how"><div class="h">HyperFrames 零件（到视频风格图鉴看）</div>${h.hyperframes.map(i=>refLink(i)).join('')}</div>`;
+ if(h.editor)how+=`<div class="how"><div class="h">剪辑软件里（剪映 / PR）</div>${esc(h.editor)}</div>`;
+ if(h.prompt)how+=`<div class="how"><div class="h">交给视频模型的提示词</div>${code(h.prompt.cn)}${code(h.prompt.en)}${h.prompt.note?`<div class="note">${esc(h.prompt.note)}</div>`:''}</div>`;
+ const row=(k,v,c)=>v&&v.length?`<div class="row ${c||''}"><b>${k}</b>${esc(Array.isArray(v)?v.join('、'):v)}</div>`:'';
+ document.getElementById('box').innerHTML=`<button class="x" id="x">关闭</button><h2>${esc(e.name_cn)}</h2><div class="en">${esc(e.name_en)}　·　${esc(e.kind)} / ${esc(e.type)}　·　${esc(e.level)}　·　${esc(e.id)}</div>
+ <div class="cols"><div>${e.preview?`<video src="${e.preview.video}" poster="${e.preview.poster}" muted loop autoplay playsinline controls></video>`:''}<div class="note">${esc(e.preview&&e.preview.note||'预览用本机 ffmpeg 渲的，素材是开放电影片段（CC BY，Blender Foundation），只看效果怎么动。')}</div>
+ ${row('长什么样',e.summary)}${row('观众的感觉',e.feel)}${row('别名',e.aliases)}</div>
+ <div>${row('什么时候用',e.use_when,'yes')}${row('什么时候别用',e.avoid_when,'no')}${row('新手常见翻车点',e.pitfalls,'no')}${row('适合的片种',e.genres)}${row('用在片子哪',e.position)}${row('情绪',e.mood)}${row('建议时长',e.duration)}${row('配什么声音',e.sound)}</div></div>
+ <h4>怎么做出来</h4>${how}
+ ${e.see_also.length?`<h4>别的库里相关的</h4>${e.see_also.map(s=>refLink(s.id,s.why)).join('')}`:''}
+ ${e.related.length?`<h4>本库里相近的</h4><div class="f">${e.related.map(i=>{const r=L.find(x=>x.id===i);return r?`<span data-go="${i}">${esc(r.name_cn)}</span>`:''}).join('')}</div>`:''}
+ ${e.user_notes.length?`<h4>用户意见</h4>${e.user_notes.map(n=>`<div class="src">${esc(n)}</div>`).join('')}`:''}
+ <h4>出处和许可证</h4>${e.sources.map(s=>{const x=srcBy[s.key]||{};return `<div class="src"><b>${esc(x.name||s.key)}</b>${x.url?` <a href="${x.url}" target="_blank" rel="noopener">链接</a>`:''}：${esc(x.license||'')}</div>`}).join('')}`;
+ document.getElementById('dlg').classList.add('on');document.getElementById('dlg').scrollTop=0;if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+function close(){document.getElementById('dlg').classList.remove('on');document.getElementById('box').innerHTML='';history.replaceState(null,'',location.pathname)}
+document.addEventListener('click',ev=>{const t=ev.target;
+ if(t.dataset.tab){st.tab=t.dataset.tab;draw();return}
+ if(t.dataset.k){const s=st.f[t.dataset.k];s.has(t.dataset.v)?s.delete(t.dataset.v):s.add(t.dataset.v);draw();return}
+ if(t.dataset.go){open(t.dataset.go);return}
+ if(t.classList.contains('cp')){navigator.clipboard&&navigator.clipboard.writeText(t.nextElementSibling.textContent);t.textContent='已复制';setTimeout(()=>t.textContent='复制',1200);return}
+ if(t.id==='x'||t.id==='dlg'){close();return}
+ const c=t.closest('.card');if(c)open(c.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value.trim();draw()});
+draw();const fromHash=()=>{if(location.hash.length>1)open(decodeURIComponent(location.hash.slice(1)))};fromHash();addEventListener('hashchange',fromHash);
+</script>
+</body>
+</html>

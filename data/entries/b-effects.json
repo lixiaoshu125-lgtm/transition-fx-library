@@ -1,0 +1,232 @@
+[
+ {
+  "id": "fx-speed-ramp", "name_cn": "变速（速度坡）", "name_en": "Speed ramp", "aliases": ["曲线变速", "快慢镜头", "速度渐变", "time remap", "speed ramping", "英雄时刻"],
+  "kind": "特效", "type": "速度与时间", "level": "进阶",
+  "summary": "同一个镜头里速度在变：先正常，突然加快冲过去，到关键的那一下又慢下来。预览分三段：正常、4 倍快、0.5 倍慢。",
+  "feel": "有节奏、有重点；快的地方省时间，慢的地方让人看清。",
+  "use_when": "过程很长但只有一个瞬间值得看（倒水、组装、走到某处）。产品亮相、动作落点卡在音乐重拍上。把一个平淡的长镜头变得有起伏。",
+  "avoid_when": "口播（人说话不能变速）。素材帧率不够又要放慢时：24 帧的素材放慢到 0.5 倍会一顿一顿，除非补帧。",
+  "genres": ["宣传广告", "科普竖屏"], "mood": ["紧张冲击", "轻快活泼"], "position": ["开头", "高潮"],
+  "duration": "快段 0.3–1 秒，慢段 1–2 秒；快慢之间的过渡 4–8 帧。",
+  "pitfalls": "ffmpeg 只能分段设不同速度，段与段之间是突变的；真正平滑的速度曲线要在剪映「曲线变速」、PR「时间重映射」里拉。放慢要用高帧率素材（60 帧以上）或补帧，补帧在手、头发、文字边缘容易出鬼影（预览慢段用的是帧混合，能看到重影）。变速后原声会变调，一般直接去掉原声换音效。",
+  "how": {
+   "ffmpeg": {"note": "配方：split 成三段，setpts=(PTS-STARTPTS)/4 是 4 倍快，*2 是半速，minterpolate 给慢段补帧（mi_mode=blend 是帧混合，稳但有重影；mci 是运动补偿，清楚但容易撕裂），最后 concat。"},
+   "remotion": "<OffthreadVideo playbackRate={...}> 不能在一段里连续变；要曲线就按帧算 startFrom，或用官方文档里的 speed ramp 写法（没核过）。",
+   "editor": "剪映：选中片段 > 变速 > 曲线变速，预设有 蒙太奇、英雄时刻、子弹时间、跳接、闪进、闪出，也可自定义（位置未核实）。PR：右键片段 > 显示剪辑关键帧 > 时间重映射 > 速度。",
+   "prompt": {"cn": "镜头先以正常速度运动，随后突然加速，在【关键动作】的瞬间切换为慢动作。", "en": "The shot plays at normal speed, then suddenly speeds up, and drops into slow motion at the moment of [key action].", "note": "视频模型对「一个镜头里变速」支持不稳，更稳的做法是让模型出匀速的高帧率素材，变速放在后期。没在模型上试过这两句。"}
+  },
+  "sound": "快段配上扬的「嗖」，慢下来的那一下配低频的「嗡」或重音；音乐的重拍对准慢下来的起点。",
+  "sources": [{"key": "ffmpeg"}, {"key": "craft"}, {"key": "own"}], "related": ["fx-freeze-frame"],
+  "see_also": [{"id": "cm-speed-ramp", "why": "运镜库从「让视频模型拍出变速感」的角度写的"}, {"id": "cm-slow-motion", "why": "整段升格慢动作"}]
+ },
+ {
+  "id": "fx-freeze-frame", "name_cn": "定格", "name_en": "Freeze frame", "aliases": ["冻结帧", "画面静止", "定帧", "still frame", "frame hold"],
+  "kind": "特效", "type": "速度与时间", "level": "基础",
+  "summary": "画面突然停在某一帧不动，常同时变黑白、加描边或贴上文字标注，停一两秒再继续或切走。预览：走到一半停住并变黑白。",
+  "feel": "「等一下，看这里」；介绍人物、吐槽、强调。",
+  "use_when": "介绍人或东西出场：定住，旁边弹出名字和一句话。科普里在关键一帧停下来加箭头、圈、文字解释。结尾定在最后一个表情上。搞笑内容的吐槽停顿。",
+  "avoid_when": "停下来却没有任何新信息加到画面上，就只是卡了一下。连续用会打断节奏。",
+  "genres": ["科普竖屏", "数字人口播", "宣传广告"], "mood": ["轻快活泼", "稳定克制"], "position": ["开头", "段内", "结尾"],
+  "duration": "停 1–2.5 秒，要够读完加上去的字。",
+  "pitfalls": "停的那一帧要选清楚的：人物眼睛睁着、没有运动模糊。定格时背景音乐别跟着停，可以压低或加一个「唱片刮停」音效。定格后如果要继续播放，接回去的那一帧要和定住的是同一帧，不然会跳。",
+  "how": {
+   "ffmpeg": {"note": "配方：trim 取前 1.5 秒，tpad=stop_mode=clone:stop_duration=1.5 把最后一帧延长 1.5 秒，hue=s=0 配 enable 让定住的部分变黑白。只要一张定格图：-ss 时间 -frames:v 1。"},
+   "remotion": "<Freeze frame={n}> 把里面的内容定在第 n 帧。",
+   "hyperframes": ["hf-freeze-frame-dressing", "hf-beat-freeze-cut"],
+   "editor": "剪映：把播放头停在那一帧，点工具栏「定格」，会生成一段 3 秒的静帧（位置未核实）。PR：右键片段 > 添加帧定格 / 插入帧定格分段。"
+  },
+  "sound": "相机快门声、唱片刮停、或一个短的「叮」。",
+  "sources": [{"key": "ffmpeg"}, {"key": "craft"}, {"key": "own"}], "related": ["fx-speed-ramp", "fx-zoom-callout"],
+  "see_also": [{"id": "cm-freeze-frame", "why": "运镜库里的定格（含示意片）"}]
+ },
+ {
+  "id": "fx-shake", "name_cn": "画面抖动", "name_en": "Camera shake / Screen shake", "aliases": ["震动", "震屏", "抖屏", "手持晃动", "shake", "earthquake"],
+  "kind": "特效", "type": "镜头动感", "level": "基础",
+  "summary": "整个画面在短时间内上下左右快速晃动，像被撞了一下或者地震。预览中间一秒在抖。",
+  "feel": "冲击、震撼、紧张；轻微持续的抖动则是「手持真实感」。",
+  "use_when": "重音落下的那一拍：爆炸、撞击、关键数字砸出来、重磅结论。配合大字弹出。给过于稳的 AI 画面或数字人加一点点手持感（幅度极小、频率低）。",
+  "avoid_when": "画面上有需要读的小字时。持续抖超过 1 秒会让人不舒服。数字人大头镜头抖得厉害会放大口型的假。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["紧张冲击"], "position": ["高潮", "开头"],
+  "duration": "冲击型 0.2–0.5 秒，幅度从大到小衰减；手持型全程，幅度 3–6 像素。",
+  "pitfalls": "抖动会露出画面边缘的黑边，要先把画面放大 5% 左右再抖（配方就是先裁小一圈）。幅度恒定的正弦抖动很机械（预览就是这种），实际要让幅度衰减、两个方向频率不一样。没有声音配合的抖动像是出了 bug。",
+  "how": {
+   "ffmpeg": {"note": "配方：crop 取比原画面小一圈的窗口，x 和 y 用带时间的 sin 表达式晃动，between(t,1,2) 限定只在 1–2 秒抖，再 scale 回原尺寸。要衰减就把幅度乘上 exp(-6*(t-1))。"},
+   "remotion": "给容器的 transform: translate 用 random(frame) 或 noise2D 算偏移，乘一个随时间衰减的系数。",
+   "editor": "剪映：特效 > 画面特效 > 动感 > 抖动 / 震动（位置未核实）。PR：「变换」效果给位置打关键帧，或 AE 的 wiggle 表达式。"
+  },
+  "sound": "低频的「轰」「咚」（impact / boom），和抖动的第一帧对齐。",
+  "sources": [{"key": "ffmpeg"}, {"key": "own"}], "related": ["fx-rgb-glitch", "tf-smash-cut"]
+ },
+ {
+  "id": "fx-zoom-callout", "name_cn": "放大标注", "name_en": "Zoom callout / Magnify", "aliases": ["局部放大", "放大镜", "细节放大", "画面标注", "callout", "magnifier", "inset zoom"],
+  "kind": "特效", "type": "强调标注", "level": "基础",
+  "summary": "在画面上框出一小块，同时在旁边弹出这一块的放大图，两者用同样的边框对应起来。预览：框住右边人的脸，左下弹出放大窗。",
+  "feel": "「注意看这个细节」；讲解、测评。",
+  "use_when": "科普和测评：画面里有个小东西需要看清（参数、接口、表情、图表上的一个点）。界面录屏里指出某个按钮或数字。",
+  "avoid_when": "原画面那一块本身分辨率很低，放大只会更糊。竖屏画面已经很满时，放大窗会挡住主体。",
+  "genres": ["科普竖屏", "数字人口播"], "mood": ["稳定克制"], "position": ["段内"],
+  "duration": "停留 1.5–3 秒；出现时带 6–8 帧的缩放弹出。",
+  "pitfalls": "框和放大窗的位置要避开字幕区和人脸。放大倍数超过原素材分辨率允许的范围会糊：能从高清原片里裁就从原片裁，不要从已经缩小的成片里放大。配方里是直接出现的，实际要加弹出动画。",
+  "how": {
+   "ffmpeg": {"note": "配方：split 成两路，一路 crop 出要放大的区域（宽:高:x:y）、scale 放大 2.5 倍、pad 加 4 像素白边；另一路用 drawbox 在原位置画白框；overlay 把放大窗放到指定位置，enable='gte(t,0.8)' 控制出现时间。"},
+   "remotion": "同一个 <OffthreadVideo> 放两次：上层套一个 overflow:hidden 的小容器，内部视频放大并用负的 left / top 对准区域。",
+   "editor": "剪映：复制一层放到画中画轨，加矩形 / 圆形蒙版只留要看的那块，再放大并移到旁边；原位置用贴纸或形状画框（位置未核实）。PR：复制一层 + 裁剪 + 缩放。"
+  },
+  "sound": "轻的「啵」或「嗒」。",
+  "sources": [{"key": "ffmpeg"}, {"key": "own"}], "related": ["fx-freeze-frame", "fx-pip"],
+  "see_also": [{"id": "cm-keyword-snap-zoom", "why": "不开小窗、整个画面急推到那个细节"}]
+ },
+ {
+  "id": "fx-light-leak", "name_cn": "漏光", "name_en": "Light leak overlay", "aliases": ["漏光叠加", "光斑", "暖光", "胶片漏光", "light leaks", "lens haze"],
+  "kind": "特效", "type": "光效与质感", "level": "基础",
+  "summary": "画面一角或一边蒙着一片橙黄色的柔光，像阳光漏进了镜头。预览右半边是加了漏光的。",
+  "feel": "暖、松弛、胶片感、黄昏。",
+  "use_when": "生活方式、旅行、人物情感类的空镜和人像。AI 生成的画面太「干净」时加一层光让它不那么假。和胶片颗粒一起用做复古质感。",
+  "avoid_when": "信息图、界面、数据类画面。画面本身已经过曝或者是暖色调时再加会一片橙。",
+  "genres": ["宣传广告"], "mood": ["复古怀旧", "柔和抒情"], "position": ["段内", "开头", "结尾"],
+  "duration": "可以全程挂着缓慢飘动，也可以只出现 1–2 秒。",
+  "pitfalls": "光压在人脸上会让肤色发橙发灰，位置放在画面边角。不透明度别超过七成。程序渐变做的光比较平（预览就是），质感不如实拍漏光素材。",
+  "how": {
+   "ffmpeg": {"note": "配方：gradients 源生成橙色到黑的渐变、gblur 模糊，和原片都转 format=gbrp 后用 blend=all_mode=screen:all_opacity=0.7 叠加。想让光飘动，把 gradients 的 speed 调大，或对光层做缓慢的位移。"},
+   "hyperframes": ["hf-organic-light-leak-overlay"],
+   "editor": "剪映：特效 > 画面特效 > 光 里的漏光类（位置未核实）；或导入漏光素材放上层，混合模式选「滤色」。PR / 达芬奇同理。",
+   "prompt": {"cn": "暖色的阳光从画面右上角漏进镜头，带柔和的橙色光晕和轻微的镜头眩光，胶片质感。", "en": "Warm sunlight leaking into the lens from the upper right, soft orange haze and a subtle lens flare, film look.", "note": "直接在生成时要这个光感，比后期叠更自然；没在模型上试过这两句。"}
+  },
+  "sound": "不用配音效。",
+  "sources": [{"key": "ffmpeg"}, {"key": "own"}], "related": ["tf-light-leak-transition", "fx-film-grain", "fx-glow", "fx-color-grade"]
+ },
+ {
+  "id": "fx-film-grain", "name_cn": "胶片颗粒", "name_en": "Film grain", "aliases": ["噪点", "颗粒感", "胶片噪点", "grain", "noise overlay"],
+  "kind": "特效", "type": "光效与质感", "level": "基础",
+  "summary": "整个画面蒙上一层细小的、每帧都在变的随机噪点，像用胶片拍的。预览右半边加了颗粒（为了看得出来加得偏重）。",
+  "feel": "胶片、纪实、有质感；不那么「数码」和「AI」。",
+  "use_when": "AI 生成的画面太光滑、塑料感重时，薄薄加一层能明显降低「AI 味」，还能把不同来源、不同模型的素材统一成一种质感。复古、电影感的片子。",
+  "avoid_when": "界面录屏、信息图、白底画面（颗粒在纯色上很脏）。最终要发到压缩很狠的平台且码率有限时：颗粒会吃掉大量码率，画面反而变糊。",
+  "genres": ["宣传广告", "科普竖屏"], "mood": ["复古怀旧"], "position": ["段内"],
+  "duration": "全片统一挂在最上层（字幕和 logo 之下）。",
+  "pitfalls": "颗粒加在最后一步、对整条成片统一加，不要每段各加各的。强度宁轻勿重：手机上看不太出、但去掉会觉得少了点什么，就是对的。带颗粒的片子文件会明显变大（本库这条预览同样参数下是别的十几倍，后来单独压低了画质）。颗粒不能是静止的一张图。",
+  "how": {
+   "ffmpeg": {"note": "配方：noise=alls=42:allf=t+u（alls 是强度，预览为了看得见用了 42，实际用 8–18；t 表示每帧变化，u 是均匀分布），eq=saturation=0.85 顺手降一点饱和。更像胶片的做法：单独生成一层灰色噪点、轻微模糊后用 overlay 混合模式叠上去。"},
+   "hyperframes": ["hfpart-grain-overlay"],
+   "editor": "剪映：特效 > 画面特效 > 复古 / 纹理 里的胶片、噪点类（位置未核实）。PR：效果 > 杂色与颗粒 > 杂色。达芬奇：Film Grain（Studio 版）。",
+   "prompt": {"cn": "16mm 胶片拍摄，可见的细腻胶片颗粒，略低的饱和度。", "en": "Shot on 16mm film, fine visible film grain, slightly muted colors.", "note": "各家模型都认 film grain 这类词；没逐个试过强度。"}
+  },
+  "sound": "不用配音效。",
+  "sources": [{"key": "ffmpeg"}, {"key": "own"}], "related": ["fx-light-leak", "fx-color-grade", "fx-vignette"]
+ },
+ {
+  "id": "fx-rgb-glitch", "name_cn": "RGB 故障", "name_en": "RGB split / Glitch effect", "aliases": ["色差", "色彩分离", "故障风", "毛刺", "chromatic aberration", "RGB shift"],
+  "kind": "特效", "type": "光效与质感", "level": "基础",
+  "summary": "画面的红色和蓝色通道被左右错开几个像素，物体边缘出现红蓝色边，常伴随一闪而过的噪点。预览里每秒闪一次。",
+  "feel": "科技、赛博朋克、不稳定、出错。",
+  "use_when": "科技和 AI 话题的标题、关键词出现时闪一下。讲故障、漏洞、风险。给太平的画面加一点「电」。",
+  "avoid_when": "一直挂着会让人眼睛累、还像片子坏了。人脸特写上色边会很丑。",
+  "genres": ["科普竖屏", "宣传广告"], "mood": ["科技感", "紧张冲击"], "position": ["开头", "高潮", "段内"],
+  "duration": "每次 0.1–0.3 秒，间歇出现。",
+  "pitfalls": "偏移量要和分辨率成比例：1080 宽的竖屏用 8–16 像素，再大像没对上版。只做红蓝偏移是最轻的一档；想更像故障要加横条错位，ffmpeg 里不好做，用 gl-transitions / HyperFrames 或剪辑软件。",
+  "how": {
+   "ffmpeg": {"note": "配方：rgbashift=rh=10:bh=-10（红向右、蓝向左各 10 像素），enable='lt(mod(t,1),0.25)' 让它每秒只在前 0.25 秒出现；noise 同理只闪 0.12 秒。"},
+   "gl": ["GlitchDisplace", "GlitchMemories"],
+   "hyperframes": ["hf-glitch", "hfpart-rgb-glitch-text", "hfpart-caption-glitch-rgb"],
+   "editor": "剪映：特效 > 画面特效 > 动感 / 故障 里的 RGB 描边、色差、毛刺类（位置未核实）。PR：把片段复制三层分别只留 R / G / B 通道后错位，或用「VR 色差」效果。"
+  },
+  "sound": "电流「滋」、数字噪声，每次闪对一个音。",
+  "sources": [{"key": "ffmpeg"}, {"key": "gl-transitions"}, {"key": "own"}], "related": ["tf-glitch-transition", "fx-shake"]
+ },
+ {
+  "id": "fx-glow", "name_cn": "发光（柔光）", "name_en": "Glow / Bloom", "aliases": ["辉光", "柔光", "梦幻光", "高光溢出", "bloom", "diffusion", "dreamy glow"],
+  "kind": "特效", "type": "光效与质感", "level": "基础",
+  "summary": "画面里亮的地方向四周晕开一圈柔和的光，整体变亮、变柔、对比变低。预览右半边是加了发光的。",
+  "feel": "梦幻、干净、高级、美颜感。",
+  "use_when": "产品特写、美妆、人像：让高光更润。夜景霓虹、屏幕、灯光：让光源「亮起来」。发光的文字和线条（科技感标题）。",
+  "avoid_when": "需要锐利清楚的画面（界面、文字说明、数据）。本来就偏亮的画面再加会整片发白。",
+  "genres": ["宣传广告", "科普竖屏"], "mood": ["柔和抒情", "科技感"], "position": ["段内"],
+  "duration": "按镜头加，全程。",
+  "pitfalls": "配方是把整张画面模糊后叠回去，所以整体都变亮；更好的做法是先只取出高光（提高阈值）再模糊叠加，暗部才不会发灰。加完通常要把对比度拉回来一点。「发光描边」（主体轮廓一圈亮边）是另一回事，需要先抠出主体，这一批没收。",
+  "how": {
+   "ffmpeg": {"note": "配方：转 format=gbrp 后 split 成两路，一路 gblur=sigma=22 模糊，再 blend=all_mode=screen:all_opacity=0.9 叠回原片。只让高光发光：模糊那一路前面加 curves 或 lutrgb 把暗部压到黑。"},
+   "remotion": "CSS：同一画面叠一层 filter: blur(20px) brightness(1.2)，mix-blend-mode: screen。文字发光用 text-shadow。",
+   "editor": "剪映：特效 > 画面特效 > 光 / 氛围 里的柔光、发光类；文字发光在 文本 > 发光（位置未核实）。PR：复制一层 + 高斯模糊 + 混合模式「滤色」。达芬奇：Glow。",
+   "prompt": {"cn": "柔和的高光溢出，光源周围有朦胧的光晕，梦幻的柔焦质感。", "en": "Soft bloom on the highlights, hazy glow around light sources, dreamy diffusion filter look.", "note": "没在模型上试过这两句。"}
+  },
+  "sound": "不用配音效。",
+  "sources": [{"key": "ffmpeg"}, {"key": "own"}], "related": ["fx-light-leak", "fx-color-grade"]
+ },
+ {
+  "id": "fx-split-screen", "name_cn": "分屏", "name_en": "Split screen", "aliases": ["左右分屏", "上下分屏", "多画面", "对比分屏", "side by side", "multi-screen"],
+  "kind": "特效", "type": "版式", "level": "基础",
+  "summary": "一个画面里同时放两个或更多画面，各占一块，中间有分隔线。预览：左边人、右边另一个画面。",
+  "feel": "对比、同时发生、信息量大。",
+  "use_when": "对比：之前 / 之后、A 产品 / B 产品、说法 / 事实。竖屏口播最常见的版式：上半放素材或录屏、下半放人（或反过来）。同一时间两个地方发生的事。",
+  "avoid_when": "每一格的内容都很复杂时，手机上谁也看不清。两边没有对照关系只是凑热闹时。",
+  "genres": ["科普竖屏", "数字人口播", "宣传广告"], "mood": ["稳定克制", "科技感"], "position": ["段内", "开头"],
+  "duration": "按内容需要，一般 3 秒以上，够两边都看一眼。",
+  "pitfalls": "每一格都要重新构图：直接把横屏画面压进半屏，主体会很小或者被切掉，要对每一格单独裁切。竖屏上下分屏时，人脸别被平台界面（底部文案、右侧按钮）挡住。两边同时在动、同样抢眼时观众不知道看哪，让一边静一点。",
+  "how": {
+   "ffmpeg": {"note": "配方：两段各 crop 出半幅（裁中间），左边 pad 多出 4 像素白色当分隔线，hstack 左右拼。上下分屏把 hstack 换成 vstack、crop 改成取上下半幅。三格以上用 xstack。"},
+   "remotion": "<AbsoluteFill> 里用 flex 或绝对定位放两个 <OffthreadVideo>，各自 objectFit: 'cover'。",
+   "hyperframes": ["hfpart-comparison-split", "hfpart-before-after-wipe"],
+   "editor": "剪映：把第二段放到画中画轨，两段各自缩放、移动、加蒙版裁成半屏；或 特效 > 画面特效 > 分屏（那是把同一画面复制成多格）（位置未核实）。"
+  },
+  "sound": "两边都有声音时只留一边，或一边压得很低。",
+  "sources": [{"key": "ffmpeg"}, {"key": "own"}], "related": ["fx-pip", "tf-cutaway", "tf-wipe"],
+  "see_also": [{"id": "cm-split-slide-in", "why": "分屏滑入的动法（代码示意）"}]
+ },
+ {
+  "id": "fx-pip", "name_cn": "画中画", "name_en": "Picture-in-picture (PiP)", "aliases": ["小窗", "角落小窗", "叠加画面", "PiP", "overlay window"],
+  "kind": "特效", "type": "版式", "level": "基础",
+  "summary": "主画面铺满，角落里再放一个小窗口播另一个画面。预览：素材铺满，右下角小窗里是说话的人。",
+  "feel": "讲解、陪看、直播感；人一直在场。",
+  "use_when": "数字人和真人口播讲解素材、录屏、图表：素材放大，人缩成小窗留在角上，观众既看得清内容又不丢「有人在讲」的感觉。反过来（人铺满、角上放素材小图）用于带一眼参考物。反应类内容。",
+  "avoid_when": "小窗里的人口型、表情有问题时，小窗反而是好的遮丑办法；但主画面本身信息很满时小窗会挡内容。",
+  "genres": ["数字人口播", "科普竖屏"], "mood": ["稳定克制", "轻快活泼"], "position": ["段内"],
+  "duration": "可以整段保持；人从全屏缩到小窗的切换动画 8–12 帧。",
+  "pitfalls": "小窗别放在平台界面会挡的位置（竖屏右侧按钮栏、底部文案区）。给小窗加边框、圆角或阴影，否则和主画面糊在一起。小窗太小（不到画面宽的四分之一）人脸看不清就失去意义。全片小窗位置固定在一处，不要乱跑。",
+  "how": {
+   "ffmpeg": {"note": "配方：小窗那一路 scale 缩小、pad 加 3 像素白边，overlay=x=W-w-14:y=H-h-14 放到右下角留 14 像素边距。圆形小窗要用 geq 或 alphamerge 做遮罩。声音用口播那一路（-map 1:a）。"},
+   "remotion": "主画面 <AbsoluteFill>，小窗一个绝对定位的 div（borderRadius、boxShadow、overflow:hidden）里放 <OffthreadVideo>。",
+   "editor": "剪映：把第二段素材拖到主轨上方（或点「切画中画」），缩小移到角上；圆形用 蒙版 > 圆形（位置未核实）。"
+  },
+  "sound": "只留讲解的人声；主画面素材的原声关掉或压很低。",
+  "sources": [{"key": "ffmpeg"}, {"key": "own"}], "related": ["fx-split-screen", "tf-cutaway", "fx-zoom-callout"],
+  "see_also": [{"id": "cm-pip-zoom-switch", "why": "人在全屏和小窗之间来回切换的动法（代码示意）"}]
+ },
+ {
+  "id": "fx-color-grade", "name_cn": "调色风格（青橙）", "name_en": "Color grade / Teal & orange look", "aliases": ["调色", "滤镜", "LUT", "电影感调色", "青橙色调", "color grading", "look"],
+  "kind": "特效", "type": "调色", "level": "进阶",
+  "summary": "统一改变整个画面的颜色倾向。预览是最常见的「青橙」：暗部偏青蓝、亮部和肤色偏橙，对比和饱和略提。右半边是调过的。",
+  "feel": "电影感；更重要的是让全片看起来是「一条片子」。",
+  "use_when": "素材来源杂（不同模型、不同批次、实拍混 AI）时，统一调色是最便宜的「整体感」。想要某种气质：青橙是商业大片，低饱和偏绿是纪实，暖黄是怀旧，冷蓝是科技。",
+  "avoid_when": "产品颜色必须准确时（服装、美妆、食品）别套风格化调色。界面录屏、信息图不要跟着一起调。数字人肤色经不起大幅度调。",
+  "genres": ["宣传广告", "科普竖屏", "数字人口播"], "mood": ["稳定克制", "复古怀旧", "科技感"], "position": ["段内"],
+  "duration": "全片统一。",
+  "pitfalls": "顺序：先把每段素材的曝光、白平衡校到互相接近（校色），再统一套风格（调色），反过来会越调越乱。套 LUT 强度常常过头，拉到五六成。调完看肤色：发灰、发绿、发橙红都是过了。配方只是示意，数值要按素材调。",
+  "how": {
+   "ffmpeg": {"note": "配方：eq 略提对比和饱和，colorbalance 的 rs/bs 调暗部（减红加蓝 = 偏青）、rh/bh 调亮部（加红减蓝 = 偏橙）。有现成 LUT 文件时用 lut3d=file=xxx.cube，想减弱就和原片 blend。"},
+   "remotion": "CSS filter（contrast、saturate、hue-rotate、sepia）能做简单的；精确调色在渲染后用 ffmpeg 的 lut3d。",
+   "hyperframes": ["hfpart-grade-split-reveal"],
+   "editor": "剪映：滤镜（选风格）+ 调节（手动调色温、色调、HSL、曲线），可应用到全部（位置未核实）。PR：Lumetri 颜色 > 创意 > Look。达芬奇：调色页。",
+   "prompt": {"cn": "电影感调色，青橙色调：阴影偏青蓝，高光和肤色偏暖橙，中等对比。", "en": "Cinematic color grade, teal and orange: teal-blue shadows, warm orange highlights and skin tones, medium contrast.", "note": "所有镜头的提示词里写同一句调色描述，能减少后期统一的工作量；没逐个模型试过。"}
+  },
+  "sound": "不用配音效。",
+  "sources": [{"key": "ffmpeg"}, {"key": "craft"}, {"key": "own"}], "related": ["fx-film-grain", "fx-vignette", "fx-glow"]
+ },
+ {
+  "id": "fx-vignette", "name_cn": "暗角", "name_en": "Vignette", "aliases": ["四角压暗", "晕影", "边缘变暗", "vignetting"],
+  "kind": "特效", "type": "调色", "level": "基础",
+  "summary": "画面四个角和边缘比中间暗，亮度从中心向外慢慢降下去。预览前半是原片，后半加了暗角（为了看得出来加得偏重）。",
+  "feel": "聚焦、沉、老镜头、有点戏剧性。",
+  "use_when": "把观众视线收到画面中间的主体上（人像、产品）。复古和电影感画面的最后一层。背景杂乱时压一压四周。",
+  "avoid_when": "明亮、通透、白底的画面（暗角会显脏）。主体不在画面中间时。上下有字幕条、角上有 logo 时会被压暗。",
+  "genres": ["宣传广告", "科普竖屏"], "mood": ["复古怀旧", "稳定克制"], "position": ["段内"],
+  "duration": "按镜头加，全程；全片强度一致。",
+  "pitfalls": "看得出来有暗角就已经重了，正确的强度是「关掉才发现亮了一圈」。竖屏画面用圆形暗角，上下两端会黑得多、左右几乎没有，要调成椭圆或只压上下。",
+  "how": {
+   "ffmpeg": {"note": "配方：vignette=angle=PI/3.5（角度越大越重，默认 PI/5 很轻）；x0、y0 可以改中心位置，aspect 改椭圆比例。"},
+   "remotion": "最上层叠一个 radial-gradient(transparent 55%, rgba(0,0,0,.5)) 的 <AbsoluteFill>。",
+   "editor": "剪映：调节 > 暗角（位置未核实）。PR：Lumetri 颜色 > 晕影。"
+  },
+  "sound": "不用配音效。",
+  "sources": [{"key": "ffmpeg"}, {"key": "own"}], "related": ["fx-color-grade", "fx-film-grain"]
+ }
+]

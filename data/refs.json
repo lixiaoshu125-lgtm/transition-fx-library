@@ -1,0 +1,794 @@
+[
+ {
+  "id": "cm-whip-transition",
+  "name_cn": "甩镜转场",
+  "name_en": "Whip pan transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-whip-transition",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-whip-transition"
+ },
+ {
+  "id": "cm-occlusion-transition",
+  "name_cn": "遮挡转场",
+  "name_en": "Wipe / Occlusion transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-occlusion-transition",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-occlusion-transition"
+ },
+ {
+  "id": "cm-push-into-black",
+  "name_cn": "推入黑（物体）转场",
+  "name_en": "Push into object / Reveal transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-push-into-black",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-push-into-black"
+ },
+ {
+  "id": "cm-pull-out-transition",
+  "name_cn": "拉出转场",
+  "name_en": "Pull-out transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-pull-out-transition",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-pull-out-transition"
+ },
+ {
+  "id": "cm-match-move",
+  "name_cn": "匹配运动转场",
+  "name_en": "Match-move transition / Matched movement",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-match-move",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-match-move"
+ },
+ {
+  "id": "cm-spin-transition",
+  "name_cn": "旋转转场",
+  "name_en": "Spin / Roll transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-spin-transition",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-spin-transition"
+ },
+ {
+  "id": "cm-tilt-sky-ground",
+  "name_cn": "上摇天空 / 下摇地面转场",
+  "name_en": "Tilt-up to sky / Tilt-down to ground transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-tilt-sky-ground",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-tilt-sky-ground"
+ },
+ {
+  "id": "cm-through-screen-mirror",
+  "name_cn": "穿越屏幕 / 镜面转场",
+  "name_en": "Through screen / mirror transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-through-screen-mirror",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-through-screen-mirror"
+ },
+ {
+  "id": "cm-into-eye",
+  "name_cn": "穿入眼睛转场",
+  "name_en": "Into the eye / Pupil transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-into-eye",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-into-eye"
+ },
+ {
+  "id": "cm-zoom-transition",
+  "name_cn": "急推接急拉",
+  "name_en": "Zoom in / zoom out transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-zoom-transition",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-zoom-transition"
+ },
+ {
+  "id": "cm-through-floor-ceiling",
+  "name_cn": "穿过地板 / 天花板转场",
+  "name_en": "Through floor / ceiling transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-through-floor-ceiling",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-through-floor-ceiling"
+ },
+ {
+  "id": "cm-hidden-cut-oner",
+  "name_cn": "隐藏剪辑的伪一镜到底",
+  "name_en": "Hidden-cut oner / Fake one-take",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-hidden-cut-oner",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-hidden-cut-oner"
+ },
+ {
+  "id": "cm-morph-motion",
+  "name_cn": "变形转场",
+  "name_en": "Morph transition with motion",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-morph-motion",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-morph-motion"
+ },
+ {
+  "id": "cm-charge-lens",
+  "name_cn": "冲向 / 远离镜头接法",
+  "name_en": "Charge at lens / Away-from-lens match",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-charge-lens",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-charge-lens"
+ },
+ {
+  "id": "cm-lens-cover",
+  "name_cn": "手挡镜头转场",
+  "name_en": "Hand-over-lens transition",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-lens-cover",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-lens-cover"
+ },
+ {
+  "id": "seedcam-obj08-wipereveal",
+  "name_cn": "遮挡转场（划开揭示）",
+  "name_en": "Wipe reveal",
+  "lib": "运镜库",
+  "group": "拍出来的转场（转场式运镜）",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get seedcam-obj08-wipereveal",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#seedcam-obj08-wipereveal"
+ },
+ {
+  "id": "cm-speed-ramp",
+  "name_cn": "变速",
+  "name_en": "Speed ramp / Speed ramping",
+  "lib": "运镜库",
+  "group": "和本库重合的后期手法",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-speed-ramp",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-speed-ramp"
+ },
+ {
+  "id": "cm-freeze-frame",
+  "name_cn": "定格",
+  "name_en": "Freeze frame",
+  "lib": "运镜库",
+  "group": "和本库重合的后期手法",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-freeze-frame",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-freeze-frame"
+ },
+ {
+  "id": "cm-jump-cut-punch",
+  "name_cn": "跳切放大",
+  "name_en": "Jump-cut punch-in",
+  "lib": "运镜库",
+  "group": "和本库重合的后期手法",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-jump-cut-punch",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-jump-cut-punch"
+ },
+ {
+  "id": "cm-pip-zoom-switch",
+  "name_cn": "画中画缩放切换",
+  "name_en": "Picture-in-picture zoom switch",
+  "lib": "运镜库",
+  "group": "和本库重合的后期手法",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-pip-zoom-switch",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-pip-zoom-switch"
+ },
+ {
+  "id": "cm-split-slide-in",
+  "name_cn": "分屏滑入",
+  "name_en": "Split-screen slide-in",
+  "lib": "运镜库",
+  "group": "和本库重合的后期手法",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-split-slide-in",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-split-slide-in"
+ },
+ {
+  "id": "cm-keyword-snap-zoom",
+  "name_cn": "关键词急推",
+  "name_en": "Keyword snap zoom",
+  "lib": "运镜库",
+  "group": "和本库重合的后期手法",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-keyword-snap-zoom",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-keyword-snap-zoom"
+ },
+ {
+  "id": "cm-slow-motion",
+  "name_cn": "升格慢动作",
+  "name_en": "Slow motion / Overcranking",
+  "lib": "运镜库",
+  "group": "和本库重合的后期手法",
+  "where": "C:\\Users\\langh\\repos\\camera-move-library，python -I -X utf8 tools/search.py --get cm-slow-motion",
+  "url": "https://lixiaoshu125-lgtm.github.io/camera-move-library/#cm-slow-motion"
+ },
+ {
+  "id": "hf-chromatic-radial-split",
+  "name_cn": "色散径向分裂转场",
+  "name_en": "Chromatic Radial Split",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-chromatic-radial-split\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-chromatic-radial-split"
+ },
+ {
+  "id": "hf-cinematic-zoom",
+  "name_cn": "电影感变焦模糊转场",
+  "name_en": "Cinematic Zoom",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-cinematic-zoom\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-cinematic-zoom"
+ },
+ {
+  "id": "hf-cross-warp-morph",
+  "name_cn": "交叉扭曲转场",
+  "name_en": "Cross Warp Morph",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-cross-warp-morph\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-cross-warp-morph"
+ },
+ {
+  "id": "hf-domain-warp-dissolve",
+  "name_cn": "分形扭曲溶解",
+  "name_en": "Domain Warp Dissolve",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-domain-warp-dissolve\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-domain-warp-dissolve"
+ },
+ {
+  "id": "hf-flash-through-white",
+  "name_cn": "白闪交叉转场",
+  "name_en": "Flash Through White",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-flash-through-white\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-flash-through-white"
+ },
+ {
+  "id": "hf-glitch",
+  "name_cn": "故障转场",
+  "name_en": "Glitch",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-glitch\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-glitch"
+ },
+ {
+  "id": "hf-gravitational-lens",
+  "name_cn": "引力透镜转场",
+  "name_en": "Gravitational Lens",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-gravitational-lens\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-gravitational-lens"
+ },
+ {
+  "id": "hf-hw-scribble-transition",
+  "name_cn": "涂鸦转场",
+  "name_en": "Scribble Transition",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-hw-scribble-transition\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-hw-scribble-transition"
+ },
+ {
+  "id": "hf-light-leak",
+  "name_cn": "漏光转场",
+  "name_en": "Light Leak",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-light-leak\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-light-leak"
+ },
+ {
+  "id": "hf-mk-clone-wall-transition",
+  "name_cn": "文字复制墙转场",
+  "name_en": "Text Clone Wall Transition",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-mk-clone-wall-transition\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-mk-clone-wall-transition"
+ },
+ {
+  "id": "hf-ridged-burn",
+  "name_cn": "燃烧转场",
+  "name_en": "Ridged Burn",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-ridged-burn\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-ridged-burn"
+ },
+ {
+  "id": "hf-ripple-waves",
+  "name_cn": "涟漪波纹转场",
+  "name_en": "Ripple Waves",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-ripple-waves\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-ripple-waves"
+ },
+ {
+  "id": "hf-sdf-iris",
+  "name_cn": "圆形光圈转场",
+  "name_en": "SDF Iris",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-sdf-iris\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-sdf-iris"
+ },
+ {
+  "id": "hf-swirl-vortex",
+  "name_cn": "漩涡转场",
+  "name_en": "Swirl Vortex",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-swirl-vortex\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-swirl-vortex"
+ },
+ {
+  "id": "hf-thermal-distortion",
+  "name_cn": "热浪扭曲转场",
+  "name_en": "Thermal Distortion",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-thermal-distortion\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-thermal-distortion"
+ },
+ {
+  "id": "hf-transitions-3d",
+  "name_cn": "3D 翻转转场合集",
+  "name_en": "3D Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-3d\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-3d"
+ },
+ {
+  "id": "hf-transitions-blur",
+  "name_cn": "模糊转场合集",
+  "name_en": "Blur Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-blur\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-blur"
+ },
+ {
+  "id": "hf-transitions-cover",
+  "name_cn": "覆盖转场合集",
+  "name_en": "Cover Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-cover\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-cover"
+ },
+ {
+  "id": "hf-transitions-destruction",
+  "name_cn": "破碎转场合集",
+  "name_en": "Destruction Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-destruction\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-destruction"
+ },
+ {
+  "id": "hf-transitions-dissolve",
+  "name_cn": "溶解转场合集",
+  "name_en": "Dissolve Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-dissolve\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-dissolve"
+ },
+ {
+  "id": "hf-transitions-distortion",
+  "name_cn": "扭曲转场合集",
+  "name_en": "Distortion Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-distortion\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-distortion"
+ },
+ {
+  "id": "hf-transitions-grid",
+  "name_cn": "网格转场合集",
+  "name_en": "Grid Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-grid\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-grid"
+ },
+ {
+  "id": "hf-transitions-light",
+  "name_cn": "光效转场合集",
+  "name_en": "Light Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-light\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-light"
+ },
+ {
+  "id": "hf-transitions-mechanical",
+  "name_cn": "机械转场合集",
+  "name_en": "Mechanical Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-mechanical\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-mechanical"
+ },
+ {
+  "id": "hf-transitions-other",
+  "name_cn": "其他创意转场合集",
+  "name_en": "Other Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-other\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-other"
+ },
+ {
+  "id": "hf-transitions-push",
+  "name_cn": "推移转场合集",
+  "name_en": "Push Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-push\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-push"
+ },
+ {
+  "id": "hf-transitions-radial",
+  "name_cn": "放射转场合集",
+  "name_en": "Radial Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-radial\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-radial"
+ },
+ {
+  "id": "hf-transitions-scale",
+  "name_cn": "缩放转场合集",
+  "name_en": "Scale Transitions",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-transitions-scale\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-transitions-scale"
+ },
+ {
+  "id": "hf-vfx-portal",
+  "name_cn": "传送门",
+  "name_en": "Portal",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-vfx-portal\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-vfx-portal"
+ },
+ {
+  "id": "hf-vfx-shatter",
+  "name_cn": "碎裂特效",
+  "name_en": "Shatter",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-vfx-shatter\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-vfx-shatter"
+ },
+ {
+  "id": "hf-whip-pan",
+  "name_cn": "快速摇镜转场",
+  "name_en": "Whip Pan",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-whip-pan\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-whip-pan"
+ },
+ {
+  "id": "hfpart-ascii-trail-reveal",
+  "name_cn": "ASCII轨迹揭示",
+  "name_en": "ASCII Trail Reveal",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-ascii-trail-reveal\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-ascii-trail-reveal"
+ },
+ {
+  "id": "hfpart-before-after-wipe",
+  "name_cn": "前后对比擦除",
+  "name_en": "Before After Wipe",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-before-after-wipe\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-before-after-wipe"
+ },
+ {
+  "id": "hfpart-chromatic-aberration-wipe",
+  "name_cn": "色散擦除转场",
+  "name_en": "Chromatic Aberration Wipe",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-chromatic-aberration-wipe\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-chromatic-aberration-wipe"
+ },
+ {
+  "id": "hfpart-comparison-split",
+  "name_cn": "前后对比分屏",
+  "name_en": "Comparison Split",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-comparison-split\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-comparison-split"
+ },
+ {
+  "id": "hfpart-curtain-reveal",
+  "name_cn": "幕布拉开",
+  "name_en": "Curtain Reveal",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-curtain-reveal\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-curtain-reveal"
+ },
+ {
+  "id": "hfpart-cut-the-curve",
+  "name_cn": "切曲线硬切",
+  "name_en": "Cut the Curve",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-cut-the-curve\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-cut-the-curve"
+ },
+ {
+  "id": "hfpart-directional-wipe",
+  "name_cn": "方向擦除转场",
+  "name_en": "Directional Wipe",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-directional-wipe\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-directional-wipe"
+ },
+ {
+  "id": "hfpart-fade-through",
+  "name_cn": "穿透淡入淡出",
+  "name_en": "Fade Through",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-fade-through\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-fade-through"
+ },
+ {
+  "id": "hfpart-grade-split-reveal",
+  "name_cn": "调色分屏揭示",
+  "name_en": "Grade Split Reveal",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-grade-split-reveal\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-grade-split-reveal"
+ },
+ {
+  "id": "hfpart-grid-pixelate-wipe",
+  "name_cn": "方格像素擦除",
+  "name_en": "Grid Pixelate Wipe",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-grid-pixelate-wipe\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-grid-pixelate-wipe"
+ },
+ {
+  "id": "hfpart-halftone-dissolve",
+  "name_cn": "半调网点溶解",
+  "name_en": "Halftone Dissolve",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-halftone-dissolve\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-halftone-dissolve"
+ },
+ {
+  "id": "hfpart-iris-reveal",
+  "name_cn": "圆形光圈揭示",
+  "name_en": "Iris Reveal",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-iris-reveal\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-iris-reveal"
+ },
+ {
+  "id": "hfpart-match-cut",
+  "name_cn": "匹配剪辑",
+  "name_en": "Match Cut",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-match-cut\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-match-cut"
+ },
+ {
+  "id": "hfpart-morph-swap",
+  "name_cn": "形变替换",
+  "name_en": "Morph Swap",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-morph-swap\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-morph-swap"
+ },
+ {
+  "id": "hfpart-ordered-dither-pass",
+  "name_cn": "有序抖动像素化",
+  "name_en": "Ordered Dither Pass",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-ordered-dither-pass\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-ordered-dither-pass"
+ },
+ {
+  "id": "hfpart-paper-collage-reveal",
+  "name_cn": "纸片拼贴揭示",
+  "name_en": "Paper Collage Reveal",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-paper-collage-reveal\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-paper-collage-reveal"
+ },
+ {
+  "id": "hfpart-parallax-device-dive",
+  "name_cn": "视差设备穿越",
+  "name_en": "Parallax Device Dive",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-parallax-device-dive\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-parallax-device-dive"
+ },
+ {
+  "id": "hfpart-parallax-unzoom",
+  "name_cn": "视差缩小成网格",
+  "name_en": "Parallax Unzoom",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-parallax-unzoom\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-parallax-unzoom"
+ },
+ {
+  "id": "hfpart-parallax-zoom",
+  "name_cn": "视差放大",
+  "name_en": "Parallax Zoom",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-parallax-zoom\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-parallax-zoom"
+ },
+ {
+  "id": "hfpart-rubber-band-bumper",
+  "name_cn": "橡皮筋转场",
+  "name_en": "Rubber Band Bumper",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-rubber-band-bumper\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-rubber-band-bumper"
+ },
+ {
+  "id": "hfpart-shared-axis-z",
+  "name_cn": "纵深轴切换",
+  "name_en": "Shared Axis Z",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-shared-axis-z\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-shared-axis-z"
+ },
+ {
+  "id": "hfpart-slit-scan-reveal",
+  "name_cn": "缝隙扫描揭示",
+  "name_en": "Slit Scan Reveal",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-slit-scan-reveal\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-slit-scan-reveal"
+ },
+ {
+  "id": "hfpart-text-match-cut",
+  "name_cn": "文字匹配剪辑",
+  "name_en": "Text Match Cut",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-text-match-cut\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-text-match-cut"
+ },
+ {
+  "id": "hfpart-torn-paper-rip",
+  "name_cn": "撕纸",
+  "name_en": "Torn Paper Rip",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-torn-paper-rip\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-torn-paper-rip"
+ },
+ {
+  "id": "hfpart-type-match-cut",
+  "name_cn": "文字匹配转场",
+  "name_en": "Type Match Cut",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-type-match-cut\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-type-match-cut"
+ },
+ {
+  "id": "hfpart-whip-pan-cut",
+  "name_cn": "快速摇镜切换",
+  "name_en": "Whip Pan Cut",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-whip-pan-cut\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-whip-pan-cut"
+ },
+ {
+  "id": "hfpart-zoom-through-transition",
+  "name_cn": "穿越卡片转场",
+  "name_en": "Zoom Through Transition",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 转场零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-zoom-through-transition\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-zoom-through-transition"
+ },
+ {
+  "id": "hf-avatar-match-cut",
+  "name_cn": "头像定点硬切",
+  "name_en": "Avatar Match Cut",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 特效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-avatar-match-cut\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-avatar-match-cut"
+ },
+ {
+  "id": "hf-freeze-frame-dressing",
+  "name_cn": "定格贴纸装饰",
+  "name_en": "Freeze-Frame Dressing",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 特效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-freeze-frame-dressing\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-freeze-frame-dressing"
+ },
+ {
+  "id": "hf-beat-freeze-cut",
+  "name_cn": "卡点定格硬切",
+  "name_en": "Beat Freeze Cut",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 特效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-beat-freeze-cut\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-beat-freeze-cut"
+ },
+ {
+  "id": "hf-organic-light-leak-overlay",
+  "name_cn": "暖色漏光叠层",
+  "name_en": "Organic Light Leak Overlay",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 特效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-organic-light-leak-overlay\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-organic-light-leak-overlay"
+ },
+ {
+  "id": "hfpart-grain-overlay",
+  "name_cn": "胶片颗粒叠加",
+  "name_en": "Grain Overlay",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 特效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-grain-overlay\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-grain-overlay"
+ },
+ {
+  "id": "hfpart-rgb-glitch-text",
+  "name_cn": "RGB故障文字",
+  "name_en": "RGB Glitch Text",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 特效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-rgb-glitch-text\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-rgb-glitch-text"
+ },
+ {
+  "id": "hfpart-caption-glitch-rgb",
+  "name_cn": "RGB故障字幕",
+  "name_en": "Glitch RGB",
+  "lib": "视频风格图鉴",
+  "group": "HyperFrames 特效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-caption-glitch-rgb\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-caption-glitch-rgb"
+ }
+]

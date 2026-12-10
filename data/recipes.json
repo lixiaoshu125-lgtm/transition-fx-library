@@ -1,0 +1,226 @@
+{
+ "_说明": "每个卡号一段在本机跑通的 ffmpeg filter_complex，tools/render_previews.py 照它渲预览，tools/build.py 把 filter 合进条目的 how.ffmpeg.filter。in = 输入片段名（research/src/clips/ 里的文件，按顺序是 [0:v] [1:v]），片段都是 640x360、24 帧、2.5 秒（talk 4.2 秒、walk 6 秒、robot 1.7 秒）。filter 最后必须输出 [out]。deco = 只给预览加的说明图层（不算做法，不进条目）。mode：plain 直接出；split 左半原片右半效果；seq 前半原片后半效果。",
+ "tf-hard-cut": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v]trim=0:2,setpts=PTS-STARTPTS[x];[1:v]trim=0:2,setpts=PTS-STARTPTS[y];[x][y]concat=n=2:v=1:a=0[out]"
+ },
+ "tf-jump-cut": {
+  "in": [
+   "talk"
+  ],
+  "filter": "[0:v]split[p][q];[p]trim=0:1.5,setpts=PTS-STARTPTS[x];[q]trim=2.7:4.2,setpts=PTS-STARTPTS,scale=736:414,crop=640:360[y];[x][y]concat=n=2:v=1:a=0[out]"
+ },
+ "tf-j-cut": {
+  "in": [
+   "talk1",
+   "brain"
+  ],
+  "filter": "[0:v][1:v]concat=n=2:v=1:a=0[out]",
+  "export": false,
+  "deco": "color=c=white:s=3x60:r=24:d=5[ph];[out]drawbox=x=0:y=288:w=640:h=72:color=black@0.78:t=fill,drawbox=x=70:y=298:w=250:h=20:color=0x4C8DFF:t=fill,drawbox=x=320:y=298:w=250:h=20:color=0xFF9D2E:t=fill,drawbox=x=70:y=328:w=170:h=20:color=0x4C8DFF:t=fill,drawbox=x=240:y=328:w=330:h=20:color=0xFF9D2E:t=fill,drawtext=fontfile=FONT:text='画面':x=14:y=298:fontsize=17:fontcolor=white,drawtext=fontfile=FONT:text='声音':x=14:y=328:fontsize=17:fontcolor=white,drawtext=fontfile=FONT:text='声音先到':x=244:y=329:fontsize=15:fontcolor=black[d];[d][ph]overlay=x='70+100*t':y=292:shortest=1[final]"
+ },
+ "tf-l-cut": {
+  "in": [
+   "talk1",
+   "brain"
+  ],
+  "filter": "[0:v][1:v]concat=n=2:v=1:a=0[out]",
+  "export": false,
+  "deco": "color=c=white:s=3x60:r=24:d=5[ph];[out]drawbox=x=0:y=288:w=640:h=72:color=black@0.78:t=fill,drawbox=x=70:y=298:w=250:h=20:color=0x4C8DFF:t=fill,drawbox=x=320:y=298:w=250:h=20:color=0xFF9D2E:t=fill,drawbox=x=70:y=328:w=330:h=20:color=0x4C8DFF:t=fill,drawbox=x=400:y=328:w=170:h=20:color=0xFF9D2E:t=fill,drawtext=fontfile=FONT:text='画面':x=14:y=298:fontsize=17:fontcolor=white,drawtext=fontfile=FONT:text='声音':x=14:y=328:fontsize=17:fontcolor=white,drawtext=fontfile=FONT:text='声音拖后':x=326:y=329:fontsize=15:fontcolor=white[d];[d][ph]overlay=x='70+100*t':y=292:shortest=1[final]"
+ },
+ "tf-match-cut": {
+  "in": [
+   "walk",
+   "bun3"
+  ],
+  "filter": "[0:v]trim=4.5:6,setpts=PTS-STARTPTS,crop=400:224:30:50,scale=640:360,setsar=1[x];[1:v]trim=0:2,setpts=PTS-STARTPTS,crop=600:338:0:22,scale=640:360,setsar=1[y];[x][y]concat=n=2:v=1:a=0[out]"
+ },
+ "tf-cutaway": {
+  "in": [
+   "talk",
+   "brain"
+  ],
+  "filter": "[0:v]split[p][q];[p]trim=0:1.5,setpts=PTS-STARTPTS[x];[1:v]trim=0:1.5,setpts=PTS-STARTPTS[y];[q]trim=3:4.2,setpts=PTS-STARTPTS[z];[x][y][z]concat=n=3:v=1:a=0[out]"
+ },
+ "tf-smash-cut": {
+  "in": [
+   "bun1",
+   "robot"
+  ],
+  "filter": "[0:v]trim=0:2.2,setpts=PTS-STARTPTS[x];[x][1:v]concat=n=2:v=1:a=0[out]"
+ },
+ "tf-cross-dissolve": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=fade:duration=0.8:offset=1.7[out]"
+ },
+ "tf-dip-to-black": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=fadeblack:duration=0.8:offset=1.7[out]"
+ },
+ "tf-dip-to-white": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=fadewhite:duration=0.5:offset=2.0[out]"
+ },
+ "tf-fade-in-out": {
+  "in": [
+   "a"
+  ],
+  "filter": "[0:v]fade=t=in:st=0:d=0.6,fade=t=out:st=1.9:d=0.6[out]"
+ },
+ "tf-push": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=slideleft:duration=0.4:offset=2.1[out]"
+ },
+ "tf-wipe": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=wipeleft:duration=0.5:offset=2.0[out]"
+ },
+ "tf-iris": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=circleopen:duration=0.6:offset=1.9[out]"
+ },
+ "tf-zoom-through": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v]scale=w='trunc(320*(1+2*pow(clip((t-2.1)/0.4,0,1),2)))*2':h=-2:eval=frame,crop=640:360,tpad=stop_mode=clone:stop_duration=2.1[A];[1:v]setpts=PTS+2.1/TB,scale=w='trunc(320*(0.3+0.7*(1-pow(1-clip((t-2.1)/0.4,0,1),2))))*2':h=-2:eval=frame,format=yuva420p,fade=t=in:st=2.1:d=0.2:alpha=1[B];[A][B]overlay=x='(W-w)/2':y='(H-h)/2':eof_action=pass[out]"
+ },
+ "tf-blur-transition": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=hblur:duration=0.5:offset=2.0[out]"
+ },
+ "tf-whip-post": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=slideleft:duration=0.3:offset=2.2,gblur=sigma=40:sigmaV=0.5:steps=2:enable='between(t,2.1,2.6)'[out]"
+ },
+ "tf-glitch-transition": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=hlslice:duration=0.25:offset=2.25,rgbashift=rh=14:bh=-14:gv=4:enable='between(t,2.15,2.6)',noise=alls=45:allf=t:enable='between(t,2.2,2.55)'[out]"
+ },
+ "tf-color-block-wipe": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]concat=n=2:v=1:a=0[c];color=c=0x16181D:s=640x360:r=24:d=5[k2];color=c=0xB6FF3B:s=640x360:r=24:d=5[k1];[c][k2]overlay=x='W-(t-2.27)/0.6*2*W':y=0:enable='between(t,2.27,2.87)':shortest=1[c2];[c2][k1]overlay=x='W-(t-2.2)/0.6*2*W':y=0:enable='between(t,2.2,2.8)':shortest=1[out]"
+ },
+ "tf-light-leak-transition": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "filter": "[0:v][1:v]xfade=transition=fade:duration=0.4:offset=2.1,format=gbrp[c];gradients=s=640x360:c0=0xFFC46B:c1=0xFF4A12:c2=0x803000:n=3:x0=0:y0=0:x1=640:y1=360:speed=0.00001:r=24:d=4.6,gblur=sigma=30,fade=t=in:st=1.8:d=0.35,fade=t=out:st=2.45:d=0.6,format=gbrp[lk];[c][lk]blend=all_mode=screen:shortest=1,format=yuv420p[out]"
+ },
+ "fx-speed-ramp": {
+  "in": [
+   "walk"
+  ],
+  "filter": "[0:v]split=3[p][q][r];[p]trim=0:1.5,setpts=PTS-STARTPTS[x];[q]trim=1.5:4.5,setpts=(PTS-STARTPTS)/4[y];[r]trim=4.5:6,setpts=(PTS-STARTPTS)*2,minterpolate=fps=24:mi_mode=blend[z];[x][y][z]concat=n=3:v=1:a=0,fps=24[out]",
+  "deco": "[out]drawtext=fontfile=FONT:text='正常':x=12:y=12:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=6:enable='lt(t,1.5)',drawtext=fontfile=FONT:text='4 倍快':x=12:y=12:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=6:enable='between(t,1.5,2.25)',drawtext=fontfile=FONT:text='0.5 倍慢':x=12:y=12:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=6:enable='gt(t,2.25)'[final]"
+ },
+ "fx-freeze-frame": {
+  "in": [
+   "walk"
+  ],
+  "filter": "[0:v]trim=0:1.5,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=1.5,hue=s=0:enable='gte(t,1.5)'[out]"
+ },
+ "fx-shake": {
+  "in": [
+   "room"
+  ],
+  "filter": "[0:v]crop=600:338:x='20+16*sin(2*PI*t*9)*between(t,1,2)':y='11+9*sin(2*PI*t*13+1)*between(t,1,2)',scale=640:360[out]"
+ },
+ "fx-zoom-callout": {
+  "in": [
+   "a"
+  ],
+  "filter": "[0:v]split[m][s];[s]crop=128:72:386:48,scale=320:180,pad=328:188:4:4:color=white[z];[m]drawbox=x=386:y=48:w=128:h=72:color=white:t=3:enable='gte(t,0.8)'[m2];[m2][z]overlay=x=20:y=160:enable='gte(t,0.8)'[out]"
+ },
+ "fx-light-leak": {
+  "in": [
+   "a"
+  ],
+  "mode": "split",
+  "filter": "[0:v]format=gbrp[c];gradients=s=640x360:c0=0xFFC46B:c1=0xFF4A12:c2=0x000000:n=3:x0=640:y0=0:x1=200:y1=360:speed=0.00001:r=24:d=2.5,gblur=sigma=40,format=gbrp[lk];[c][lk]blend=all_mode=screen:all_opacity=0.7:shortest=1,format=yuv420p[out]"
+ },
+ "fx-film-grain": {
+  "in": [
+   "room"
+  ],
+  "mode": "split",
+  "filter": "[0:v]noise=alls=42:allf=t+u,eq=saturation=0.85[out]",
+  "crf": 31
+ },
+ "fx-rgb-glitch": {
+  "in": [
+   "b"
+  ],
+  "filter": "[0:v]rgbashift=rh=10:bh=-10:enable='lt(mod(t,1),0.25)',noise=alls=30:allf=t:enable='lt(mod(t,1),0.12)'[out]"
+ },
+ "fx-glow": {
+  "in": [
+   "a"
+  ],
+  "mode": "split",
+  "filter": "[0:v]format=gbrp,split[p][q];[q]gblur=sigma=22[g];[p][g]blend=all_mode=screen:all_opacity=0.9,format=yuv420p[out]"
+ },
+ "fx-split-screen": {
+  "in": [
+   "talk1",
+   "brain"
+  ],
+  "filter": "[0:v]crop=318:360,pad=322:360:0:0:color=white[l];[1:v]crop=318:360[r];[l][r]hstack=inputs=2[out]"
+ },
+ "fx-pip": {
+  "in": [
+   "brain",
+   "talk1"
+  ],
+  "filter": "[1:v]scale=208:116,pad=214:122:3:3:color=white[p];[0:v][p]overlay=x=W-w-14:y=H-h-14[out]"
+ },
+ "fx-color-grade": {
+  "in": [
+   "a"
+  ],
+  "mode": "split",
+  "filter": "[0:v]eq=contrast=1.1:saturation=1.15,colorbalance=rs=-0.12:bs=0.14:rh=0.12:bh=-0.12[out]"
+ },
+ "fx-vignette": {
+  "in": [
+   "bun1"
+  ],
+  "mode": "seq",
+  "filter": "[0:v]vignette=angle=PI/3.5[out]"
+ }
+}
