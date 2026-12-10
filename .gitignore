@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.claude/
+# 素材原片只留本机
+research/src/
