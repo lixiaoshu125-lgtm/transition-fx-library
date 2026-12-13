@@ -1,6 +1,6 @@
 # 转场特效库（transition-fx-library）
 
-74 条（转场 42、特效 32）：做片到剪辑、包装那一步，两个镜头之间怎么接、要不要加效果。每条有中英名、别名、几秒预览、什么时候用 / 别用、新手翻车点、建议时长、怎么做（本机跑通的 ffmpeg filter、gl-transitions / Remotion / HyperFrames 的名字、剪辑软件里在哪、提示词）、配什么声音、出处许可证。按宣传广告片、产品发布片、数字人口播挑的。更新于 2026-12-09。
+74 条（转场 42、特效 32）：做片到剪辑、包装那一步，两个镜头之间怎么接、要不要加效果。每条有中英名、别名、几秒预览、什么时候用 / 别用、新手翻车点、建议时长、怎么做（本机跑通的 ffmpeg filter、gl-transitions / Remotion / HyperFrames 的名字、剪辑软件里在哪、提示词）、配什么声音、出处许可证。按宣传广告片、产品发布片、数字人口播挑的。更新于 2026-12-13。
 
 ## 怎么读（AI 直接抓下面的地址）
 - 全部条目（JSON 数组）：https://lixiaoshu125-lgtm.github.io/transition-fx-library/library.json
