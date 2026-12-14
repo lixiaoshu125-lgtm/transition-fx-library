@@ -1,6 +1,6 @@
 # 转场特效库（transition-fx-library）
 
-74 条（转场 42、特效 32）：做片到剪辑、包装那一步，两个镜头之间怎么接、要不要加效果。每条有中英名、别名、几秒预览、什么时候用 / 别用、新手翻车点、建议时长、怎么做（本机跑通的 ffmpeg filter、gl-transitions / Remotion / HyperFrames 的名字、剪辑软件里在哪、提示词）、配什么声音、出处许可证。按宣传广告片、产品发布片、数字人口播挑的。更新于 2026-12-13。
+77 条（转场 45、特效 32）：做片到剪辑、包装那一步，两个镜头之间怎么接、要不要加效果。每条有中英名、别名、几秒预览、什么时候用 / 别用、新手翻车点、建议时长、怎么做（本机跑通的 ffmpeg filter、gl-transitions / Remotion / HyperFrames 的名字、剪辑软件里在哪、提示词）、配什么声音、出处许可证。按宣传广告片、产品发布片、数字人口播挑的。更新于 2026-12-14。
 
 ## 怎么读（AI 直接抓下面的地址）
 - 全部条目（JSON 数组）：https://lixiaoshu125-lgtm.github.io/transition-fx-library/library.json
@@ -59,6 +59,9 @@
 - tf-noise-dissolve｜噪波溶解（Noise dissolve / Perlin dissolve）｜转场 / 风格化转场｜画面沿着云雾一样不规则的边界一块块溶解成新画面，有的地方先换、有的地方后换，边界是流动的。
 - tf-burn｜烧穿（Burn through）｜转场 / 风格化转场｜旧画面像被火从亮处烧穿，带一圈橙色的灼烧边，烧掉的地方露出新画面。
 - tf-water-drop｜水滴扩散（Water drop）｜转场 / 风格化转场｜像一滴水落在画面中心，一圈带折射的波环向外扩散，环经过的地方变成新画面，环外还是旧画面。
+- tf-line-carry｜线条接力横移转场（Line carry transition）｜转场 / 风格化转场｜一条线牵着观众从场景 A 走到场景 B，全程没有切。
+- tf-white-flash-logo-simplify-cut｜闪白降维转场（炫彩字标到扁平字标）（White flash logo simplify cut）｜转场 / 风格化转场｜先给足华丽：虹彩液态金属质感的字标在暗底上静静流光，一道高光扫过；接着蓄力，一记白闪从字的中心炸开撑满全屏，在全白的那一帧里换场；白光退去时，同一个位置已经是干净的扁平单色字标，再画出一条短线、小标志和一句品牌短句。
+- tf-circle-match-iris｜圆心匹配光圈切（Circle match iris）｜转场 / 风格化转场｜光圈不是从随便一个点开，而是从页面上一个真实的圆形元素（头像）的圆心炸开；圈里的新页里有个圆环图表，恰好接在同一个圆上。
 - fx-freeze-frame｜定格（Freeze frame）｜特效 / 速度与时间｜画面突然停在某一帧不动，常同时变黑白、加描边或贴上文字标注，停一两秒再继续或切走。
 - fx-reverse｜倒放（Reverse）｜特效 / 速度与时间｜同一段画面从后往前播：走出去的人倒着走回来，散开的零件自己飞回去装好，洒出的液体收回瓶子。
 - fx-low-fps｜抽帧（Stop-motion look / Low frame rate）｜特效 / 速度与时间｜把帧率故意降低，动作一格一格往前跳，像定格动画、剪纸动画。

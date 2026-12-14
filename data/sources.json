@@ -56,6 +56,14 @@
    "license": "仓库自有。",
    "note": "data/recipes.json 里的 ffmpeg 配方都在本机 ffmpeg 9.0.2 上跑通，预览片就是照它渲的。「什么时候用 / 别用 / 翻车点」是 Claude 按通行剪辑经验写的，没有经过用户逐条认可，也没有在用户的片子里验证过。",
    "checked": "本机实测（配方）"
+  },
+  {
+   "key": "shotcraft",
+   "name": "video-shotcraft（镜头配方卡 + Remotion 参考实现）",
+   "url": "https://github.com/Vincentwei1021/video-shotcraft",
+   "license": "Apache-2.0（代码和文档）。配方卡和预览片是作者自己的实现；部分手法研究自公开商业宣传片，作者说明全部重写、无原素材（见仓库 references/shots/ATTRIBUTION.md）。作者用 Remotion 渲染，Remotion 公司商用要按人头付费，我们照配方用 HyperFrames 做。",
+   "note": "本库收了 3 条转场（tf-line-carry、tf-white-flash-logo-simplify-cut、tf-circle-match-iris），内容是从配方卡里用自己的话提炼的，没抄原文。预览是作者渲的样片，我们缩到 640x360、去声音后放进 site/media/。参数表是作者「调校起点」，作者自己写了要用真实素材回验。除 tf-line-carry 外，我们没有用 HyperFrames 重做验证过。",
+   "checked": "2026-12-13 读了 LICENSE、README、ATTRIBUTION.md"
   }
  ],
  "不收": [
