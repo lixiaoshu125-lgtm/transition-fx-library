@@ -1,7 +1,7 @@
 """用本机 Chrome（无头、静音）的 WebGL 渲 gl-transitions 的预览，不花钱。
 用法：python -X utf8 tools/render_gl.py [--force] [卡号 ...]
-要装：playwright（用本机 Chrome）、ffmpeg。配方在 data/gl_recipes.json：卡号 → {"glsl": "Cube", "duration": 0.9, "params": {...}}。
-着色器源文件在 tools/gl/<名字>.glsl（来自 github.com/gl-transitions/gl-transitions，各文件头写着作者和 MIT 许可证）。
+要装：playwright（用本机 Chrome）、ffmpeg。配方在 data/gl_recipes.json：卡号 → {"glsl": "Cube", "duration": 0.9, "params": {...}, "poster_p": 0.5}（poster_p = 封面取转场进行到几成的那一帧，默认 0.5）。
+着色器源文件在 tools/gl/<名字>.glsl（来自 github.com/gl-transitions/gl-transitions，各文件头写着作者和许可证：都是 MIT，只有 InvertedPageCurl 是 BSD 3 Clause，文件头的版权声明要留着）。
 做法：把素材 a、b 各抽成一串帧图 → 网页里按 gl-transitions 的标准写法（progress / getFromColor / getToColor）逐帧画 → 截画布 → 压成 mp4。
 时间线：A 播 1.8 秒，转场 duration 秒（两段都在动），B 播 1.8 秒。
 """
@@ -81,7 +81,7 @@ def main():
             page.close()
             subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", str(fd / "%04d.jpg"), "-an",
                             "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "25", "-preset", "slow", "-movflags", "+faststart", str(out)], check=True)
-            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(fd / f"{nh + nt // 2:04d}.jpg"), "-q:v", "4", str(MEDIA / f"{sid}.jpg")], check=True)
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(fd / f"{nh + int(nt * r.get('poster_p', 0.5)):04d}.jpg"), "-q:v", "4", str(MEDIA / f"{sid}.jpg")], check=True)
             print(f"✓ {sid}  {out.stat().st_size // 1024} KB")
         browser.close()
 

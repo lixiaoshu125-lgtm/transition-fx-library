@@ -623,7 +623,7 @@
    "hyperframes": [
     "hf-beat-freeze-cut"
    ],
-   "editor": "剪映：先放好音乐，按「节拍」功能自动打点（位置未核实），再把每段素材拖到点上对齐；PR：给音乐打标记（M 键），剪辑时吸附到标记。"
+   "editor": "剪映：先放好音乐，按「节拍」功能自动打点（剪映中国版的叫法和位置未核实；CapCut 手机版是选中音乐 > Beats > Auto-generate，CapCut 官方资源页 how-to-sync-music-to-video-beats-in-capcut，2026-12-27 查），再把每段素材拖到点上对齐；PR：给音乐打标记（M 键），剪辑时吸附到标记。"
   },
   "sound": "必须配音乐的鼓点，每个切点对着一个拍子。切点上可以加极短的「啪」声，也可以不加。",
   "preview": {

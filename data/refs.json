@@ -790,5 +790,365 @@
   "group": "HyperFrames 特效零件（代码渲染）",
   "where": "MCP video-style-atlas 的 get_style(\"hfpart-caption-glitch-rgb\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
   "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-caption-glitch-rgb"
+ },
+ {
+  "id": "hfpart-typewriter",
+  "name_cn": "打字机",
+  "name_en": "Typewriter",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-typewriter\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-typewriter"
+ },
+ {
+  "id": "htmlvideo-vfx-text-cursor",
+  "name_cn": "终端打字机光标",
+  "name_en": "Text + Cursor VFX",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"htmlvideo-vfx-text-cursor\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#htmlvideo-vfx-text-cursor"
+ },
+ {
+  "id": "hfpart-caret-swap",
+  "name_cn": "光标替换文字",
+  "name_en": "Caret Swap",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-caret-swap\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-caret-swap"
+ },
+ {
+  "id": "hfpart-line-swap",
+  "name_cn": "整行替换",
+  "name_en": "Line Swap",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-line-swap\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-line-swap"
+ },
+ {
+  "id": "hf-lt-mask-reveal",
+  "name_cn": "遮罩扫出人名条",
+  "name_en": "Lower Third — Mask Reveal",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-lt-mask-reveal\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-lt-mask-reveal"
+ },
+ {
+  "id": "hfpart-bottom-up-letters",
+  "name_cn": "字母自下而上",
+  "name_en": "Bottom Up Letters",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-bottom-up-letters\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-bottom-up-letters"
+ },
+ {
+  "id": "hfpart-top-down-letters",
+  "name_cn": "字母阶梯落下",
+  "name_en": "Top-Down Letters",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-top-down-letters\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-top-down-letters"
+ },
+ {
+  "id": "hfpart-text-stagger",
+  "name_cn": "文字错落入场",
+  "name_en": "Text Stagger",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-text-stagger\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-text-stagger"
+ },
+ {
+  "id": "hfpart-blur-in",
+  "name_cn": "模糊浮现文字",
+  "name_en": "Blur In",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-blur-in\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-blur-in"
+ },
+ {
+  "id": "hfpart-soft-blur-in",
+  "name_cn": "柔和模糊浮现",
+  "name_en": "Soft Blur In",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-soft-blur-in\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-soft-blur-in"
+ },
+ {
+  "id": "hfpart-focus-blur-resolve",
+  "name_cn": "聚焦对焦字幕",
+  "name_en": "Focus Blur Resolve",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-focus-blur-resolve\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-focus-blur-resolve"
+ },
+ {
+  "id": "hfpart-blur-out-up",
+  "name_cn": "模糊上飘退场",
+  "name_en": "Blur Out Up",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-blur-out-up\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-blur-out-up"
+ },
+ {
+  "id": "hfpart-text-shimmer",
+  "name_cn": "文字闪光",
+  "name_en": "Text Shimmer",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-text-shimmer\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-text-shimmer"
+ },
+ {
+  "id": "hfpart-shimmer-sweep",
+  "name_cn": "流光扫过",
+  "name_en": "Shimmer Sweep",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-shimmer-sweep\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-shimmer-sweep"
+ },
+ {
+  "id": "hfpart-colorama-wipe",
+  "name_cn": "彩色扫开标题",
+  "name_en": "Colorama Wipe",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-colorama-wipe\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-colorama-wipe"
+ },
+ {
+  "id": "hfpart-headline-slam",
+  "name_cn": "标题重击",
+  "name_en": "Headline Slam",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-headline-slam\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-headline-slam"
+ },
+ {
+  "id": "hfpart-char-slam-explode",
+  "name_cn": "字符重砸",
+  "name_en": "Char Slam Explode",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-char-slam-explode\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-char-slam-explode"
+ },
+ {
+  "id": "hfpart-shutter-slam",
+  "name_cn": "快门重砸",
+  "name_en": "Shutter Slam",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-shutter-slam\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-shutter-slam"
+ },
+ {
+  "id": "hfpart-tracking-in",
+  "name_cn": "字距收紧入场",
+  "name_en": "Tracking In",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-tracking-in\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-tracking-in"
+ },
+ {
+  "id": "hfpart-scramble-reveal",
+  "name_cn": "乱码解密文字",
+  "name_en": "Scramble Reveal",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-scramble-reveal\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-scramble-reveal"
+ },
+ {
+  "id": "hfpart-matrix-decode",
+  "name_cn": "矩阵解码文字",
+  "name_en": "Matrix Decode",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-matrix-decode\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-matrix-decode"
+ },
+ {
+  "id": "hfpart-kinetic-type-swap",
+  "name_cn": "滚动换词",
+  "name_en": "Kinetic Type Swap",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-kinetic-type-swap\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-kinetic-type-swap"
+ },
+ {
+  "id": "hfpart-kinetic-center-build",
+  "name_cn": "居中逐词推进",
+  "name_en": "Kinetic Center Build",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-kinetic-center-build\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-kinetic-center-build"
+ },
+ {
+  "id": "hfpart-text-state-swap",
+  "name_cn": "文字状态切换",
+  "name_en": "Text State Swap",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-text-state-swap\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-text-state-swap"
+ },
+ {
+  "id": "hfpart-strikethrough-replace",
+  "name_cn": "删除线替换",
+  "name_en": "Strikethrough Replace",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-strikethrough-replace\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-strikethrough-replace"
+ },
+ {
+  "id": "hfpart-morph-text",
+  "name_cn": "黏性文字变形",
+  "name_en": "Morph Text",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-morph-text\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-morph-text"
+ },
+ {
+  "id": "hfpart-particle-text-dissolve",
+  "name_cn": "粒子文字聚散",
+  "name_en": "Particle Text Dissolve",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-particle-text-dissolve\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-particle-text-dissolve"
+ },
+ {
+  "id": "hfpart-texture-mask-text",
+  "name_cn": "纹理蒙版文字",
+  "name_en": "Texture Mask Text",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-texture-mask-text\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-texture-mask-text"
+ },
+ {
+  "id": "hfpart-caption-texture",
+  "name_cn": "纹理填充大字",
+  "name_en": "Texture",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-caption-texture\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-caption-texture"
+ },
+ {
+  "id": "hf-split-flap-board",
+  "name_cn": "翻页牌告示板",
+  "name_en": "Split-Flap Board",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-split-flap-board\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-split-flap-board"
+ },
+ {
+  "id": "own-title-rise-behind-product",
+  "name_cn": "大字从产品背后升起",
+  "name_en": "Title Rise Behind Product (text occlusion)",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"own-title-rise-behind-product\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#own-title-rise-behind-product"
+ },
+ {
+  "id": "hf-yt-prism-title",
+  "name_cn": "色散标题",
+  "name_en": "Chromatic Fringe Title",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-yt-prism-title\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-yt-prism-title"
+ },
+ {
+  "id": "htmlvideo-frame-glitch-title",
+  "name_cn": "赛博故障标题",
+  "name_en": "Glitch Title",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"htmlvideo-frame-glitch-title\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#htmlvideo-frame-glitch-title"
+ },
+ {
+  "id": "hf-extruded-logo",
+  "name_cn": "3D立体字标题",
+  "name_en": "Extruded Logo",
+  "lib": "视频风格图鉴",
+  "group": "文字动效零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-extruded-logo\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-extruded-logo"
+ },
+ {
+  "id": "hf-lt-neon-border",
+  "name_cn": "霓虹边框",
+  "name_en": "Neon Border",
+  "lib": "视频风格图鉴",
+  "group": "发光描边零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hf-lt-neon-border\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hf-lt-neon-border"
+ },
+ {
+  "id": "hfpart-outline-draw",
+  "name_cn": "描边绘制",
+  "name_en": "Outline Draw",
+  "lib": "视频风格图鉴",
+  "group": "发光描边零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-outline-draw\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-outline-draw"
+ },
+ {
+  "id": "hfpart-caption-neon-glow",
+  "name_cn": "霓虹发光字幕",
+  "name_en": "Neon Glow",
+  "lib": "视频风格图鉴",
+  "group": "发光描边零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-caption-neon-glow\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-caption-neon-glow"
+ },
+ {
+  "id": "hfpart-caption-neon-accent",
+  "name_cn": "霓虹强调字幕",
+  "name_en": "Neon Accent",
+  "lib": "视频风格图鉴",
+  "group": "发光描边零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-caption-neon-accent\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-caption-neon-accent"
+ },
+ {
+  "id": "hfpart-spotlight-card",
+  "name_cn": "聚光卡片",
+  "name_en": "Spotlight Card",
+  "lib": "视频风格图鉴",
+  "group": "发光描边零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-spotlight-card\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-spotlight-card"
+ },
+ {
+  "id": "hfpart-tracing-beam",
+  "name_cn": "追踪光束",
+  "name_en": "Tracing Beam",
+  "lib": "视频风格图鉴",
+  "group": "发光描边零件（代码渲染）",
+  "where": "MCP video-style-atlas 的 get_style(\"hfpart-tracing-beam\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-tracing-beam"
  }
 ]

@@ -9,5 +9,7 @@
  "tf-noise-dissolve": {"glsl": "PerlinDissolve", "duration": 1.0},
  "tf-burn": {"glsl": "BurnThrough", "duration": 1.0},
  "tf-ripple": {"glsl": "Ripple", "duration": 1.0},
- "tf-water-drop": {"glsl": "WaterDrop", "duration": 1.0}
+ "tf-water-drop": {"glsl": "WaterDrop", "duration": 1.0},
+ "tf-page-curl": {"glsl": "InvertedPageCurl", "duration": 1.1},
+ "tf-book-flip": {"glsl": "BookFlip", "duration": 1.2, "poster_p": 0.6}
 }

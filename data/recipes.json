@@ -442,5 +442,62 @@
    "b"
   ],
   "filter": "[0:v]scale=w='trunc(320*(1+0.09*pow(1-mod(t,0.5)/0.5,3)))*2':h=-2:eval=frame,crop=640:360[out]"
+ },
+ "fx-edge-glow": {
+  "in": [
+   "a"
+  ],
+  "mode": "split",
+  "filter": "[0:v]split[p][q];[q]edgedetect=low=0.08:high=0.22,format=gbrp,split[e1][e2];[e2]gblur=sigma=5,lutrgb=r='min(255,val*2.2)':g='min(255,val*2.2)':b='min(255,val*2.2)'[eg];[e1][eg]blend=all_mode=screen,colorchannelmixer=rr=0.15:gg=0.95:bb=1[neon];[p]eq=brightness=-0.16:saturation=0.75,format=gbrp[d];[d][neon]blend=all_mode=screen,format=yuv420p[out]"
+ },
+ "fx-outline-glow": {
+  "in": [
+   "brain",
+   "talk1"
+  ],
+  "filter": "[1:v]scale=400:226,pad=640:360:200:120:color=black,format=gbrap,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*lte(hypot(X-400,Y-222),92)'[s];[s]split[s1][s2];[s2]alphaextract,gblur=sigma=3,lut=y='255*gt(val,24)',split[d1][d2];[d2]gblur=sigma=9,lut=y='min(255,val*1.6)'[g];[d1][g]blend=all_mode=lighten[gm];color=c=0x39F5E0:s=640x360:r=24:d=2.5,format=gbrp[c];[c][gm]alphamerge[ring];[0:v][s1]overlay=format=auto[base];[base][ring]overlay=format=auto:enable='gte(t,1.0)'[b2];[1:v]scale=400:226,pad=640:360:200:120:color=black,format=gbrap,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*lte(hypot(X-400,Y-222),92)'[top];[b2][top]overlay=format=auto,format=yuv420p[out]"
+ },
+ "fx-text-typewriter": {
+  "poster_t": 1.05,
+  "in": [
+   "talk1"
+  ],
+  "filter": "color=c=black@0:s=640x360:r=24:d=2.5,format=rgba,drawtext=fontfile=FONT:text='每一帧都算数':fontsize=44:fontcolor=white:borderw=2:bordercolor=black@0.55:x=188:y=268,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*lt(X,188+44*floor((T-0.3)/0.2))'[txt];color=c=white:s=3x46:r=24:d=2.5[cur];[0:v][txt]overlay=format=auto[v1];[v1][cur]overlay=x='190+44*clip(floor((t-0.3)/0.2),0,6)':y=270:enable='lt(mod(t,0.5),0.3)+between(t,0.3,1.5)':shortest=1,format=yuv420p[out]"
+ },
+ "fx-text-mask-rise": {
+  "poster_t": 0.47,
+  "in": [
+   "a"
+  ],
+  "filter": "color=c=black@0:s=640x60:r=24:d=2.5,format=rgba,split[w1][w2];color=c=black@0:s=640x60:r=24:d=2.5,format=rgba,drawtext=fontfile='C\\:/Windows/Fonts/msyhbd.ttc':text='轻一点，再轻一点':fontsize=40:fontcolor=white:borderw=1:bordercolor=black@0.5:x=(w-text_w)/2:y=8[t1];color=c=black@0:s=640x60:r=24:d=2.5,format=rgba,drawtext=fontfile=FONT:text='全新机身，只有 128 克':fontsize=26:fontcolor=0xB6FF3B:borderw=1:bordercolor=black@0.6:x=(w-text_w)/2:y=10[t2];[w1][t1]overlay=x=0:y='60*pow(1-clip((t-0.4)/0.5,0,1),3)':format=auto[r1];[w2][t2]overlay=x=0:y='60*pow(1-clip((t-0.7)/0.5,0,1),3)':format=auto[r2];[0:v][r1]overlay=x=0:y=228:format=auto[v1];[v1][r2]overlay=x=0:y=290:format=auto,format=yuv420p[out]"
+ },
+ "fx-text-shine-sweep": {
+  "poster_t": 1.15,
+  "in": [
+   "b"
+  ],
+  "filter": "color=c=black@0:s=640x360:r=24:d=2.5,format=rgba,drawtext=fontfile='C\\:/Windows/Fonts/msyhbd.ttc':text='NOVA  X1':fontsize=84:fontcolor=0xD9B25F:x=(w-text_w)/2:y=(h-text_h)/2,split[t1][t2];[t2]geq=r='255':g='255':b='255':a='alpha(X,Y)*clip(1-abs(X+0.5*Y-(40+760*(T-0.6)/1.2))/70,0,1)'[shine];[0:v]eq=brightness=-0.22[bg];[bg][t1]overlay=format=auto[v1];[v1][shine]overlay=format=auto,format=yuv420p[out]"
+ },
+ "tf-luma-wipe": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "poster_t": 2.1,
+  "filter": "color=c=black:s=640x360:r=24:d=4.2,format=gray,geq=lum='255*(0.55*X/W+0.45*mod(floor(Y/60)*0.37,1))'[map];[map]geq=lum='255*clip((clip((T-1.7)/0.8,0,1)*1.1-lum(X,Y)/255)/0.1,0,1)',format=gbrp[m];[0:v]tpad=stop_mode=clone:stop_duration=1.7,format=gbrp[a];[1:v]tpad=start_mode=clone:start_duration=1.7,format=gbrp[b];[a][b][m]maskedmerge,format=yuv420p[out]"
+ },
+ "tf-shape-reveal": {
+  "in": [
+   "a",
+   "b"
+  ],
+  "poster_t": 2.1,
+  "filter": "color=c=black:s=640x360:r=24:d=4.0,drawtext=fontfile='C\\:/Windows/Fonts/msyhbd.ttc':text='T':fontcolor=white:y_align=baseline:fontsize='8*pow(900,pow(clip((t-1.5)/1.0,0,1),1.5))':x=(w-text_w)/2:y='180+0.33*8*pow(900,pow(clip((t-1.5)/1.0,0,1),1.5))':enable='gte(t,1.5)',format=gbrp[m];[0:v]tpad=stop_mode=clone:stop_duration=1.5,format=gbrp[a];[1:v]tpad=start_mode=clone:start_duration=1.5,format=gbrp[b];[a][b][m]maskedmerge,format=yuv420p[out]"
+ },
+ "fx-text-mask-video": {
+  "in": [
+   "b"
+  ],
+  "filter": "color=c=black:s=640x360:r=24:d=2.5,drawtext=fontfile='C\\:/Windows/Fonts/msyhbd.ttc':text='CITY':fontcolor=white:fontsize='200+8*t':x=(w-text_w)/2:y=(h-text_h)/2,format=gbrp[m];color=c=0xF2EFE8:s=640x360:r=24:d=2.5,format=gbrp[k];[0:v]format=gbrp[v];[k][v][m]maskedmerge,format=yuv420p[out]"
  }
 }

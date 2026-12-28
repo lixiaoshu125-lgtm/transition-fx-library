@@ -535,7 +535,7 @@
     "note": "配方（预览是 640x360 里模拟一个 202x360 的竖屏）：split 成背景和前景两路；背景 crop=202:360 取中间一条竖条，boxblur=12:2 模糊，eq=brightness=-0.08 压暗；前景 scale=202:-2 缩到竖屏宽度；overlay 把前景放在竖条中央，pad 加两侧深色（只为预览，实际不需要）。做 1080x1920 成片时的写法（没在本机跑过，是示意）：背景 scale=-2:1920,crop=1080:1920,gblur=sigma=40,eq=brightness=-0.15；前景 scale=1080:-2；overlay=0:(H-h)/2。"
    },
    "remotion": "<AbsoluteFill> 背景放一份视频 objectFit: 'cover' 加 filter: 'blur(40px) brightness(0.8)'；上层同一段视频 objectFit: 'contain'。",
-   "editor": "剪映：横屏素材放进竖屏项目时，右侧「画面」> 基础 > 「背景填充」> 模糊（位置未核实）。PR：序列设成竖屏，素材复制一层放大铺满 + 高斯模糊，上层缩放到适合宽度。CapCut 里也有类似的背景选项（具体位置没查到）。"
+   "editor": "剪映：横屏素材放进竖屏项目时，右侧「画面」> 基础 >「背景填充」> 模糊（剪映中国版的位置未核实）。PR：序列设成竖屏，素材复制一层放大铺满 + 高斯模糊，上层缩放到适合宽度。CapCut：右侧 Video > Basic > Canvas，下拉选 Blur（CapCut 官方资源页 how-to-blur-videos-in-capcut，2026-12-27 查）。"
   },
   "sound": "不用配音效。",
   "sources": [
@@ -596,7 +596,7 @@
     "note": "配方：两个 drawbox 画纯黑色块（t=fill 是填满），一个贴在顶部 y=0、高 44，一个贴在底部 y=ih-44、高 44；预览是 360 高的画面各盖 44 像素，剩下 272 像素，约 2.35:1。要改的：44 越大黑边越宽。想要黑边缓缓合上，把高度写成随时间变化的表达式，如 h='44*min(t/0.5,1)'（没在本机跑过，drawbox 的 h 是否接受带 t 的表达式要试）。"
    },
    "remotion": "上下各一个 <div style={{position:'absolute', top:0, height: barHeight, background:'#000'}}>，barHeight 用 interpolate(frame, [0,24], [0, 44]) 做出合上的动画。",
-   "editor": "剪映：添加一个黑色色块或用「电影黑边」类特效（名字位置未核实）；也可以用蒙版（矩形）裁出宽银幕区域。PR：效果 > 变换 > 裁剪（Crop），上下各设百分比，并把该效果设为关键帧动画。"
+   "editor": "剪映：添加一个黑色色块或用「电影黑边」类特效（名字位置未核实）；也可以用蒙版（矩形，在「画面 > 蒙版」，剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查）裁出宽银幕区域。PR：效果 > 变换 > 裁剪（Crop），上下各设百分比，并把该效果设为关键帧动画。"
   },
   "sound": "黑边合上时配一个低沉的「嗡」或电影开场的氛围垫底。",
   "sources": [
@@ -658,7 +658,7 @@
     "note": "配方：split 成两路；一路 eq=brightness=-0.3:saturation=0.45 压暗降色（enable='gte(t,0.8)' 表示 0.8 秒后才生效）；另一路 crop=170:230:365:25 裁出要保持原样的矩形（宽 170、高 230、左上角 (365,25)），再 overlay 回同样的位置。要改的：crop 的四个数是亮块的大小和位置，0.8 是开始时间。局限：矩形固定不动，边缘是硬的；要圆角、羽化、跟踪移动的目标，ffmpeg 要写 geq 蒙版或改在剪辑软件里做。"
    },
    "remotion": "全屏一个 <AbsoluteFill style={{background:'rgba(0,0,0,0.6)'}}>，用 clip-path 或者 mask-image 挖出一个洞（radial-gradient / inset 圆角矩形），洞的位置和大小用 interpolate 做动画。",
-   "editor": "剪映：复制一层，上层加「反转」的蒙版（矩形或圆形，调羽化），下层调暗；也有「聚光灯」类的特效（位置未核实）。蒙版在 CapCut 右侧 Video > Mask（出处：CapCut 资源页）。PR：一层黑色半透明的颜色遮罩，用「不透明度」里的椭圆蒙版并勾选「已反转」，调羽化。"
+   "editor": "剪映：复制一层，上层加蒙版（「画面 > 蒙版」，矩形或圆形，支持羽化和区域反转，剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查），下层调暗；有没有「聚光灯」类的特效未核实。蒙版在 CapCut 右侧 Video > Mask（出处：CapCut 资源页）。PR：一层黑色半透明的颜色遮罩，用「不透明度」里的椭圆蒙版并勾选「已反转」，调羽化。"
   },
   "sound": "亮起来的一瞬间配一个轻的「叮」或「嗖」，被强调的信息读出来时音乐稍微压低。",
   "sources": [
@@ -718,7 +718,7 @@
     "note": "配方：split 成两路，一路 crop=110:110:395:30 裁出要遮的方块，scale=10:10 缩到 10x10（信息被丢掉），再 scale=110:110:flags=neighbor 用最近邻放大回来，就得到 10x10 的方格马赛克，最后 overlay 回原位。要改的：crop 的位置大小对准目标；第一个 scale 的 10 是格子数，数字越小格子越大、越安全。局限：方块位置固定，不会跟着目标动；目标移动要分段写不同的坐标或用别的软件跟踪。另一种做法是 boxblur / gblur 做模糊，或 drawbox 盖实色块。"
    },
    "remotion": "目标位置固定时：一个 <div> 绝对定位盖在上面，style 里写 backdropFilter: 'blur(20px)'；要马赛克块要用 canvas 手动取样。目标会动要自己给 left/top 做关键帧（没核过）。",
-   "editor": "剪映：特效 > 画面特效里有「马赛克」类（位置未核实）；更精确的做法是复制一层，加蒙版圈出目标，再给上层加马赛克或模糊，蒙版可以打关键帧或使用智能跟踪（功能名未核实）。PR：效果 > 风格化 > 马赛克（Mosaic）加遮罩，配合遮罩跟踪。"
+   "editor": "剪映：特效 > 画面特效里有「马赛克」类（位置未核实）；更精确的做法是复制一层，加蒙版圈出目标，再给上层加马赛克或模糊，蒙版可以打位置 / 大小关键帧（剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查）；跟踪功能在剪映中国版叫什么未核实（CapCut 官方资源页 how-to-blur-videos-in-capcut 写的是蒙版面板里的 Track mask > Track，2026-12-27 查）。PR：效果 > 风格化 > 马赛克（Mosaic）加遮罩，配合遮罩跟踪。"
   },
   "sound": "不用配音效；玩笑式打码可以配一声「哔」。",
   "sources": [
@@ -840,7 +840,7 @@
    "hyperframes": [
     "hf-organic-light-leak-overlay"
    ],
-   "editor": "剪映：特效 > 画面特效里有「光斑」「炫光」类（名字和分类位置未核实）；也可以导入光晕素材，在画中画里把混合模式设成「滤色」（CapCut 里有混合模式功能，具体是否有「滤色」和位置没查到，出处：CapCut 资源页）。PR：效果 > 视频 > 镜头光晕（Lens Flare），可以设光源位置做关键帧。",
+   "editor": "剪映：特效 > 画面特效里有「光斑」「炫光」类（名字和分类位置未核实）；也可以导入光晕素材，在画中画里把混合模式设成「滤色」（CapCut 官方页 create/blend-modes-creative-video-photo-effects 列的混合模式里有 Screen 即滤色，菜单路径页面没写，2026-12-27 查）。PR：效果 > 视频 > 镜头光晕（Lens Flare），可以设光源位置做关键帧。",
    "prompt": {
     "cn": "逆光，镜头迎着太阳，画面左上方出现柔和的暖色镜头光晕，轻微的光线扩散。",
     "en": "Backlit shot facing the sun, soft warm lens flare entering from the upper left, gentle light bloom.",
@@ -1054,7 +1054,7 @@
     "note": "配方：叠加层（城市）先 hue=s=0 转黑白、eq=contrast=1.7:brightness=0.08 把对比拉大提亮；底层（人像）eq=brightness=-0.12 压暗一点；两路都转 gbrp 格式后 blend=all_mode=screen:all_opacity=0.9 用滤色叠上去。第一次用 0.65 的强度、不调对比时城市几乎看不出来，才改成现在这样。要改的：all_opacity、叠加层的对比；想让叠加层的位置对齐，先对它 scale / crop。局限：整层叠加，没有用人像轮廓做遮罩。"
    },
    "remotion": "两层视频叠放，上层 style={{mixBlendMode: 'screen', opacity: 0.65, filter: 'grayscale(1)'}}。要用人像轮廓遮罩：给叠加层加 mask-image（需要人像抠像的 alpha 图）。",
-   "editor": "剪映：把第二个素材放到画中画轨道，混合模式选「滤色」，调不透明度（CapCut 有混合模式，具体位置没查到，出处：CapCut 资源页）。PR：上层素材的「不透明度」下拉里的「混合模式」选「滤色」；或用「轨道遮罩键」配合抠像做真正的双重曝光。"
+   "editor": "剪映：把第二个素材放到画中画轨道，混合模式选「滤色」，调不透明度（CapCut 官方页 create/blend-modes-creative-video-photo-effects 列的混合模式里有 Screen，菜单路径页面没写，2026-12-27 查；剪映中国版未核实）。PR：上层素材的「不透明度」下拉里的「混合模式」选「滤色」；或用「轨道遮罩键」配合抠像做真正的双重曝光。"
   },
   "sound": "配一个柔和的氛围垫底和缓慢上升的合成器音，叠加层出现时加一个轻的「呼」。",
   "sources": [
@@ -1189,7 +1189,7 @@
     "note": "配方：split 成三路（中、上、下），上路 crop 出顶部 120 像素高，下路 crop 出底部 120 像素高（从 y=240 起），各 boxblur=11 模糊，再 overlay 回原来的位置，中间 120 像素保持原样；最后 eq=saturation=1.4:contrast=1.08 提饱和和对比。要改的：120（清楚带之外的模糊区高度）、boxblur 的 11（模糊程度）、饱和度 1.4。局限：模糊区和清楚区的边界是硬的，没有渐变；要渐变，要做一张渐变遮罩配 maskedmerge（没在本机试过）。"
    },
    "remotion": "上下两个 <div> 盖在视频上，style 里 backdropFilter: 'blur(6px)'，再加 maskImage: linear-gradient(...) 做渐变边界；整体 filter: saturate(1.4)。",
-   "editor": "剪映：蒙版选「线性」，调羽化，再叠一层模糊；有「移轴」类的画面特效和滤镜（位置未核实）。PR：常用做法是复制一层，上层加遮罩（羽化拉大），加高斯模糊，再调整饱和度（具体位置未核实）。",
+   "editor": "剪映：「画面 > 蒙版」选「线性」，调羽化（剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查），再叠一层模糊；有没有「移轴」类的画面特效和滤镜未核实。PR：常用做法是复制一层，上层加遮罩（羽化拉大），加高斯模糊，再调整饱和度（具体位置未核实）。",
    "prompt": {
     "cn": "高角度俯拍的城市街景，移轴镜头效果，上下虚化，中间一条清晰，颜色鲜艳饱和，像微缩模型。",
     "en": "High-angle aerial view of a city street, tilt-shift miniature effect, top and bottom blurred with a sharp band in the middle, vivid saturated colors, looks like a scale model.",

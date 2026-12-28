@@ -94,7 +94,7 @@
    "hyperframes": [
     "hf-avatar-match-cut"
    ],
-   "editor": "剪映：分割后删掉中间那段；选中后一段，在「画面 > 基础 > 缩放」调到 115% 左右。也可用「智能剪口播」自动删停顿（位置未核实）。"
+   "editor": "剪映：分割后删掉中间那段；选中后一段，在「画面 > 基础 > 缩放」调到 115% 左右。也可用工具栏上的「智能剪口播」去水词、改口误（剪映官网帮助页 jianying.com/pc/help/rough-cut-pacing/ ，2026-12-27 查；页面写的是去水词和改口误，没写删停顿）。"
   },
   "sound": "一般不加。想强调可以在放大那一下配很轻的「嗖」或低频「咚」。",
   "sources": [
@@ -720,7 +720,7 @@
     "hf-transitions-push",
     "hfpart-shared-axis-z"
    ],
-   "editor": "剪映：转场 > 幻灯片（或「运镜」）里的 左移 / 右移 / 上移 / 下移（位置未核实）。PR：视频过渡 > 滑动 > 推（Push）。"
+   "editor": "剪映：转场 > 幻灯片（或「运镜」）里的 左移 / 右移 / 上移 / 下移（位置未核实；CapCut 官方页 capcut.com/tools/free-video-transitions 列的转场分类里有 Slide 一类，2026-12-27 查；剪映中国版的分类名官方页上没找到）。PR：视频过渡 > 滑动 > 推（Push）。"
   },
   "sound": "短「嗖」（whoosh），方向感和画面一致。",
   "sources": [
@@ -874,7 +874,7 @@
     "hfpart-iris-reveal",
     "hf-transitions-radial"
    ],
-   "editor": "剪映：转场里的「圆形遮罩」类，或给上层片段加「圆形蒙版」打关键帧（位置未核实）。PR：视频过渡 > 划像 > 圆划像（Iris Round）。"
+   "editor": "剪映：给上层片段加圆形蒙版（「画面 > 蒙版」），对大小打关键帧（剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查）；转场面板里有没有「圆形遮罩」类未核实（CapCut 官方页 capcut.com/tools/free-video-transitions 列的转场分类里有 Mask 一类，2026-12-27 查；剪映中国版的分类名官方页上没找到）。PR：视频过渡 > 划像 > 圆划像（Iris Round）。"
   },
   "sound": "上扬的「咻」或卡通感的「啵」。",
   "sources": [
@@ -1030,7 +1030,7 @@
    "hyperframes": [
     "hf-transitions-blur"
    ],
-   "editor": "剪映：转场 > 模糊（位置未核实）。PR：两段各加「高斯模糊」打关键帧，中间叠化。"
+   "editor": "剪映：转场 > 模糊（位置未核实；CapCut 官方页 capcut.com/tools/free-video-transitions 列的转场分类里有 Blur 一类，2026-12-27 查；剪映中国版的分类名官方页上没找到）。PR：两段各加「高斯模糊」打关键帧，中间叠化。"
   },
   "sound": "柔的气声或反向的钢琴 / 铃音。",
   "sources": [
@@ -1179,7 +1179,7 @@
     "hfpart-chromatic-aberration-wipe",
     "hf-transitions-distortion"
    ],
-   "editor": "剪映：转场 > 故障（位置未核实）。PR / AE：调整图层上加「波形变形」「色彩平衡 RGB 偏移」，持续几帧。"
+   "editor": "剪映：转场 > 故障（位置未核实；CapCut 官方页 capcut.com/tools/free-video-transitions 列的转场分类里有 Glitch 一类，2026-12-27 查；剪映中国版的分类名官方页上没找到）。PR / AE：调整图层上加「波形变形」「色彩平衡 RGB 偏移」，持续几帧。"
   },
   "sound": "电流声、数字「滋滋」声。到声音库按「glitch」「电流」找。",
   "sources": [
@@ -1242,7 +1242,7 @@
     "hfpart-curtain-reveal",
     "hf-hw-scribble-transition"
    ],
-   "editor": "剪映：转场 > MG 动画 / 幻灯片 类里的色块转场（位置未核实）；或自己放一个纯色素材打位置关键帧。AE：形状图层 + 位置关键帧 + 缓动。"
+   "editor": "剪映：转场 > MG 动画 / 幻灯片 类里的色块转场（位置未核实；CapCut 官方页 capcut.com/tools/free-video-transitions 列的转场分类里有 MG 一类，2026-12-27 查；剪映中国版的分类名官方页上没找到）；或自己放一个纯色素材打位置关键帧。AE：形状图层 + 位置关键帧 + 缓动。"
   },
   "sound": "有质感的「唰」，色块盖满时可以加一个轻的「嗒」。",
   "sources": [
@@ -1298,7 +1298,7 @@
     "hf-light-leak",
     "hf-transitions-light"
    ],
-   "editor": "剪映：转场 > 光效（位置未核实）。PR / 达芬奇：把漏光素材放上层，混合模式选「滤色」，盖在切点上。"
+   "editor": "剪映：转场 > 光效（位置未核实；CapCut 官方页 capcut.com/tools/free-video-transitions 列的转场分类里有 Light Effect 一类，2026-12-27 查；剪映中国版的分类名官方页上没找到）。PR / 达芬奇：把漏光素材放上层，混合模式选「滤色」，盖在切点上。"
   },
   "sound": "柔和的气声、胶片机的轻微转动声。",
   "sources": [

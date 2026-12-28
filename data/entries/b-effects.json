@@ -38,7 +38,7 @@
     "note": "配方：split 成三段，setpts=(PTS-STARTPTS)/4 是 4 倍快，*2 是半速，minterpolate 给慢段补帧（mi_mode=blend 是帧混合，稳但有重影；mci 是运动补偿，清楚但容易撕裂），最后 concat。"
    },
    "remotion": "<OffthreadVideo playbackRate={...}> 不能在一段里连续变；要曲线就按帧算 startFrom，或用官方文档里的 speed ramp 写法（没核过）。",
-   "editor": "剪映：选中片段 > 变速 > 曲线变速，预设有 蒙太奇、英雄时刻、子弹时间、跳接、闪进、闪出，也可自定义（位置未核实）。PR：右键片段 > 显示剪辑关键帧 > 时间重映射 > 速度。",
+   "editor": "剪映：选中片段，右侧「变速 > 曲线变速」，预设有 蒙太奇、英雄时刻、子弹时间、跳切、闪进、闪出，也可自定义控制点（剪映官网功能页 jianying.com/pc/features/keyframes-and-speed/ ，2026-12-27 查）。PR：右键片段 > 显示剪辑关键帧 > 时间重映射 > 速度。",
    "prompt": {
     "cn": "镜头先以正常速度运动，随后突然加速，在【关键动作】的瞬间切换为慢动作。",
     "en": "The shot plays at normal speed, then suddenly speeds up, and drops into slow motion at the moment of [key action].",
@@ -115,7 +115,7 @@
     "hf-freeze-frame-dressing",
     "hf-beat-freeze-cut"
    ],
-   "editor": "剪映：把播放头停在那一帧，点工具栏「定格」，会生成一段 3 秒的静帧（位置未核实）。PR：右键片段 > 添加帧定格 / 插入帧定格分段。"
+   "editor": "剪映：把播放头停在那一帧，点工具栏「定格」，会生成一段 3 秒的静帧（剪映中国版的位置和时长未核实）。CapCut：选中片段点工具栏的 Freeze（CapCut 官方页 how-to-freeze-frame-a-video-capcut-workflow，2026-12-27 查）。PR：右键片段 > 添加帧定格 / 插入帧定格分段。"
   },
   "sound": "相机快门声、唱片刮停、或一个短的「叮」。",
   "sources": [
@@ -231,7 +231,7 @@
     "note": "配方：split 成两路，一路 crop 出要放大的区域（宽:高:x:y）、scale 放大 2.5 倍、pad 加 4 像素白边；另一路用 drawbox 在原位置画白框；overlay 把放大窗放到指定位置，enable='gte(t,0.8)' 控制出现时间。"
    },
    "remotion": "同一个 <OffthreadVideo> 放两次：上层套一个 overflow:hidden 的小容器，内部视频放大并用负的 left / top 对准区域。",
-   "editor": "剪映：复制一层放到画中画轨，加矩形 / 圆形蒙版只留要看的那块，再放大并移到旁边；原位置用贴纸或形状画框（位置未核实）。PR：复制一层 + 裁剪 + 缩放。"
+   "editor": "剪映：复制一层放到画中画轨，加矩形 / 圆形蒙版（「画面 > 蒙版」，剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查）只留要看的那块，再放大并移到旁边；原位置用贴纸或形状画框（贴纸、形状的位置未核实）。PR：复制一层 + 裁剪 + 缩放。"
   },
   "sound": "轻的「啵」或「嗒」。",
   "sources": [
@@ -483,7 +483,7 @@
     "note": "配方：转 format=gbrp 后 split 成两路，一路 gblur=sigma=22 模糊，再 blend=all_mode=screen:all_opacity=0.9 叠回原片。只让高光发光：模糊那一路前面加 curves 或 lutrgb 把暗部压到黑。"
    },
    "remotion": "CSS：同一画面叠一层 filter: blur(20px) brightness(1.2)，mix-blend-mode: screen。文字发光用 text-shadow。",
-   "editor": "剪映：特效 > 画面特效 > 光 / 氛围 里的柔光、发光类；文字发光在 文本 > 发光（位置未核实）。PR：复制一层 + 高斯模糊 + 混合模式「滤色」。达芬奇：Glow。",
+   "editor": "剪映：特效 > 画面特效 > 光 / 氛围 里的柔光、发光类；文字发光在 文本 > 发光（位置未核实）。CapCut：Text > Add text 后在文字选项里选 Glow，可调颜色、范围、强度（CapCut 官方资源页 best-glowing-text-generators，2026-12-27 查）。PR：复制一层 + 高斯模糊 + 混合模式「滤色」。达芬奇：Glow。",
    "prompt": {
     "cn": "柔和的高光溢出，光源周围有朦胧的光晕，梦幻的柔焦质感。",
     "en": "Soft bloom on the highlights, hazy glow around light sources, dreamy diffusion filter look.",
@@ -548,7 +548,7 @@
     "hfpart-comparison-split",
     "hfpart-before-after-wipe"
    ],
-   "editor": "剪映：把第二段放到画中画轨，两段各自缩放、移动、加蒙版裁成半屏；或 特效 > 画面特效 > 分屏（那是把同一画面复制成多格）（位置未核实）。"
+   "editor": "剪映：把第二段放到画中画轨，两段各自缩放、移动、加蒙版（「画面 > 蒙版」，剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查）裁成半屏；或 特效 > 画面特效 > 分屏（那是把同一画面复制成多格）（特效的位置未核实）。"
   },
   "sound": "两边都有声音时只留一边，或一边压得很低。",
   "sources": [
@@ -607,7 +607,7 @@
     "note": "配方：小窗那一路 scale 缩小、pad 加 3 像素白边，overlay=x=W-w-14:y=H-h-14 放到右下角留 14 像素边距。圆形小窗要用 geq 或 alphamerge 做遮罩。声音用口播那一路（-map 1:a）。"
    },
    "remotion": "主画面 <AbsoluteFill>，小窗一个绝对定位的 div（borderRadius、boxShadow、overflow:hidden）里放 <OffthreadVideo>。",
-   "editor": "剪映：把第二段素材拖到主轨上方（或点「切画中画」），缩小移到角上；圆形用 蒙版 > 圆形（位置未核实）。"
+   "editor": "剪映：把第二段素材拖到主轨上方（或点「切画中画」），缩小移到角上；圆形用「画面 > 蒙版」里的圆形（剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查）；「切画中画」这个按钮官方页上没找到，位置未核实。"
   },
   "sound": "只留讲解的人声；主画面素材的原声关掉或压很低。",
   "sources": [
@@ -735,7 +735,7 @@
     "note": "配方：vignette=angle=PI/3.5（角度越大越重，默认 PI/5 很轻）；x0、y0 可以改中心位置，aspect 改椭圆比例。"
    },
    "remotion": "最上层叠一个 radial-gradient(transparent 55%, rgba(0,0,0,.5)) 的 <AbsoluteFill>。",
-   "editor": "剪映：调节 > 暗角（位置未核实）。PR：Lumetri 颜色 > 晕影。"
+   "editor": "剪映：调节 > 暗角（位置未核实）。CapCut：Effects 里搜 vignette 有暗角类特效（CapCut 官方页 tools/vignette-effect，2026-12-27 查；调节里的暗角官方页上没找到）。PR：Lumetri 颜色 > 晕影。"
   },
   "sound": "不用配音效。",
   "sources": [
