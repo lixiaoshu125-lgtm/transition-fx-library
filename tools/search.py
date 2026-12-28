@@ -39,7 +39,8 @@ def _short(e):  # 单个字只在这里找：名字、别名
 def brief(e):
     return {"id": e["id"], "名字": e["name_cn"], "英文": e["name_en"], "大类": e["kind"], "类型": e["type"], "级别": e["level"],
             "长什么样": e["summary"], "什么时候用": e["use_when"], "别用": e["avoid_when"], "片种": e["genres"],
-            "位置": e["position"], "建议时长": e["duration"], "怎么做": e["ways"], "看预览": f"{ONLINE}#{e['id']}"}
+            "位置": e["position"], "建议时长": e["duration"], "怎么做": e["ways"],
+            **({"拿走这个": e["take"][0]["文"]} if e.get("take") else {}), "验过没": e.get("tested_brief") or "没验过", "看预览": f"{ONLINE}#{e['id']}"}
 
 
 FILTERS = (("kind", "kind", "eq"), ("type", "type", "eq"), ("genre", "genres", "eq"), ("mood", "mood", "eq"), ("position", "position", "eq"), ("way", "ways", "eq"))
@@ -154,7 +155,7 @@ def main():
     if a.json or not isinstance(res, list): print(json.dumps(res, ensure_ascii=False, indent=1)); return
     for r in res:
         if "名字" in r:
-            print(f"{r['id']}｜{r['名字']}（{r['英文']}）｜{r['类型']}｜{'、'.join(r['位置'])}｜{'、'.join(r['怎么做'])}\n    {r['长什么样']}\n    用：{r['什么时候用']}")
+            print(f"{r['id']}｜{r['名字']}（{r['英文']}）｜{r['类型']}｜{'、'.join(r['位置'])}｜{'、'.join(r['怎么做'])}\n    {r['长什么样']}\n    用：{r['什么时候用']}\n    别用：{r['别用']}" + (f"\n    拿走这个：{r['拿走这个']}" if r.get('拿走这个') else '') + f"\n    验过没：{r['验过没']}")
         else:
             print(f"{r['id']}｜{r['name_cn']}｜在「{r['lib']}」里查｜{r['url']}")
     print(f"—— {len(res)} 条")

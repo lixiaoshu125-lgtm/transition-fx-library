@@ -137,6 +137,8 @@ function open(id){
  <h4>怎么做出来</h4>${how}
  ${e.see_also.length?`<h4>别的库里相关的</h4>${e.see_also.map(s=>refLink(s.id,s.why)).join('')}`:''}
  ${e.related.length?`<h4>本库里相近的</h4><div class="f">${e.related.map(i=>{const r=L.find(x=>x.id===i);return r?`<span data-go="${i}">${esc(r.name_cn)}</span>`:''}).join('')}</div>`:''}
+ ${(e.take||[]).length?`<h4>拿走这个</h4>${e.take.map(k=>`<div class="src"><b>${esc(k['样']||'')}</b>（${esc(k['给']||'')}）${esc(k['文']||'')}${k['出自']?`　出自：${esc(k['出自'])}`:''}</div>`).join('')}`:''}
+ <h4>验过没</h4>${(e.tested||[]).length?e.tested.map(k=>`<div class="src"><b>${esc(k['考'])}</b>：${esc(k['数'])}（${esc(k['谁判'])}判）</div>`).join(''):'<div class="note">没验过：没进过「有卡对没卡」的考试，自家片子里也没有用过的记录。</div>'}
  ${e.user_notes.length?`<h4>用户意见</h4>${e.user_notes.map(n=>`<div class="src">${esc(n)}</div>`).join('')}`:''}
  ${(e.read_more||[]).length?`<h4>想多了解这个手法（英文文章）</h4>${e.read_more.map(a=>`<div class="src">${esc(a.site)}：<a href="${a.url}" target="_blank" rel="noopener">${esc(a.title)}</a></div>`).join('')}`:''}
  <h4>出处和许可证</h4>${e.sources.map(s=>{const x=srcBy[s.key]||{};return `<div class="src"><b>${esc(x.name||s.key)}</b>${x.url?` <a href="${x.url}" target="_blank" rel="noopener">链接</a>`:''}：${esc(x.license||'')}</div>`}).join('')}`;

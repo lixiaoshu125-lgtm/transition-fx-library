@@ -71,3 +71,13 @@
 - `preview.video`、`preview.poster`、`how.ffmpeg.filter`、`how.ffmpeg.inputs`、`how.ffmpeg.tested`、`src_file`。
 - `how.gl_tested`：这条的预览是用哪个 gl-transitions 着色器渲的（来自 `data/gl_recipes.json`：`{卡号: {glsl, duration}}`，渲染脚本 `tools/render_gl.py`）。条目自己写 `how.gl`（文件名列表）和 `how.gl_note`（怎么用）。
 - `read_more`：讲这个手法的文章 `[{site, title, url}]`，来自 `data/articles.json`。
+
+## 验过没、拿走这个（2026-12-28 加，build 自动合进每张卡）
+
+源文件是 `data/tested.json`（卡号 → `take`、`tested`、`brief`、`avoid`），不写在 entries 里。它由 `jiqiren-jiqun\流程\资源库十轮_第5轮考题\改库\加栏.py` 生成（考试的数手写在同目录 `手写.json`，片子里用过的数读 `流程\数据\卡战绩.csv`）；也可以直接手改 `data/tested.json`，改完跑 `tools/build.py`。
+
+- `tested`：验过没。每条 `{"考": 哪次考试哪道题 / 自家片子里用过, "数": 有卡对没卡几比几 / 用过几镜被点几次, "谁判": "AI" 或 "人"}`。没有记录的卡是空数组。**不把「用户没点」写成「验过」。**
+- `tested_brief`：搜索结果那一行用的一句话；没有记录的卡是「没验过」。
+- `take`：拿走这个。每条 `{"样": "数 / 顺序 / 整句 / 代码 / 文件 / 别这么做", "给": "代码 / 提示词 / 剪辑", "文": "…", "出自": "…"}`。**只给在「有卡对没卡」的考试里没输的卡加**；现在全库都是空的（考过的几张都没赢）。代码要写明是哪种渲染办法的（网页 / Pillow / Blender / ffmpeg）。
+- `avoid`：考出来的「别用」，build 时接在 `avoid_when` 后面。
+- 这个库是公开的：这几栏里不写片名、不写用户原话，只写数。

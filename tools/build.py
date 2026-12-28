@@ -1,7 +1,7 @@
 """合库：data/entries/*.json → library.json + site/library.js，并检查字段。
 用法：python -I -X utf8 tools/build.py
 还会合进：data/recipes.json（本机跑通的 ffmpeg 配方 → how.ffmpeg.filter）、data/refs.json（别的库里已有的条目，只留引用）、
-data/sources.json（来源和许可证）、data/user_notes.json（用户意见，按卡号挂）。
+data/sources.json（来源和许可证）、data/user_notes.json（用户意见，按卡号挂）、data/tested.json（验过没 / 拿走这个 / 考出来的别用，按卡号挂）。
 """
 import datetime, json, sys
 from collections import Counter
@@ -29,6 +29,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     recipes, notes, refs, sources = load("recipes.json", {}), load("user_notes.json", {}), load("refs.json", []), load("sources.json", {})
     glrec, articles = load("gl_recipes.json", {}), load("articles.json", {})
+    tested = load("tested.json", {})
     src_keys = {s["key"] for s in sources.get("收", [])}
     items, seen, problems = [], {}, []
     for f in sorted((ROOT / "data" / "entries").glob("*.json")):
@@ -77,6 +78,9 @@ def main():
             e["ways"] = ways
             e.setdefault("mood", []); e.setdefault("related", []); e.setdefault("see_also", []); e.setdefault("sound", "")
             e["user_notes"] = list(dict.fromkeys((e.get("user_notes") or []) + notes.get(i, [])))
+            tk = tested.get(i, {})  # 验过没：没有记录的一律写「没验过」
+            e["take"] = tk.get("take", []); e["tested"] = tk.get("tested", []); e["tested_brief"] = tk.get("brief") or "没验过"
+            if tk.get("avoid") and tk["avoid"] not in e["avoid_when"]: e["avoid_when"] = e["avoid_when"].rstrip() + " " + tk["avoid"]
             e["src_file"] = f.name
             items.append(e)
     ids = {e["id"] for e in items}
@@ -104,7 +108,7 @@ def main():
     (ROOT / "site" / "refs.json").write_text(json.dumps(refs, ensure_ascii=False), encoding="utf-8")
     (ROOT / "site" / "sources.json").write_text(json.dumps(sources, ensure_ascii=False), encoding="utf-8")
     kc = Counter(e["kind"] for e in items)
-    idx = "\n".join(f"- {e['id']}｜{e['name_cn']}（{e['name_en']}）｜{e['kind']} / {e['type']}｜{e['summary'].split('预览：')[0].strip()}" for e in items)
+    idx = "\n".join(f"- {e['id']}｜{e['name_cn']}（{e['name_en']}）｜{e['kind']} / {e['type']}｜{e['summary'].split('预览：')[0].strip()}｜验过没：{e['tested_brief']}" for e in items)
     (ROOT / "site" / "llms.txt").write_text(
         f"# 转场特效库（transition-fx-library）\n\n{len(items)} 条（转场 {kc.get('转场', 0)}、特效 {kc.get('特效', 0)}）：做片到剪辑、包装那一步，两个镜头之间怎么接、要不要加效果。"
         f"每条有中英名、别名、几秒预览、什么时候用 / 别用、新手翻车点、建议时长、怎么做（本机跑通的 ffmpeg filter、gl-transitions / Remotion / HyperFrames 的名字、剪辑软件里在哪、提示词）、配什么声音、出处许可证。"

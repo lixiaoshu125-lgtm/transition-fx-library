@@ -82,6 +82,20 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [
+   {
+    "考": "十轮第 1 轮考试（2026-12-28，Sonnet 用代码画 3–8 秒小段，22 张卡全摆给考生，对没给卡的比；AI 判，人没看过）",
+    "数": "进过考场，没有这张卡单独的数（没给卡的人也这么做）",
+    "谁判": "AI"
+   },
+   {
+    "考": "自家片子里用过（2026-12-27 清点，不是考试）",
+    "数": "用在 2 条片 15 镜，用户看过其中 12 镜；有 8 镜被他点过问题，点的都不是这张卡管的事",
+    "谁判": "人"
+   }
+  ],
+  "tested_brief": "进过 1 次考场，没有单独的数；片子里用过，没因它被点过（15 镜）",
   "src_file": "a-transitions.json"
  },
  {
@@ -176,6 +190,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -262,6 +279,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -354,6 +374,15 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [
+   {
+    "考": "十轮第 1 轮考试（2026-12-28，Sonnet 用代码画 3–8 秒小段，22 张卡全摆给考生，对没给卡的比；AI 判，人没看过）",
+    "数": "进过考场，没有这张卡单独的数",
+    "谁判": "AI"
+   }
+  ],
+  "tested_brief": "进过 1 次考场，没有单独的数",
   "src_file": "c-transitions2.json"
  },
  {
@@ -429,6 +458,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -501,6 +533,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -601,6 +636,20 @@
    "提示词交给视频模型"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [
+   {
+    "考": "十轮第 1 轮考试（2026-12-28，Sonnet 用代码画 3–8 秒小段，22 张卡全摆给考生，对没给卡的比；AI 判，人没看过）",
+    "数": "进过考场，没有这张卡单独的数",
+    "谁判": "AI"
+   },
+   {
+    "考": "自家片子里用过（2026-12-27 清点，不是考试）",
+    "数": "用在 2 条片 3 镜，用户看过其中 3 镜，没被点过问题",
+    "谁判": "人"
+   }
+  ],
+  "tested_brief": "进过 1 次考场，没有单独的数；片子里用过，没因它被点过（3 镜）",
   "src_file": "a-transitions.json"
  },
  {
@@ -679,6 +728,20 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [
+   {
+    "考": "十轮第 1 轮考试（2026-12-28，Sonnet 用代码画 3–8 秒小段，22 张卡全摆给考生，对没给卡的比；AI 判，人没看过）",
+    "数": "进过考场，没有这张卡单独的数",
+    "谁判": "AI"
+   },
+   {
+    "考": "自家片子里用过（2026-12-27 清点，不是考试）",
+    "数": "用在 1 条片 1 镜，用户看过其中 1 镜；有 1 镜被他点过问题，点的都不是这张卡管的事",
+    "谁判": "人"
+   }
+  ],
+  "tested_brief": "进过 1 次考场，没有单独的数；片子里用过，没因它被点过（1 镜）",
   "src_file": "a-transitions.json"
  },
  {
@@ -778,6 +841,15 @@
    "提示词交给视频模型"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [
+   {
+    "考": "自家片子里用过（2026-12-27 清点，不是考试）",
+    "数": "用在 2 条片 4 镜，用户看过其中 4 镜；有 3 镜被他点过问题，点的都不是这张卡管的事",
+    "谁判": "人"
+   }
+  ],
+  "tested_brief": "片子里用过，没因它被点过（4 镜）；没考过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -861,6 +933,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -950,6 +1025,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -1033,6 +1111,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -1118,6 +1199,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -1191,6 +1275,20 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [
+   {
+    "考": "十轮第 1 轮考试（2026-12-28，Sonnet 用代码画 3–8 秒小段，22 张卡全摆给考生，对没给卡的比；AI 判，人没看过）：题「卡点字卡加涨数字」",
+    "数": "用了它的 5 份赢 4/15；有资料没用的 4 份赢 5/12；没给资料的 3 份赢 9/9",
+    "谁判": "AI"
+   },
+   {
+    "考": "自家片子里用过（2026-12-27 清点，不是考试）",
+    "数": "用在 1 条片 1 镜，用户看过其中 1 镜，没被点过问题",
+    "谁判": "人"
+   }
+  ],
+  "tested_brief": "考过 1 次，没赢：用了它的 5 份赢 4/15（AI 判）；片子里用过，没因它被点过（1 镜）",
   "src_file": "a-transitions.json"
  },
  {
@@ -1269,6 +1367,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -1344,6 +1445,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -1420,6 +1524,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -1507,6 +1614,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -1606,6 +1716,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -1690,6 +1803,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -1772,6 +1888,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -1868,6 +1987,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -1956,6 +2078,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -2036,6 +2161,15 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [
+   {
+    "考": "十轮第 1 轮考试（2026-12-28，Sonnet 用代码画 3–8 秒小段，22 张卡全摆给考生，对没给卡的比；AI 判，人没看过）",
+    "数": "进过考场，没有这张卡单独的数",
+    "谁判": "AI"
+   }
+  ],
+  "tested_brief": "进过 1 次考场，没有单独的数",
   "src_file": "c-transitions2.json"
  },
  {
@@ -2112,6 +2246,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -2183,6 +2320,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -2274,6 +2414,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "f-pack4.json"
  },
  {
@@ -2375,6 +2518,9 @@
    "提示词交给视频模型"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "f-pack4.json"
  },
  {
@@ -2460,6 +2606,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -2563,6 +2712,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -2667,6 +2819,9 @@
    "提示词交给视频模型"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -2757,6 +2912,9 @@
    "提示词交给视频模型"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -2837,6 +2995,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -2913,6 +3074,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -2998,6 +3162,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -3077,6 +3244,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -3156,6 +3326,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "a-transitions.json"
  },
  {
@@ -3232,6 +3405,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -3306,6 +3482,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -3381,6 +3560,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -3459,6 +3641,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -3531,6 +3716,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -3604,6 +3792,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -3677,6 +3868,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "c-transitions2.json"
  },
  {
@@ -3749,6 +3943,9 @@
    "代码框架零件",
    "剪辑软件里做"
   ],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "e-shotcraft.json"
  },
  {
@@ -3820,6 +4017,9 @@
    "代码框架零件",
    "剪辑软件里做"
   ],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "e-shotcraft.json"
  },
  {
@@ -3899,6 +4099,9 @@
    "代码框架零件",
    "剪辑软件里做"
   ],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "e-shotcraft.json"
  },
  {
@@ -3976,6 +4179,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "f-pack4.json"
  },
  {
@@ -4055,6 +4261,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "f-pack4.json"
  },
  {
@@ -4147,6 +4356,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -4231,6 +4443,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -4315,6 +4530,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -4416,6 +4634,9 @@
    "提示词交给视频模型"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -4488,6 +4709,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -4576,6 +4800,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -4655,6 +4882,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -4749,6 +4979,9 @@
    "提示词交给视频模型"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -4838,6 +5071,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -4923,6 +5159,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -5008,6 +5247,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -5087,6 +5329,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -5163,6 +5408,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -5242,6 +5490,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -5341,6 +5592,9 @@
    "提示词交给视频模型"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -5425,6 +5679,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -5520,6 +5777,9 @@
    "提示词交给视频模型"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -5600,6 +5860,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -5683,6 +5946,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -5763,6 +6029,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "f-pack4.json"
  },
  {
@@ -5833,6 +6102,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -5919,6 +6191,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -6013,6 +6288,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -6091,6 +6369,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -6182,6 +6463,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -6259,6 +6543,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -6336,6 +6623,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -6414,6 +6704,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -6493,6 +6786,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -6569,6 +6865,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "b-effects.json"
  },
  {
@@ -6649,6 +6948,15 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [
+   {
+    "考": "十轮第 2 轮考试（2026-12-28，同上，只给一两张卡）：题「三个人对出都有空的一晚」",
+    "数": "和一张扫描线的卡一起给，有卡 0 比 3；挑卡的人自己写了库里没有正好对口的",
+    "谁判": "AI"
+   }
+  ],
+  "tested_brief": "考过 1 次（卡不算对口）：有卡 0 比 3（AI 判）",
   "src_file": "d-effects2.json"
  },
  {
@@ -6726,6 +7034,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -6803,6 +7114,9 @@
   ],
   "see_also": [],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "d-effects2.json"
  },
  {
@@ -6893,6 +7207,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "f-pack4.json"
  },
  {
@@ -6982,6 +7299,15 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [
+   {
+    "考": "十轮第 5 轮考试（2026-12-28，网页渲染的软件动效 5 秒小段，只给对口的一两张卡加能跑的网页代码；AI 判，人没看过）：开考前判对口，题「打一句话，它自己去办」",
+    "数": "两位没参与的判卷员都判「沾边」：它只管把那句话打出来，后面机器干活、出结果不归它，没进考场",
+    "谁判": "AI"
+   }
+  ],
+  "tested_brief": "没考过做出来好不好；拿去讲「说一句话它去办」被判只沾边",
   "src_file": "f-pack4.json"
  },
  {
@@ -7005,7 +7331,7 @@
   "summary": "一行字从一条看不见的横线下面升上来：线以下的部分被挡住，所以字像从一条缝里长出来，先快后慢停住。两行字时第二行晚一点跟上。预览：桥上两人的画面下方，白色大字「轻一点，再轻一点」先升起，0.3 秒后绿色小字「全新机身，只有 128 克」跟着升起。",
   "feel": "干净、利落、有设计感；发布会大字幕的标准入场。",
   "use_when": "发布片和广告里的标题、卖点句、参数句入场，几乎哪里都能用。两三行字错开一点依次升起，做出层次。配合硬切：切到新画面后 0.2–0.4 秒字升起。",
-  "avoid_when": "口播的逐句字幕：每句都升一次会晃眼，字幕直接出。画面本身运动很快时字又在动，两边抢。很长的句子：升起只需要 0.4 秒，但读要时间，长句拆行。",
+  "avoid_when": "口播的逐句字幕：每句都升一次会晃眼，字幕直接出。画面本身运动很快时字又在动，两边抢。很长的句子：升起只需要 0.4 秒，但读要时间，长句拆行。 考出来的（两道题，AI 判，人没看过）：它只管字怎么进来，这句字和画面有什么关系得另想；整条字卡主要靠它的两组赢 9/24、7/24，同题没给卡的赢 7/9、9/9。大字从产品背后升起是另一张卡（视频风格图鉴 own-title-rise-behind-product），那张在小画幅里考过一次，AI 裁判嫌字被机身压住、挤。",
   "genres": [
    "产品发布片",
    "宣传广告",
@@ -7074,6 +7400,15 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [
+   {
+    "考": "十轮第 1 轮考试（2026-12-28，Sonnet 用代码画 3–8 秒小段，22 张卡全摆给考生，对没给卡的比；AI 判，人没看过）：三道题",
+    "数": "用了它的：8 份赢 9/24、1 份赢 2/3、8 份赢 7/24；同题没给资料的赢 7/9、7/9、9/9",
+    "谁判": "AI"
+   }
+  ],
+  "tested_brief": "考过 3 道题，没赢：用了它的 8 份赢 9/24、8 份赢 7/24（AI 判）",
   "src_file": "f-pack4.json"
  },
  {
@@ -7165,6 +7500,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "f-pack4.json"
  },
  {
@@ -7256,6 +7594,9 @@
    "剪辑软件里做"
   ],
   "user_notes": [],
+  "take": [],
+  "tested": [],
+  "tested_brief": "没验过",
   "src_file": "f-pack4.json"
  }
 ]
