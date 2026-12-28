@@ -455,7 +455,7 @@
    "brain",
    "talk1"
   ],
-  "filter": "[1:v]scale=400:226,pad=640:360:200:120:color=black,format=gbrap,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*lte(hypot(X-400,Y-222),92)'[s];[s]split[s1][s2];[s2]alphaextract,gblur=sigma=3,lut=y='255*gt(val,24)',split[d1][d2];[d2]gblur=sigma=9,lut=y='min(255,val*1.6)'[g];[d1][g]blend=all_mode=lighten[gm];color=c=0x39F5E0:s=640x360:r=24:d=2.5,format=gbrp[c];[c][gm]alphamerge[ring];[0:v][s1]overlay=format=auto[base];[base][ring]overlay=format=auto:enable='gte(t,1.0)'[b2];[1:v]scale=400:226,pad=640:360:200:120:color=black,format=gbrap,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*lte(hypot(X-400,Y-222),92)'[top];[b2][top]overlay=format=auto,format=yuv420p[out]"
+  "filter": "[1:v]scale=400:226,pad=640:360:200:120:color=black,format=gbrap,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*lte(hypot(X-400,Y-222),92)'[s];[s]split[s1][s2];[s2]alphaextract,gblur=sigma=3,lut=y='255*gt(val,24)',split[d1][d2];[d2]gblur=sigma=9,lut=y='min(255,val*1.6)'[g];[d1][g]blend=all_mode=lighten[gm];color=c=0x39F5E0:s=640x360:r=24:d=2.5,format=gbrp[c];[c][gm]alphamerge,fade=t=in:st=1.0:d=0.4:alpha=1[ring];[0:v][s1]overlay=format=auto[base];[base][ring]overlay=format=auto:enable='gte(t,1.0)'[b2];[1:v]scale=400:226,pad=640:360:200:120:color=black,format=gbrap,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*lte(hypot(X-400,Y-222),92)'[top];[b2][top]overlay=format=auto,format=yuv420p[out]"
  },
  "fx-text-typewriter": {
   "poster_t": 1.05,
@@ -498,6 +498,6 @@
   "in": [
    "b"
   ],
-  "filter": "color=c=black:s=640x360:r=24:d=2.5,drawtext=fontfile='C\\:/Windows/Fonts/msyhbd.ttc':text='CITY':fontcolor=white:fontsize='200+8*t':x=(w-text_w)/2:y=(h-text_h)/2,format=gbrp[m];color=c=0xF2EFE8:s=640x360:r=24:d=2.5,format=gbrp[k];[0:v]format=gbrp[v];[k][v][m]maskedmerge,format=yuv420p[out]"
+  "filter": "color=c=black:s=2560x1440:r=24:d=1,drawtext=fontfile='C\\:/Windows/Fonts/msyhbd.ttc':text='CITY':fontcolor=white:fontsize=800:x=(w-text_w)/2:y=(h-text_h)/2,trim=end_frame=1,zoompan=z='1+0.1*on/60':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=60:s=640x360:fps=24,format=gbrp[m];color=c=0xF2EFE8:s=640x360:r=24:d=2.5,format=gbrp[k];[0:v]format=gbrp[v];[k][v][m]maskedmerge,format=yuv420p[out]"
  }
 }
