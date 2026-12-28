@@ -3,7 +3,16 @@
   "id": "fx-edge-glow",
   "name_cn": "边缘发光（霓虹线稿）",
   "name_en": "Edge glow / Neon outline",
-  "aliases": ["发光描边", "霓虹描边", "轮廓发光", "线稿发光", "查找边缘", "neon edges", "glowing edges", "find edges glow"],
+  "aliases": [
+   "发光描边",
+   "霓虹描边",
+   "轮廓发光",
+   "线稿发光",
+   "查找边缘",
+   "neon edges",
+   "glowing edges",
+   "find edges glow"
+  ],
   "kind": "特效",
   "type": "光效与质感",
   "level": "进阶",
@@ -11,26 +20,64 @@
   "feel": "科技感、霓虹、扫描中、像被机器「看见」。",
   "use_when": "发布片里表示「正在识别 / 扫描 / 分析」的一两秒：产品、人、街景被线条勾出来。科技、游戏、音乐类广告的风格化镜头。线条少、轮廓清楚的画面（单个产品、深色背景上的人）。",
   "avoid_when": "细节多的画面（树叶、头发、人群）：到处都是线，乱成一团。要看清产品真实颜色和材质的镜头。只想给主体一圈亮边、背景不动：那是另一张卡 fx-outline-glow，要先有抠好的主体。",
-  "genres": ["宣传广告", "产品发布片"],
-  "mood": ["科技感", "紧张冲击"],
-  "position": ["段内", "高潮"],
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "科技感",
+   "紧张冲击"
+  ],
+  "position": [
+   "段内",
+   "高潮"
+  ],
   "duration": "1–3 秒的短镜头；整段都加会累眼。",
-  "pitfalls": "它不认主体：背景里的树、栏杆一样被描，预览里就是这样。阈值（low / high）太低满屏噪点线，太高主体的线断开，每条素材都要重调。压缩过的素材边缘会抖，线条逐帧闪。人脸被描出来容易吓人（五官全是线），人脸镜头少用。",
+  "pitfalls": "它不认主体：背景里的树、栏杆一样被描，预览里就是这样。阈值（low / high）太低满屏噪点线，太高主体的线断开，每条素材都要重调。压缩过的素材边缘会抖，线条逐帧闪。人脸被描出来容易吓人（五官全是线），人脸镜头少用。 还没验过：没在片子里用过，用户没看过（2026-12-27）。",
   "how": {
-   "ffmpeg": {"note": "自己写的配方。一路 edgedetect 找边（low / high 是灵敏度，越小线越多），转 gbrp 后分两路：一路 gblur=sigma=5 再用 lutrgb 提亮当光晕，和细线用 screen 叠在一起，colorchannelmixer 染成青色（改 rr / gg / bb 换颜色）；原片用 eq 压暗、降饱和，最后两者再 screen。不想保留原片就把最后一步去掉，只出线稿。"},
+   "ffmpeg": {
+    "note": "自己写的配方。一路 edgedetect 找边（low / high 是灵敏度，越小线越多），转 gbrp 后分两路：一路 gblur=sigma=5 再用 lutrgb 提亮当光晕，和细线用 screen 叠在一起，colorchannelmixer 染成青色（改 rr / gg / bb 换颜色）；原片用 eq 压暗、降饱和，最后两者再 screen。不想保留原片就把最后一步去掉，只出线稿。"
+   },
    "remotion": "CSS 做不了找边；要么先用 ffmpeg 出好这段再放进去，要么写着色器（Sobel 算子）。本机没试过。",
    "editor": "剪映：有没有「描边 / 霓虹线稿」类画面特效、叫什么未核实。PR：效果里有「查找边缘（Find Edges）」，再复制一层模糊后用「滤色」叠回去，位置未核实（Adobe 帮助页 2026-12-27 返回 403，没打开）。"
   },
   "sound": "细的电子「滋——」或扫描声，线出现时起。",
-  "sources": [{"key": "ffmpeg"}, {"key": "own"}],
-  "related": ["fx-glow", "fx-outline-glow", "fx-rgb-glitch"],
-  "see_also": [{"id": "hfpart-tracing-beam", "why": "要一条发光的线沿路径依次点亮界面元素，用代码做的这张"}]
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "fx-glow",
+   "fx-outline-glow",
+   "fx-rgb-glitch"
+  ],
+  "see_also": [
+   {
+    "id": "hfpart-tracing-beam",
+    "why": "要一条发光的线沿路径依次点亮界面元素，用代码做的这张"
+   }
+  ]
  },
  {
   "id": "fx-outline-glow",
   "name_cn": "主体发光描边",
   "name_en": "Subject outline glow / Glow stroke",
-  "aliases": ["发光描边", "抠像描边", "外发光", "人物描边", "轮廓光描边", "霓虹边框", "outline glow", "glow stroke", "outer glow", "cutout stroke"],
+  "aliases": [
+   "发光描边",
+   "抠像描边",
+   "外发光",
+   "人物描边",
+   "轮廓光描边",
+   "霓虹边框",
+   "outline glow",
+   "glow stroke",
+   "outer glow",
+   "cutout stroke"
+  ],
   "kind": "特效",
   "type": "强调标注",
   "level": "进阶",
@@ -38,30 +85,71 @@
   "feel": "被点名、被选中、综艺感或游戏感；颜色亮、晕得开时偏霓虹。",
   "use_when": "口播片里的人像小窗、头像圈：加一圈亮边和背景分开。抠出来的人或产品贴在别的背景上时，用描边盖住抠像的毛边。封面和落版上的产品图、logo 要「亮起来」的一下。",
   "avoid_when": "没有抠好的主体：这张卡不管抠像，硬抠出来的边有毛刺，描边会把毛刺放大。写实、高级质感的广告：描边一上就像综艺或游戏界面。头发丝、半透明的边缘（玻璃、烟雾）：描边会把它们描成一坨。",
-  "genres": ["数字人口播", "宣传广告", "产品发布片"],
-  "mood": ["轻快活泼", "科技感"],
-  "position": ["段内", "开头"],
+  "genres": [
+   "数字人口播",
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "轻快活泼",
+   "科技感"
+  ],
+  "position": [
+   "段内",
+   "开头"
+  ],
   "duration": "跟着主体出现的时间；亮起那一下用 0.2–0.4 秒淡入更自然（配方里是直接出现）。",
-  "pitfalls": "预览里的「主体」是一个圆形小窗，不是抠出来的人：配方对任何带透明通道的素材都一样跑，但抠人这一步要另外做（剪映的智能抠像、绿幕、抠像模型），本机没装抠像模型，没验过真人轮廓上的样子。描边宽度靠模糊再取阈值来撑大，撑太大圆角会变钝、细的地方会粘在一起。光晕颜色太亮会把主体边缘映白。",
+  "pitfalls": "预览里的「主体」是一个圆形小窗，不是抠出来的人：配方对任何带透明通道的素材都一样跑，但抠人这一步要另外做（剪映的智能抠像、绿幕、抠像模型），本机没装抠像模型，没验过真人轮廓上的样子。描边宽度靠模糊再取阈值来撑大，撑太大圆角会变钝、细的地方会粘在一起。光晕颜色太亮会把主体边缘映白。 还没验过：没在片子里用过，用户没看过（2026-12-27）。",
   "how": {
-   "ffmpeg": {"note": "自己写的配方。[s] 是带透明通道的主体（预览里是用 geq 给缩小的人像挖了个圆当主体，换成自己的素材就把前两行换成你的透明素材，画面要先铺成和底片一样大）。alphaextract 取出轮廓，gblur=sigma=3 加 lut 阈值把轮廓撑大一圈（sigma 越大描边越宽），再 gblur=sigma=9 一份当光晕，两份 lighten 合成遮罩；纯色层（改 color=c= 换描边颜色）用 alphamerge 套上这个遮罩，叠在底片和主体之间，最后把主体再盖一次在最上面，所以只露出外面一圈。enable='gte(t,1.0)' 是第 1 秒亮起，改时间点。"},
+   "ffmpeg": {
+    "note": "自己写的配方。[s] 是带透明通道的主体（预览里是用 geq 给缩小的人像挖了个圆当主体，换成自己的素材就把前两行换成你的透明素材，画面要先铺成和底片一样大）。alphaextract 取出轮廓，gblur=sigma=3 加 lut 阈值把轮廓撑大一圈（sigma 越大描边越宽），再 gblur=sigma=9 一份当光晕，两份 lighten 合成遮罩；纯色层（改 color=c= 换描边颜色）用 alphamerge 套上这个遮罩，叠在底片和主体之间，最后把主体再盖一次在最上面，所以只露出外面一圈。enable='gte(t,1.0)' 是第 1 秒亮起，改时间点。"
+   },
    "remotion": "CSS：给透明 PNG / 透明视频加 filter: drop-shadow(0 0 2px 色) drop-shadow(0 0 12px 色)，叠两三层就是发光描边。本机没在片子里用过。",
    "editor": "剪映：选中素材进「画面 > 抠像 > 智能抠像」，抠出主体后可以加「描边」（剪映官网功能页 jianying.com/pc/features/smart-cutout/ ，2026-12-27 查；描边有哪些样式、能不能调成发光未核实）。CapCut：Video > Remove BG > Auto removal 里开 Stroke（CapCut 官方资源页 how-to-outline-a-cutout-in-capcut-for-a-video-thumbnail，同日查，页面写明看版本有没有）。PR：位置未核实（Adobe 帮助页返回 403）；听说的做法是给带透明通道的图层加「Alpha 发光」类效果。"
   },
   "sound": "亮起时一声短的「叮」或电流声；常驻的描边不配。",
-  "preview": {"note": "预览里的主体是圆形人像小窗，不是抠出来的人。"},
-  "sources": [{"key": "ffmpeg"}, {"key": "own"}],
-  "related": ["fx-edge-glow", "fx-glow", "fx-pip", "fx-spotlight"],
+  "preview": {
+   "note": "预览里的主体是圆形人像小窗，不是抠出来的人。"
+  },
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "fx-edge-glow",
+   "fx-glow",
+   "fx-pip",
+   "fx-spotlight"
+  ],
   "see_also": [
-   {"id": "hf-lt-neon-border", "why": "给面板、数字人画面加会跑动的霓虹边框，用代码做的这张"},
-   {"id": "hfpart-outline-draw", "why": "描边像画出来一样顺时针走一圈，看这张"}
+   {
+    "id": "hf-lt-neon-border",
+    "why": "给面板、数字人画面加会跑动的霓虹边框，用代码做的这张"
+   },
+   {
+    "id": "hfpart-outline-draw",
+    "why": "描边像画出来一样顺时针走一圈，看这张"
+   }
   ]
  },
  {
   "id": "fx-text-typewriter",
   "name_cn": "打字机（逐字打出）",
   "name_en": "Typewriter text",
-  "aliases": ["打字机", "逐字出现", "打字效果", "打字动画", "光标打字", "typewriter", "type on", "typing text"],
+  "aliases": [
+   "打字机",
+   "逐字出现",
+   "打字效果",
+   "打字动画",
+   "光标打字",
+   "typewriter",
+   "type on",
+   "typing text"
+  ],
   "kind": "特效",
   "type": "文字动效",
   "level": "基础",
@@ -69,30 +157,72 @@
   "feel": "正在输入、正在思考、有人在对你说话；偏科技、偏纪实。",
   "use_when": "发布片里展示输入一句指令、搜索词、提示词。口播片开头打出问题或标题，把观众的眼睛带到字上。时间地点卡（「2027 年 3 月，上海」）。",
   "avoid_when": "字多的整段话：打完要好几秒，观众等不及。节奏很快的卡点段落：逐字出现比音乐慢。要念出来的口播字幕：字幕应该跟着声音整句出，不是匀速打。",
-  "genres": ["产品发布片", "数字人口播", "宣传广告"],
-  "mood": ["科技感", "稳定克制"],
-  "position": ["开头", "段内"],
+  "genres": [
+   "产品发布片",
+   "数字人口播",
+   "宣传广告"
+  ],
+  "mood": [
+   "科技感",
+   "稳定克制"
+  ],
+  "position": [
+   "开头",
+   "段内"
+  ],
   "duration": "每个字 0.08–0.2 秒（2–5 帧），一行不超过 2 秒打完；打完至少再停 1 秒让人读。预览是每字 0.2 秒。",
-  "pitfalls": "配方靠「每个字一样宽」来算露出多少，中文全角字没问题；英文和数字宽窄不一，会出现半个字母，要用等宽字体，或改成每个字一条 drawtext。字的起始 x 和字宽写死在配方里，改了字号、字数要一起改。光标闪的频率和打字节奏打架会显得卡，打字时光标常亮、打完再闪。",
+  "pitfalls": "配方靠「每个字一样宽」来算露出多少，中文全角字没问题；英文和数字宽窄不一，会出现半个字母，要用等宽字体，或改成每个字一条 drawtext。字的起始 x 和字宽写死在配方里，改了字号、字数要一起改。光标闪的频率和打字节奏打架会显得卡，打字时光标常亮、打完再闪。 还没验过：没在片子里用过，用户没看过（2026-12-27）。",
   "how": {
-   "ffmpeg": {"note": "自己写的配方。整行字先用 drawtext 画在透明层上，再用 geq 改透明度：只露出 x 小于「起点 + 字宽 × 已打字数」的部分，字数 = floor((T-0.3)/0.2)（0.3 是开始时间，0.2 是每字间隔）。188 是这行字的左边 x，44 是字号也是每个字的宽度，6 是总字数，三处要对上。光标是一条 3 像素宽的白色色块，用 overlay 的 x 表达式跟着走，enable 让它打字时常亮、其余时间闪。FONT 换成字体文件路径（Windows 上写成 'C\\:/Windows/Fonts/msyh.ttc' 这种转义）。geq 逐像素算，高清长片会慢，可以只对文字那一条裁出来算。"},
-   "hyperframes": ["hfpart-typewriter", "htmlvideo-vfx-text-cursor"],
+   "ffmpeg": {
+    "note": "自己写的配方。整行字先用 drawtext 画在透明层上，再用 geq 改透明度：只露出 x 小于「起点 + 字宽 × 已打字数」的部分，字数 = floor((T-0.3)/0.2)（0.3 是开始时间，0.2 是每字间隔）。188 是这行字的左边 x，44 是字号也是每个字的宽度，6 是总字数，三处要对上。光标是一条 3 像素宽的白色色块，用 overlay 的 x 表达式跟着走，enable 让它打字时常亮、其余时间闪。FONT 换成字体文件路径（Windows 上写成 'C\\:/Windows/Fonts/msyh.ttc' 这种转义）。geq 逐像素算，高清长片会慢，可以只对文字那一条裁出来算。"
+   },
+   "hyperframes": [
+    "hfpart-typewriter",
+    "htmlvideo-vfx-text-cursor"
+   ],
    "remotion": "按帧数截字符串：text.slice(0, Math.floor(frame / 每字帧数))，后面拼一个按帧闪烁的光标。本机没跑过。",
    "editor": "CapCut：选中文字，右侧 Animation 里有 In / Out / Loop 三类，动画名单里有 typewriter（CapCut 官方资源页 text-animation-online，2026-12-27 查）。剪映中国版对应的叫法和位置未核实。PR：位置未核实。"
   },
   "sound": "键盘声一字一下，或一串短的打字音效；打完可以配一声回车。",
-  "sources": [{"key": "ffmpeg"}, {"key": "own"}],
-  "related": ["fx-text-mask-rise", "fx-text-shine-sweep", "fx-progress-bar"],
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "fx-text-mask-rise",
+   "fx-text-shine-sweep",
+   "fx-progress-bar"
+  ],
   "see_also": [
-   {"id": "hfpart-typewriter", "why": "用代码渲染做片时直接用这张，英文也不会露半个字"},
-   {"id": "hfpart-caret-swap", "why": "要光标把一句话收回去再打出新的一句，看这张"}
+   {
+    "id": "hfpart-typewriter",
+    "why": "用代码渲染做片时直接用这张，英文也不会露半个字"
+   },
+   {
+    "id": "hfpart-caret-swap",
+    "why": "要光标把一句话收回去再打出新的一句，看这张"
+   }
   ]
  },
  {
   "id": "fx-text-mask-rise",
   "name_cn": "遮罩上滑入场（字从线下升起）",
   "name_en": "Masked slide-up text reveal",
-  "aliases": ["遮罩入场", "文字上滑", "字从下面升起", "蒙版升起", "逐行升起", "mask reveal", "slide up reveal", "text rise", "line reveal"],
+  "aliases": [
+   "遮罩入场",
+   "文字上滑",
+   "字从下面升起",
+   "蒙版升起",
+   "逐行升起",
+   "mask reveal",
+   "slide up reveal",
+   "text rise",
+   "line reveal"
+  ],
   "kind": "特效",
   "type": "文字动效",
   "level": "基础",
@@ -100,30 +230,75 @@
   "feel": "干净、利落、有设计感；发布会大字幕的标准入场。",
   "use_when": "发布片和广告里的标题、卖点句、参数句入场，几乎哪里都能用。两三行字错开一点依次升起，做出层次。配合硬切：切到新画面后 0.2–0.4 秒字升起。",
   "avoid_when": "口播的逐句字幕：每句都升一次会晃眼，字幕直接出。画面本身运动很快时字又在动，两边抢。很长的句子：升起只需要 0.4 秒，但读要时间，长句拆行。",
-  "genres": ["产品发布片", "宣传广告", "数字人口播"],
-  "mood": ["稳定克制", "科技感", "轻快活泼"],
-  "position": ["开头", "段内", "结尾"],
+  "genres": [
+   "产品发布片",
+   "宣传广告",
+   "数字人口播"
+  ],
+  "mood": [
+   "稳定克制",
+   "科技感",
+   "轻快活泼"
+  ],
+  "position": [
+   "开头",
+   "段内",
+   "结尾"
+  ],
   "duration": "升起 0.4–0.6 秒（10–14 帧），行与行错开 0.1–0.3 秒；预览是每行 0.5 秒、错开 0.3 秒。",
-  "pitfalls": "遮罩窗口的高度要比字高一点（含下伸的笔画和描边），不然字停住后底部被切掉一条。匀速升起很呆，要先快后慢（配方里是三次方缓出）。升得太高（位移超过一行字高）像飞进来，不像从缝里长出来。字压在亮的画面上看不清，要加描边、阴影或底下压一层暗。",
+  "pitfalls": "遮罩窗口的高度要比字高一点（含下伸的笔画和描边），不然字停住后底部被切掉一条。匀速升起很呆，要先快后慢（配方里是三次方缓出）。升得太高（位移超过一行字高）像飞进来，不像从缝里长出来。字压在亮的画面上看不清，要加描边、阴影或底下压一层暗。 还没验过：没在片子里用过，用户没看过（2026-12-27）。",
   "how": {
-   "ffmpeg": {"note": "自己写的配方。每行字单独画在一条 640x60 的透明长条上，再把它叠到另一条同样大小的透明「窗口」里，y 从 60（完全在窗口下面）走到 0：超出窗口的部分自然被裁掉，这就是遮罩。y 的表达式 60*pow(1-clip((t-0.4)/0.5,0,1),3) 里 0.4 是开始时间、0.5 是时长、3 是缓出的力度。最后把窗口叠到视频上（y=228 和 y=290 是两行字的位置）。换分辨率时长条的宽高、字号、位置都要改。中文加粗字体写的是本机路径 msyhbd.ttc，FONT 换成自己的字体路径。"},
-   "hyperframes": ["hfpart-line-swap", "hf-lt-mask-reveal"],
+   "ffmpeg": {
+    "note": "自己写的配方。每行字单独画在一条 640x60 的透明长条上，再把它叠到另一条同样大小的透明「窗口」里，y 从 60（完全在窗口下面）走到 0：超出窗口的部分自然被裁掉，这就是遮罩。y 的表达式 60*pow(1-clip((t-0.4)/0.5,0,1),3) 里 0.4 是开始时间、0.5 是时长、3 是缓出的力度。最后把窗口叠到视频上（y=228 和 y=290 是两行字的位置）。换分辨率时长条的宽高、字号、位置都要改。中文加粗字体写的是本机路径 msyhbd.ttc，FONT 换成自己的字体路径。"
+   },
+   "hyperframes": [
+    "hfpart-line-swap",
+    "hf-lt-mask-reveal"
+   ],
    "remotion": "外层 div 设 overflow: hidden，里面的字用 translateY 从 100% 到 0，配 Easing.out(Easing.cubic)。本机没跑过。",
    "editor": "剪映 / CapCut：文字的入场动画里有没有同款（向上滑动 / 向上露出）、叫什么未核实；CapCut 的文字动画入口是选中文字后右侧 Animation > In（CapCut 官方资源页 text-animation-online，2026-12-27 查）。PR：位置未核实；常见做法是给文字的位置打关键帧，再用蒙版把线以下裁掉。"
   },
   "sound": "轻的「唰」一声，或者不配；多行依次升起时别每行都配。",
-  "sources": [{"key": "ffmpeg"}, {"key": "own"}],
-  "related": ["fx-text-typewriter", "fx-text-shine-sweep", "tf-push"],
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "fx-text-typewriter",
+   "fx-text-shine-sweep",
+   "tf-push"
+  ],
   "see_also": [
-   {"id": "hfpart-line-swap", "why": "整行字滑出遮罩、下一行同时进入的代码版"},
-   {"id": "hfpart-text-stagger", "why": "要逐字错落入场，看这张"}
+   {
+    "id": "hfpart-line-swap",
+    "why": "整行字滑出遮罩、下一行同时进入的代码版"
+   },
+   {
+    "id": "hfpart-text-stagger",
+    "why": "要逐字错落入场，看这张"
+   }
   ]
  },
  {
   "id": "fx-text-shine-sweep",
   "name_cn": "文字扫光",
   "name_en": "Text shine sweep",
-  "aliases": ["扫光", "流光", "光泽扫过", "闪光字", "金属扫光", "logo 扫光", "shine", "shimmer", "light sweep", "glint"],
+  "aliases": [
+   "扫光",
+   "流光",
+   "光泽扫过",
+   "闪光字",
+   "金属扫光",
+   "logo 扫光",
+   "shine",
+   "shimmer",
+   "light sweep",
+   "glint"
+  ],
   "kind": "特效",
   "type": "文字动效",
   "level": "基础",
@@ -131,30 +306,73 @@
   "feel": "金属感、精致、「这是重点」；品牌字标的常规点缀。",
   "use_when": "片尾落版的 logo 或产品名，停稳后扫一道光。价格、型号、关键数字要强调的一下。金属、玻璃、高端质感的产品标题。",
   "avoid_when": "一条片子里每个标题都扫：扫光是点一下的东西，用两次以上就廉价。小字、细字：光带看不见。字还在运动时别扫，等它停稳。",
-  "genres": ["产品发布片", "宣传广告"],
-  "mood": ["科技感", "稳定克制"],
-  "position": ["结尾", "高潮", "开头"],
+  "genres": [
+   "产品发布片",
+   "宣传广告"
+  ],
+  "mood": [
+   "科技感",
+   "稳定克制"
+  ],
+  "position": [
+   "结尾",
+   "高潮",
+   "开头"
+  ],
   "duration": "扫一次 0.6–1.2 秒；预览是 1.2 秒扫完整行。字停稳后隔 0.3 秒再扫。",
-  "pitfalls": "光带太窄一闪就没、太宽整行字一起变白，宽度大约取一到两个字宽。纯白的字扫白光看不出来，底色要比光暗（预览用金色字）。光带是直的、匀速的，比真实反光呆；想更像金属，让它两头慢中间快，或扫两道一宽一窄。",
+  "pitfalls": "光带太窄一闪就没、太宽整行字一起变白，宽度大约取一到两个字宽。纯白的字扫白光看不出来，底色要比光暗（预览用金色字）。光带是直的、匀速的，比真实反光呆；想更像金属，让它两头慢中间快，或扫两道一宽一窄。 还没验过：没在片子里用过，用户没看过（2026-12-27）。",
   "how": {
-   "ffmpeg": {"note": "自己写的配方。文字用 drawtext 画在透明层上，分两路：一路照常叠到画面上当底字；另一路用 geq 改成纯白，透明度 = 字本身的透明度 × 一条斜光带，光带中心在 X+0.5*Y = 40+760*(T-0.6)/1.2 的位置（0.6 是开始时间，1.2 是扫完的时长，40 和 760 是光带起点和走的距离，要盖住整行字的左右两端），70 是光带半宽。把白光这一路叠在底字上面。0.5*Y 决定光带的倾斜，改成 0 就是竖直的光带。对 logo 图片也一样：把 drawtext 换成带透明通道的 PNG。"},
-   "hyperframes": ["hfpart-text-shimmer", "hfpart-shimmer-sweep"],
+   "ffmpeg": {
+    "note": "自己写的配方。文字用 drawtext 画在透明层上，分两路：一路照常叠到画面上当底字；另一路用 geq 改成纯白，透明度 = 字本身的透明度 × 一条斜光带，光带中心在 X+0.5*Y = 40+760*(T-0.6)/1.2 的位置（0.6 是开始时间，1.2 是扫完的时长，40 和 760 是光带起点和走的距离，要盖住整行字的左右两端），70 是光带半宽。把白光这一路叠在底字上面。0.5*Y 决定光带的倾斜，改成 0 就是竖直的光带。对 logo 图片也一样：把 drawtext 换成带透明通道的 PNG。"
+   },
+   "hyperframes": [
+    "hfpart-text-shimmer",
+    "hfpart-shimmer-sweep"
+   ],
    "remotion": "CSS：文字用 background-clip: text，背景是一条窄的线性渐变高光，background-position 按帧从左移到右。本机没跑过。",
    "editor": "剪映 / CapCut：文字动画或文字模板里有没有扫光类、叫什么未核实。PR：位置未核实；常见做法是在文字上方放一条白色斜条，用文字做轨道遮罩，给斜条的位置打关键帧。"
   },
   "sound": "一声细的金属「叮——」或上扬的短 shimmer 音效，跟着光走。",
-  "sources": [{"key": "ffmpeg"}, {"key": "own"}],
-  "related": ["fx-text-mask-rise", "fx-glow", "fx-lens-flare"],
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "fx-text-mask-rise",
+   "fx-glow",
+   "fx-lens-flare"
+  ],
   "see_also": [
-   {"id": "hfpart-text-shimmer", "why": "代码渲染做片时用这张，光带是镜面渐变，更细腻"},
-   {"id": "hf-extruded-logo", "why": "立体字摆动让光扫过斜边的片尾 logo，看这张"}
+   {
+    "id": "hfpart-text-shimmer",
+    "why": "代码渲染做片时用这张，光带是镜面渐变，更细腻"
+   },
+   {
+    "id": "hf-extruded-logo",
+    "why": "立体字摆动让光扫过斜边的片尾 logo，看这张"
+   }
   ]
  },
  {
   "id": "fx-text-mask-video",
   "name_cn": "文字镂空（字里放视频）",
   "name_en": "Video-in-text / Text mask",
-  "aliases": ["文字蒙版", "镂空字", "文字遮罩", "字里有画面", "视频填充文字", "杂志感片头", "text mask", "video in text", "knockout text", "clipping mask"],
+  "aliases": [
+   "文字蒙版",
+   "镂空字",
+   "文字遮罩",
+   "字里有画面",
+   "视频填充文字",
+   "杂志感片头",
+   "text mask",
+   "video in text",
+   "knockout text",
+   "clipping mask"
+  ],
   "kind": "特效",
   "type": "文字动效",
   "level": "基础",
@@ -162,30 +380,72 @@
   "feel": "杂志封面、片头标题、设计感强；像海报动起来。",
   "use_when": "片头：城市名、品牌名、主题词，字里透出对应的画面。章节标题页：一个词概括下一段。接着可以把字放大到穿过去，进入完整画面（那是 tf-shape-reveal）。",
   "avoid_when": "细字、小字、字多：笔画里看不出是什么画面。画面的看点在某个具体位置（人脸、产品）：被笔画切碎就看不到了，适合纹理感、大场面的画面。需要观众读懂一句话时：这是看图形的，不是读字的。",
-  "genres": ["宣传广告", "产品发布片"],
-  "mood": ["稳定克制", "轻快活泼", "科技感"],
-  "position": ["开头", "段落切换"],
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "稳定克制",
+   "轻快活泼",
+   "科技感"
+  ],
+  "position": [
+   "开头",
+   "段落切换"
+  ],
   "duration": "2–3 秒；字的放大要很慢（预览 2.5 秒里字号只从 200 涨到 220）。",
-  "pitfalls": "字要够粗够大（占画面宽度七成以上），不然透出来的面积太小。字里的画面太暗或太花时字形就读不出来，画面和底色的明暗要拉开（预览里城市偏暗，配的是浅色底）。字号逐帧变化时笔画边缘会轻微抖，放大幅度别太小太慢。",
+  "pitfalls": "字要够粗够大（占画面宽度七成以上），不然透出来的面积太小。字里的画面太暗或太花时字形就读不出来，画面和底色的明暗要拉开（预览里城市偏暗，配的是浅色底）。字号逐帧变化时笔画边缘会轻微抖，放大幅度别太小太慢。 还没验过：没在片子里用过，用户没看过（2026-12-27）。",
   "how": {
-   "ffmpeg": {"note": "自己写的配方。黑底上用 drawtext 画白字当遮罩（fontsize='200+8*t' 让字慢慢变大，x / y 写成居中）；一个纯色层当底（color=c=0xF2EFE8 改底色）；maskedmerge 按遮罩合成：遮罩黑的地方出纯色底，白的地方出视频。三路都要先转成 format=gbrp，不然色度平面会按另一套遮罩混，颜色发灰。粗体字体写的是本机的 msyhbd.ttc，换成自己的字体路径。反过来（字是纯色、外面是视频）就把 [k] 和 [v] 对调。"},
-   "hyperframes": ["hfpart-texture-mask-text", "hfpart-caption-texture"],
+   "ffmpeg": {
+    "note": "自己写的配方。黑底上用 drawtext 画白字当遮罩（fontsize='200+8*t' 让字慢慢变大，x / y 写成居中）；一个纯色层当底（color=c=0xF2EFE8 改底色）；maskedmerge 按遮罩合成：遮罩黑的地方出纯色底，白的地方出视频。三路都要先转成 format=gbrp，不然色度平面会按另一套遮罩混，颜色发灰。粗体字体写的是本机的 msyhbd.ttc，换成自己的字体路径。反过来（字是纯色、外面是视频）就把 [k] 和 [v] 对调。"
+   },
+   "hyperframes": [
+    "hfpart-texture-mask-text",
+    "hfpart-caption-texture"
+   ],
    "remotion": "CSS：视频元素上盖一层纯色，纯色层用 mix-blend-mode 配黑白文字镂空，或者用 SVG 的 clipPath 里放 text。本机没跑过。",
    "editor": "剪映：「画面 > 蒙版」里有「文字蒙版」，官网原话是「文字蒙版让实拍画面融入标题笔画，一键制作杂志感片头」（剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查；面板里具体怎么填字未核实）。PR：位置未核实；常见做法是文字图层放上面，给视频加「轨道遮罩键」指向文字轨。"
   },
   "sound": "不用专门配；片头可以让音乐在字出现时进。",
-  "sources": [{"key": "ffmpeg"}, {"key": "own"}],
-  "related": ["tf-shape-reveal", "fx-letterbox", "fx-split-screen"],
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-shape-reveal",
+   "fx-letterbox",
+   "fx-split-screen"
+  ],
   "see_also": [
-   {"id": "hfpart-texture-mask-text", "why": "字里填流动纹理（不是视频）的代码版，带 66 种纹理"},
-   {"id": "own-title-rise-behind-product", "why": "要的是大字被产品挡住一半，不是字里透画面，看这张"}
+   {
+    "id": "hfpart-texture-mask-text",
+    "why": "字里填流动纹理（不是视频）的代码版，带 66 种纹理"
+   },
+   {
+    "id": "own-title-rise-behind-product",
+    "why": "要的是大字被产品挡住一半，不是字里透画面，看这张"
+   }
   ]
  },
  {
   "id": "tf-luma-wipe",
   "name_cn": "亮度擦除（灰度图擦除）",
   "name_en": "Luma wipe / Gradient wipe",
-  "aliases": ["亮度擦除", "渐变擦除", "灰度图转场", "亮度遮罩转场", "笔刷擦除", "luma matte", "luma wipe", "gradient wipe", "matte transition"],
+  "aliases": [
+   "亮度擦除",
+   "渐变擦除",
+   "灰度图转场",
+   "亮度遮罩转场",
+   "笔刷擦除",
+   "luma matte",
+   "luma wipe",
+   "gradient wipe",
+   "matte transition"
+  ],
   "kind": "转场",
   "type": "推移与擦除",
   "level": "进阶",
@@ -193,28 +453,75 @@
   "feel": "跟着灰度图走：条带的利落，笔刷的手工感，墨迹的柔。比现成的擦除更「定制」。",
   "use_when": "现成的擦除方向都不合适，想要品牌自己的图形来擦（logo 的斜线、条纹、笔刷）。同一条片子里用同一张灰度图做几次换场，形成统一的包装语言。发布片章节之间。",
   "avoid_when": "只是普通换场：硬切或叠化就够。灰度图很碎（噪点、细纹理）且两段画面都很花：中间会像花屏。口播片里频繁用。",
-  "genres": ["产品发布片", "宣传广告"],
-  "mood": ["轻快活泼", "科技感"],
-  "position": ["段落切换"],
+  "genres": [
+   "产品发布片",
+   "宣传广告"
+  ],
+  "mood": [
+   "轻快活泼",
+   "科技感"
+  ],
+  "position": [
+   "段落切换"
+  ],
   "duration": "0.5–1 秒（12–24 帧）；预览是 0.8 秒。",
-  "pitfalls": "灰度图要用满从黑到白的范围，不然转场会提前结束或拖一截不动。软边宽度（配方里的 0.1）太小边缘有锯齿，太大就接近叠化。灰度图压缩成 JPG 后有色阶断层，擦除边缘会出现一圈圈的台阶，用 PNG 或 16 位图。预览里的条带上下边是硬的，这是这张灰度图自己的样子，不是做法的限制。和 tf-noise-dissolve 是同一个原理，那张用的是云雾噪波图。",
+  "pitfalls": "灰度图要用满从黑到白的范围，不然转场会提前结束或拖一截不动。软边宽度（配方里的 0.1）太小边缘有锯齿，太大就接近叠化。灰度图压缩成 JPG 后有色阶断层，擦除边缘会出现一圈圈的台阶，用 PNG 或 16 位图。预览里的条带上下边是硬的，这是这张灰度图自己的样子，不是做法的限制。和 tf-noise-dissolve 是同一个原理，那张用的是云雾噪波图。 还没验过：没在片子里用过，用户没看过（2026-12-27）。",
   "how": {
-   "ffmpeg": {"note": "自己写的配方。第一行用 geq 现画了一张灰度图 [map]（从左到右渐亮，再按每 60 像素一条加不同的偏移）：要用自己的灰度图，就删掉第一行，把图片当第三个输入，缩放到同样大小后 format=gray 接进来。第二行把灰度图变成每帧的遮罩：进度 = clip((T-1.7)/0.8,0,1)，1.7 是转场开始的秒数（= 第一段时长 2.5 − 转场时长 0.8，自己的素材要改，tpad 里的两个 1.7 也跟着改），0.8 是转场时长，0.1 是软边宽度，1.1 = 1 + 软边宽度。两段视频用 tpad 把头尾定住补齐，三路都转 format=gbrp 后 maskedmerge。geq 逐像素算，1080p 会慢。"},
-   "gl": ["LumaWipe", "PerlinDissolve"],
+   "ffmpeg": {
+    "note": "自己写的配方。第一行用 geq 现画了一张灰度图 [map]（从左到右渐亮，再按每 60 像素一条加不同的偏移）：要用自己的灰度图，就删掉第一行，把图片当第三个输入，缩放到同样大小后 format=gray 接进来。第二行把灰度图变成每帧的遮罩：进度 = clip((T-1.7)/0.8,0,1)，1.7 是转场开始的秒数（= 第一段时长 2.5 − 转场时长 0.8，自己的素材要改，tpad 里的两个 1.7 也跟着改），0.8 是转场时长，0.1 是软边宽度，1.1 = 1 + 软边宽度。两段视频用 tpad 把头尾定住补齐，三路都转 format=gbrp 后 maskedmerge。geq 逐像素算，1080p 会慢。"
+   },
+   "gl": [
+    "LumaWipe",
+    "PerlinDissolve"
+   ],
    "gl_note": "gl-transitions 的 LumaWipe.glsl 就是这个做法，要传一张亮度图当贴图参数；仓库里核过有这个文件，本机的渲染脚本不支持贴图参数，没渲过。xfade 的 transition=custom 也能用表达式自己写擦除顺序（没在这条里用）。",
-   "hyperframes": ["hfpart-directional-wipe", "hfpart-grid-pixelate-wipe"],
+   "hyperframes": [
+    "hfpart-directional-wipe",
+    "hfpart-grid-pixelate-wipe"
+   ],
    "editor": "PR：有「渐变擦除（Gradient Wipe）」，可以指定一张灰度图，位置未核实（Adobe 帮助页 2026-12-27 返回 403，没打开）。剪映 / CapCut：能不能用自己的灰度图做转场未核实；CapCut 官方页列的转场分类里有 Mask 一类（capcut.com/tools/free-video-transitions ，同日查），里面具体有什么未核实。"
   },
   "sound": "跟着图形走：条带用一串短促的「唰唰」，笔刷用刷子声，墨迹用低的水声。",
-  "sources": [{"key": "ffmpeg"}, {"key": "own"}],
-  "related": ["tf-wipe", "tf-noise-dissolve", "tf-slice-wipe", "tf-color-block-wipe", "tf-shape-reveal"],
-  "see_also": [{"id": "hfpart-directional-wipe", "why": "代码渲染做片时的方向擦除零件"}]
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-wipe",
+   "tf-noise-dissolve",
+   "tf-slice-wipe",
+   "tf-color-block-wipe",
+   "tf-shape-reveal"
+  ],
+  "see_also": [
+   {
+    "id": "hfpart-directional-wipe",
+    "why": "代码渲染做片时的方向擦除零件"
+   }
+  ]
  },
  {
   "id": "tf-shape-reveal",
   "name_cn": "形状遮罩转场（字形 / 图形镂空放大）",
   "name_en": "Shape mask reveal / Logo zoom-through",
-  "aliases": ["形状遮罩", "镂空放大", "字标穿越", "logo 转场", "文字穿越转场", "星形擦除", "爱心擦除", "shape wipe", "logo reveal", "zoom through text", "star wipe", "heart wipe"],
+  "aliases": [
+   "形状遮罩",
+   "镂空放大",
+   "字标穿越",
+   "logo 转场",
+   "文字穿越转场",
+   "星形擦除",
+   "爱心擦除",
+   "shape wipe",
+   "logo reveal",
+   "zoom through text",
+   "star wipe",
+   "heart wipe"
+  ],
   "kind": "转场",
   "type": "推移与擦除",
   "level": "进阶",
@@ -222,28 +529,78 @@
   "feel": "品牌感、仪式感、「穿过 logo 进入」；星形爱心则是俏皮、综艺。",
   "use_when": "片头：穿过品牌字标或首字母进入正片。发布片里从品牌页切进产品画面。圆形的版本看 tf-iris；要圆和画面里的圆对上看 tf-circle-match-iris。",
   "avoid_when": "一条片子里用第二次：这是「开门」用的，重复就失去仪式感。形状很细（细体字、线条 logo）：放大到最后也盖不满画面，结尾要靠淡化补。星形、爱心这类现成形状用在正经的发布片里会显得儿戏。",
-  "genres": ["宣传广告", "产品发布片"],
-  "mood": ["轻快活泼", "科技感"],
-  "position": ["开头", "段落切换"],
+  "genres": [
+   "宣传广告",
+   "产品发布片"
+  ],
+  "mood": [
+   "轻快活泼",
+   "科技感"
+  ],
+  "position": [
+   "开头",
+   "段落切换"
+  ],
   "duration": "0.8–1.2 秒；预览是 1.0 秒。开头慢、越到后面越快（按倍数放大），最后几帧一冲而过。",
-  "pitfalls": "放大的中心必须对着形状的一块实心笔画（预览对的是 T 的竖笔），对着空白处就永远盖不满。按固定速度放大前半段几乎看不出动、后半段突然炸开，要按倍数放大（配方是指数）。字号放到几千像素时逐帧渲染会慢，1080p 更慢。形状从极小开始时头几帧是一个点，像脏点，可以让它从能认出来的大小开始、先停一拍再放大。",
+  "pitfalls": "放大的中心必须对着形状的一块实心笔画（预览对的是 T 的竖笔），对着空白处就永远盖不满。按固定速度放大前半段几乎看不出动、后半段突然炸开，要按倍数放大（配方是指数）。字号放到几千像素时逐帧渲染会慢，1080p 更慢。形状从极小开始时头几帧是一个点，像脏点，可以让它从能认出来的大小开始、先停一拍再放大。 还没验过：没在片子里用过，用户没看过（2026-12-27）。",
   "how": {
-   "ffmpeg": {"note": "自己写的配方。黑底上用 drawtext 画一个白色的字当遮罩，fontsize 写成随时间变的表达式 8*pow(900,pow(clip((t-1.5)/1.0,0,1),1.5))：从 8 像素放大 900 倍，1.5 是开始的秒数（= 第一段时长 2.5 − 转场时长 1.0），1.0 是时长，1.5 让它先慢后快。y_align=baseline 加 y='180+0.33*字号' 把字的竖笔中段钉在画面中心（180 是画面高的一半，0.33 是 T 的竖笔中点离基线的高度，换别的字要重新量），x 居中。然后和 tf-luma-wipe 一样：两段视频 tpad 补齐、三路转 gbrp、maskedmerge。要用 logo 图片：把 drawtext 换成黑底白色 logo 图，用 scale 的 eval=frame 逐帧放大再 crop 回原尺寸（这个变体本机没跑）。"},
-   "gl": ["StarWipe", "HeartWipe"],
+   "ffmpeg": {
+    "note": "自己写的配方。黑底上用 drawtext 画一个白色的字当遮罩，fontsize 写成随时间变的表达式 8*pow(900,pow(clip((t-1.5)/1.0,0,1),1.5))：从 8 像素放大 900 倍，1.5 是开始的秒数（= 第一段时长 2.5 − 转场时长 1.0），1.0 是时长，1.5 让它先慢后快。y_align=baseline 加 y='180+0.33*字号' 把字的竖笔中段钉在画面中心（180 是画面高的一半，0.33 是 T 的竖笔中点离基线的高度，换别的字要重新量），x 居中。然后和 tf-luma-wipe 一样：两段视频 tpad 补齐、三路转 gbrp、maskedmerge。要用 logo 图片：把 drawtext 换成黑底白色 logo 图，用 scale 的 eval=frame 逐帧放大再 crop 回原尺寸（这个变体本机没跑）。"
+   },
+   "gl": [
+    "StarWipe",
+    "HeartWipe"
+   ],
    "gl_note": "gl-transitions 里有 StarWipe.glsl（星形放大，Ben Lucas，MIT）和 HeartWipe.glsl（爱心放大，gre，MIT），2026-12-27 核过仓库里有、读过文件头，本机没渲。",
    "editor": "剪映：「画面 > 蒙版」里有圆形、矩形、星形、爱心和文字蒙版，蒙版的位置和大小能打关键帧（剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查）：把下一段放在上层，加蒙版，对大小打关键帧从小放到盖满；实际操作本机没试过。CapCut：官方页列的转场分类里有 Mask 一类（capcut.com/tools/free-video-transitions ，同日查），里面具体有哪些未核实。PR：位置未核实；常见做法是用文字或形状图层做轨道遮罩，对缩放打关键帧。",
-   "prompt": {"cn": "画面中央出现一个发光的字母形状的开口，镜头向前推进穿过这个开口，进入另一个场景。", "en": "A letter-shaped opening appears in the center of the frame; the camera pushes forward through the opening into a different scene.", "note": "没在模型上试过。视频模型很难保证形状是指定的字标，要准就后期做。"}
+   "prompt": {
+    "cn": "画面中央出现一个发光的字母形状的开口，镜头向前推进穿过这个开口，进入另一个场景。",
+    "en": "A letter-shaped opening appears in the center of the frame; the camera pushes forward through the opening into a different scene.",
+    "note": "没在模型上试过。视频模型很难保证形状是指定的字标，要准就后期做。"
+   }
   },
   "sound": "由低到高的「呼——」上扬音，盖满的那一下落一声重音。",
-  "sources": [{"key": "ffmpeg"}, {"key": "own"}, {"key": "gl-transitions"}],
-  "related": ["tf-iris", "tf-circle-match-iris", "tf-zoom-through", "tf-luma-wipe", "fx-text-mask-video", "tf-doorway"],
-  "see_also": [{"id": "hfpart-type-match-cut", "why": "要的是两个画面里的文字对位切换，不是穿过文字，看这张"}]
+  "sources": [
+   {
+    "key": "ffmpeg"
+   },
+   {
+    "key": "own"
+   },
+   {
+    "key": "gl-transitions"
+   }
+  ],
+  "related": [
+   "tf-iris",
+   "tf-circle-match-iris",
+   "tf-zoom-through",
+   "tf-luma-wipe",
+   "fx-text-mask-video",
+   "tf-doorway"
+  ],
+  "see_also": [
+   {
+    "id": "hfpart-type-match-cut",
+    "why": "要的是两个画面里的文字对位切换，不是穿过文字，看这张"
+   }
+  ]
  },
  {
   "id": "tf-page-curl",
   "name_cn": "翻页（卷角翻走）",
   "name_en": "Page curl / Page peel",
-  "aliases": ["翻页", "卷页", "页面剥落", "卷角", "撕页", "翻页转场", "page curl", "page peel", "page turn"],
+  "aliases": [
+   "翻页",
+   "卷页",
+   "页面剥落",
+   "卷角",
+   "撕页",
+   "翻页转场",
+   "page curl",
+   "page peel",
+   "page turn"
+  ],
   "kind": "转场",
   "type": "风格化转场",
   "level": "进阶",
@@ -251,28 +608,65 @@
   "feel": "翻书、翻相册、翻日历；怀旧、手工、讲故事。",
   "use_when": "内容本身和「纸、书、册子、日历、菜单」有关：品牌故事的章节、产品手册、前后年份对比。儿童、文创、出版、教育类的广告。一条片子里用同一种翻法翻几页，当作叙事的线。",
   "avoid_when": "科技、汽车、数码这类要现代感的片子：翻页一出来就像十几年前的幻灯片软件。快节奏段落：翻一次要 1 秒左右。竖屏里卷角占的面积很大，要先看效果。",
-  "genres": ["宣传广告"],
-  "mood": ["复古怀旧", "轻快活泼"],
-  "position": ["段落切换"],
+  "genres": [
+   "宣传广告"
+  ],
+  "mood": [
+   "复古怀旧",
+   "轻快活泼"
+  ],
+  "position": [
+   "段落切换"
+  ],
   "duration": "0.8–1.2 秒；预览是 1.1 秒。太快看不出是翻页。",
-  "pitfalls": "这是辨识度最高的「过时转场」之一，用不好最显廉价；只在内容真的和翻页有关时用。纸背是着色器按旧画面算出来的灰白色，颜色和阴影在这个着色器里是写死的，调不了。翻的过程中旧画面被弯曲拉伸，画面上有字会变形。翻页方向是固定的（右上往左下），要别的方向得先把两段画面镜像、翻完再镜像回来（没试过）。",
+  "pitfalls": "这是辨识度最高的「过时转场」之一，用不好最显廉价；只在内容真的和翻页有关时用。纸背是着色器按旧画面算出来的灰白色，颜色和阴影在这个着色器里是写死的，调不了。翻的过程中旧画面被弯曲拉伸，画面上有字会变形。翻页方向是固定的（右上往左下），要别的方向得先把两段画面镜像、翻完再镜像回来（没试过）。 还没验过：没在片子里用过，用户没看过（2026-12-27）。",
   "how": {
-   "gl": ["InvertedPageCurl"],
+   "gl": [
+    "InvertedPageCurl"
+   ],
    "gl_note": "预览是用 gl-transitions 的 InvertedPageCurl.glsl 在本机 Chrome 的 WebGL 里渲的（tools/render_gl.py）。这个文件的许可证是 BSD 3 Clause（Hewlett-Packard，2010），和仓库里别的 MIT 文件不同：可以商用，但分发着色器源码或带着它的程序时要保留文件头的版权声明和免责条款，本库 tools/gl/InvertedPageCurl.glsl 原样保留了文件头。它没有可调参数。ffmpeg 的 xfade 里没有翻页。",
    "remotion": "@remotion/transitions 的源码目录里有 flip 和 book-flip（只核过目录名），没有卷角式的翻页；要卷角得自己把这个着色器接进去。本机没跑过。",
    "editor": "PR：听说有「页面剥落（Page Peel）」一类过渡，位置未核实、新版本里还在不在未核实（Adobe 帮助页 2026-12-27 返回 403，没打开）。CapCut：官方页列的 13 个转场分类里没有叫翻页的一类（capcut.com/tools/free-video-transitions ，同日查），别的分类里有没有翻页转场未核实。剪映中国版未核实。"
   },
   "sound": "一声翻纸的「哗啦」，落在卷到一半的时候。",
-  "preview": {"note": "预览是用 gl-transitions 的 InvertedPageCurl 着色器渲的，不是 ffmpeg。"},
-  "sources": [{"key": "gl-transitions"}, {"key": "own"}],
-  "related": ["tf-book-flip", "tf-cube", "tf-wipe", "tf-doorway"],
-  "see_also": [{"id": "hf-transitions-3d", "why": "代码渲染做片时的 3D 翻转类转场合集"}]
+  "preview": {
+   "note": "预览是用 gl-transitions 的 InvertedPageCurl 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-book-flip",
+   "tf-cube",
+   "tf-wipe",
+   "tf-doorway"
+  ],
+  "see_also": [
+   {
+    "id": "hf-transitions-3d",
+    "why": "代码渲染做片时的 3D 翻转类转场合集"
+   }
+  ]
  },
  {
   "id": "tf-book-flip",
   "name_cn": "翻书（沿中缝翻页）",
   "name_en": "Book flip",
-  "aliases": ["翻书", "书页翻转", "对开翻页", "中缝翻页", "相册翻页", "book flip", "book page turn", "page flip"],
+  "aliases": [
+   "翻书",
+   "书页翻转",
+   "对开翻页",
+   "中缝翻页",
+   "相册翻页",
+   "book flip",
+   "book page turn",
+   "page flip"
+  ],
   "kind": "转场",
   "type": "风格化转场",
   "level": "进阶",
@@ -280,22 +674,52 @@
   "feel": "翻相册、翻杂志、翻画册；比卷角翻页规整、安静。",
   "use_when": "画册、相册、杂志、菜单、产品目录式的内容：一页一个产品或一个场景。回顾类的片子（年度回顾、品牌历程）一页页翻。两段画面本来就是左右对称构图时最好看。",
   "avoid_when": "主体在画面正中间：中缝正好把人或产品劈成两半，翻的时候很别扭（预览里右边的人就被中缝切到）。现代感、快节奏的片子。竖屏：左右两半太窄，翻页感弱。",
-  "genres": ["宣传广告"],
-  "mood": ["复古怀旧", "柔和抒情"],
-  "position": ["段落切换"],
+  "genres": [
+   "宣传广告"
+  ],
+  "mood": [
+   "复古怀旧",
+   "柔和抒情"
+  ],
+  "position": [
+   "段落切换"
+  ],
   "duration": "1–1.5 秒；预览是 1.2 秒。",
-  "pitfalls": "中缝的位置固定在画面正中，构图要给它让位：主体放左半或右半。翻到一半时页是立着的，画面中间有一条很窄的竖带，定格在这一帧会像坏帧。前后两段明暗差别大时，翻页背面的明暗变化会显得脏。只有从右往左一个方向。",
+  "pitfalls": "中缝的位置固定在画面正中，构图要给它让位：主体放左半或右半。翻到一半时页是立着的，画面中间有一条很窄的竖带，定格在这一帧会像坏帧。前后两段明暗差别大时，翻页背面的明暗变化会显得脏。只有从右往左一个方向。 还没验过：没在片子里用过，用户没看过（2026-12-27）。",
   "how": {
-   "gl": ["BookFlip"],
+   "gl": [
+    "BookFlip"
+   ],
    "gl_note": "预览是用 gl-transitions 的 BookFlip.glsl（作者 hong，MIT）在本机 Chrome 的 WebGL 里渲的（tools/render_gl.py），参数用的默认值：perspective 0.5（透视强度）、shading 0.6（背光变暗和投影）、curl 0.5（页边弯多少），都是 0–1，在 data/gl_recipes.json 的 params 里改。ffmpeg 的 xfade 里没有翻书。",
    "remotion": "@remotion/transitions 的源码目录里有 book-flip（只核过目录名，本机没跑过，长得是不是一样没比过）。",
-   "hyperframes": ["hf-transitions-3d"],
+   "hyperframes": [
+    "hf-transitions-3d"
+   ],
    "editor": "剪映 / CapCut：有没有翻书类转场、叫什么未核实（CapCut 官方页列的转场分类里没有翻页一类，2026-12-27 查）。PR：位置未核实。"
   },
   "sound": "厚纸翻过去的一声「唰——啪」，落页时轻轻一下。",
-  "preview": {"note": "预览是用 gl-transitions 的 BookFlip 着色器渲的，不是 ffmpeg。"},
-  "sources": [{"key": "gl-transitions"}, {"key": "own"}],
-  "related": ["tf-page-curl", "tf-cube", "tf-barn-door", "tf-swap"],
-  "see_also": [{"id": "hf-split-flap-board", "why": "要的是机场翻牌屏那种一格格翻的文字，不是整页翻，看这张"}]
+  "preview": {
+   "note": "预览是用 gl-transitions 的 BookFlip 着色器渲的，不是 ffmpeg。"
+  },
+  "sources": [
+   {
+    "key": "gl-transitions"
+   },
+   {
+    "key": "own"
+   }
+  ],
+  "related": [
+   "tf-page-curl",
+   "tf-cube",
+   "tf-barn-door",
+   "tf-swap"
+  ],
+  "see_also": [
+   {
+    "id": "hf-split-flap-board",
+    "why": "要的是机场翻牌屏那种一格格翻的文字，不是整页翻，看这张"
+   }
+  ]
  }
 ]
