@@ -44,8 +44,10 @@ def handle(req):
         return {"tools": TOOLS}
     if m == "tools/call":
         try:
-            r = CALL[p["name"]](**(p.get("arguments") or {}))
-            return {"content": [{"type": "text", "text": json.dumps(r, ensure_ascii=False, indent=1)}]}
+            a = p.get("arguments") or {}
+            r = CALL[p["name"]](**a)
+            if p["name"] == "search_fx": r = S.sou.finish(r, a.get("query", ""))
+            return {"content": [{"type": "text", "text": S.sou.dump(r)}]}
         except Exception as e:
             return {"content": [{"type": "text", "text": f"出错：{e!r}"}], "isError": True}
     if m == "ping":

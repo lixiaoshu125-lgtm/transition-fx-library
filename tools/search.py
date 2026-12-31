@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sou  # noqa: E402  搜索词怎么配、搜不到怎么说（七个库共用的做法，2026-12-22）
+sou.LIB = "转场"
 
 ROOT = Path(__file__).resolve().parents[1]
 ONLINE = "https://lixiaoshu125-lgtm.github.io/transition-fx-library/"  # 在线版，不用开本机服务，#卡号 直接跳到那张卡
@@ -60,6 +61,7 @@ def _keep(e, f):
 def run(query="", kind=None, type=None, genre=None, mood=None, position=None, way=None):
     """返回完整结果：命中的条目（带「中了」）、总数、说明。命令行和插件都用它。"""
     L = lib()
+    genre = sou.fit(genre, L, lambda e: e.get("genres"))
     f = {"kind": kind, "type": type, "genre": genre, "mood": mood, "position": position, "way": way}
     for arg, key, mode in FILTERS:  # 筛选词填错：列出能填的
         bad = sou.check_filter(arg, f.get(arg), L, lambda e, k=key: e.get(k), mode)

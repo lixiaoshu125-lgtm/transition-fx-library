@@ -7,6 +7,9 @@ import datetime, json, sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sou  # noqa: E402  总表：通用名、片种（原件在 repos\\ziyuanku-zongbiao，2026-12-31）
+
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = ["转场", "特效"]
 TYPES = {"转场": ["剪切", "叠化与淡变", "推移与擦除", "缩放与模糊", "风格化转场"],
@@ -95,7 +98,8 @@ def main():
     items.sort(key=lambda e: (KINDS.index(e["kind"]) if e["kind"] in KINDS else 9,
                               TYPES.get(e["kind"], []).index(e["type"]) if e["type"] in TYPES.get(e["kind"], []) else 9,
                               LEVELS.index(e["level"]) if e["level"] in LEVELS else 9))
-    meta = {"total": len(items), "kinds": KINDS, "types": TYPES, "genres": GENRES, "moods": MOODS, "positions": POSITIONS,
+    problems += sou.unify("转场", items)
+    meta = {"total": len(items), "kinds": KINDS, "types": TYPES, "genres": list(dict.fromkeys(map(sou.genre, GENRES))), "moods": MOODS, "positions": POSITIONS,
             "ways": WAYS, "levels": LEVELS, "built": datetime.date.today().isoformat()}
     (ROOT / "library.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "site" / "library.js").write_text(
