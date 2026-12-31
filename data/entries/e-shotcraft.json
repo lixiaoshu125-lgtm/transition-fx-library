@@ -121,7 +121,7 @@
   "see_also": [
    {
     "id": "hf-flash-through-white",
-    "why": "HyperFrames 里的白闪交叉转场零件，可当冲白那一段的起点"
+    "why": "HyperFrames 里的闪白转场零件，可当冲白那一段的起点"
    }
   ],
   "user_notes": []
@@ -184,11 +184,11 @@
   "see_also": [
    {
     "id": "hf-sdf-iris",
-    "why": "HyperFrames 里的圆形光圈转场，可当光圈部分的起点"
+    "why": "HyperFrames 里的圈入圈出，可当光圈部分的起点"
    },
    {
     "id": "hfpart-iris-reveal",
-    "why": "圆形光圈揭示零件"
+    "why": "圈入圈出零件"
    },
    {
     "id": "hf-avatar-match-cut",
