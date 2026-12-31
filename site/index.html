@@ -120,21 +120,24 @@ function drawRefs(){
  document.getElementById('refs').innerHTML=Object.entries(g).map(([k,v])=>`<h3>${esc(k)}（${v.length}）</h3><div class="reft">`+v.map(r=>`<a href="${r.url}" target="_blank" rel="noopener">${esc(r.name_cn)}<small>${esc(r.name_en)} · ${esc(r.id)}</small></a>`).join('')+'</div>').join('')}
 function code(t){return `<pre><button class="cp">复制</button><code>${esc(t)}</code></pre>`}
 function refLink(id,why){const r=refBy[id];return r?`<div class="src">→ <a href="${r.url}" target="_blank" rel="noopener">${esc(r.name_cn)}</a>（${esc(r.lib)}，卡号 ${esc(id)}）${why?'：'+esc(why):''}</div>`:''}
-function open(id){
- const e=L.find(x=>x.id===id);if(!e)return;const h=e.how||{};let how='';
- if(h.ffmpeg){const f=h.ffmpeg;how+=`<div class="how"><div class="h">ffmpeg${f.tested?'<small>✓ 这段在本机跑通，左边预览就是它渲的</small>':''}</div>${f.xfade?`<div>xfade 转场名：<b>${esc(f.xfade)}</b></div>`:''}${f.filter?code('ffmpeg '+f.inputs.map(n=>'-i '+n+'.mp4').join(' ')+' -filter_complex "'+f.filter+'" -map "[out]" out.mp4'):''}${f.note?`<div>${esc(f.note)}</div>`:''}</div>`}
- if(h.gl)how+=`<div class="how"><div class="h">gl-transitions</div>转场名：<b>${h.gl.map(esc).join('、')}</b>　<a href="https://gl-transitions.com/" target="_blank" rel="noopener">去官网看预览</a><div class="note">${h.gl_tested?'✓ 左边预览就是用 '+esc(h.gl_tested)+' 这个着色器在本机浏览器里渲的（tools/render_gl.py）。':'名字核过仓库里有，本机没渲过。'}${h.gl_note?' '+esc(h.gl_note):''}</div></div>`;
+function howHtml(h,where){let how='';
+ if(h.ffmpeg){const f=h.ffmpeg;how+=`<div class="how"><div class="h">ffmpeg${f.tested?'<small>✓ 这段在本机跑通，${where}的预览就是它渲的</small>':''}</div>${f.xfade?`<div>xfade 转场名：<b>${esc(f.xfade)}</b></div>`:''}${f.filter?code('ffmpeg '+f.inputs.map(n=>'-i '+n+'.mp4').join(' ')+' -filter_complex "'+f.filter+'" -map "[out]" out.mp4'):''}${f.note?`<div>${esc(f.note)}</div>`:''}</div>`}
+ if(h.gl)how+=`<div class="how"><div class="h">gl-transitions</div>转场名：<b>${h.gl.map(esc).join('、')}</b>　<a href="https://gl-transitions.com/" target="_blank" rel="noopener">去官网看预览</a><div class="note">${h.gl_tested?'✓ '+where+'的预览就是用 '+esc(h.gl_tested)+' 这个着色器在本机浏览器里渲的（tools/render_gl.py）。':'名字核过仓库里有，本机没渲过。'}${h.gl_note?' '+esc(h.gl_note):''}</div></div>`;
  if(h.remotion)how+=`<div class="how"><div class="h">Remotion</div>${esc(h.remotion)}</div>`;
  if(h.code_note)how+=`<div class="how"><div class="h">代码做法（HyperFrames / 其它框架）要点</div>${esc(h.code_note)}</div>`;
  if(h.hyperframes)how+=`<div class="how"><div class="h">HyperFrames 零件（到视频风格图鉴看）</div>${h.hyperframes.map(i=>refLink(i)).join('')}</div>`;
  if(h.editor)how+=`<div class="how"><div class="h">剪辑软件里（剪映 / PR）</div>${esc(h.editor)}</div>`;
  if(h.prompt)how+=`<div class="how"><div class="h">交给视频模型的提示词</div>${code(h.prompt.cn)}${code(h.prompt.en)}${h.prompt.note?`<div class="note">${esc(h.prompt.note)}</div>`:''}</div>`;
+ return how}
+function open(id){
+ id=(M.redirect||{})[id]||id;const e=L.find(x=>x.id===id);if(!e)return;const how=howHtml(e.how||{},'左边');
  const row=(k,v,c)=>v&&v.length?`<div class="row ${c||''}"><b>${k}</b>${esc(Array.isArray(v)?v.join('、'):v)}</div>`:'';
  document.getElementById('box').innerHTML=`<button class="x" id="x">关闭</button><h2>${esc(e.name_cn)}</h2><div class="en">${esc(e.name_en)}　·　${esc(e.kind)} / ${esc(e.type)}　·　${esc(e.level)}　·　${esc(e.id)}</div>
  <div class="cols"><div>${e.preview?`<video src="${e.preview.video}" poster="${e.preview.poster}" muted loop autoplay playsinline controls></video>`:''}<div class="note">${esc(e.preview&&e.preview.note||'预览用本机 ffmpeg 渲的，素材是开放电影片段（CC BY，Blender Foundation），只看效果怎么动。')}</div>
  ${row('长什么样',e.summary)}${row('观众的感觉',e.feel)}${row('别名',e.aliases)}</div>
  <div>${row('什么时候用',e.use_when,'yes')}${row('什么时候别用',e.avoid_when,'no')}${row('新手常见翻车点',e.pitfalls,'no')}${row('适合的片种',e.genres)}${row('用在片子哪',e.position)}${row('情绪',e.mood)}${row('建议时长',e.duration)}${row('配什么声音',e.sound)}</div></div>
  <h4>怎么做出来</h4>${how}
+ ${(e.variants||[]).map(v=>`<h4>另一种做法：${esc(v.name_cn)}（${esc(v.name_en)}，旧卡号 ${esc(v.id)}，效果一样所以并进来）</h4>${v.preview?`<video src="${v.preview.video}" poster="${v.preview.poster}" muted loop playsinline controls preload="none" style="max-width:360px;width:100%"></video>`:''}${row('建议时长',v.duration)}${row('翻车点',v.pitfalls,'no')}${howHtml(v.how||{},'上面')}`).join('')}
  ${e.see_also.length?`<h4>别的库里相关的</h4>${e.see_also.map(s=>refLink(s.id,s.why)).join('')}`:''}
  ${e.related.length?`<h4>本库里相近的</h4><div class="f">${e.related.map(i=>{const r=L.find(x=>x.id===i);return r?`<span data-go="${i}">${esc(r.name_cn)}</span>`:''}).join('')}</div>`:''}
  ${(e.take||[]).length?`<h4>拿走这个</h4>${e.take.map(k=>`<div class="src"><b>${esc(k['样']||'')}</b>（${esc(k['给']||'')}）${esc(k['文']||'')}${k['出自']?`　出自：${esc(k['出自'])}`:''}</div>`).join('')}`:''}

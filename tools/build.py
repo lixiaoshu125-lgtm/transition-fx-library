@@ -1,7 +1,7 @@
 """合库：data/entries/*.json → library.json + site/library.js，并检查字段。
 用法：python -I -X utf8 tools/build.py
 还会合进：data/recipes.json（本机跑通的 ffmpeg 配方 → how.ffmpeg.filter）、data/refs.json（别的库里已有的条目，只留引用）、
-data/sources.json（来源和许可证）、data/user_notes.json（用户意见，按卡号挂）、data/tested.json（验过没 / 拿走这个 / 考出来的别用，按卡号挂）。
+data/sources.json（来源和许可证）、data/user_notes.json（用户意见，按卡号挂）、data/merge.json（重复的卡并进主卡）、data/tested.json（验过没 / 拿走这个 / 考出来的别用，按卡号挂）。
 """
 import datetime, json, sys
 from collections import Counter
@@ -86,6 +86,24 @@ def main():
             if tk.get("avoid") and tk["avoid"] not in e["avoid_when"]: e["avoid_when"] = e["avoid_when"].rstrip() + " " + tk["avoid"]
             e["src_file"] = f.name
             items.append(e)
+    # 合并：同一个效果出现两次的并成一张（data/merge.json），被并的留在主卡的 variants 里当另一种做法（2026-12-31）
+    by, redirect = {e["id"]: e for e in items}, {}
+    for head, cfg in load("merge.json", {}).items():
+        if head.startswith("_"): continue
+        c = by.get(head)
+        if not c: problems.append(f"merge.json: 没有主卡 {head}"); continue
+        for m in cfg["merge"]:
+            v = by.get(m)
+            if not v or m in redirect or m == head: problems.append(f"merge.json: {head} 要并的 {m} 不存在或已被并"); continue
+            redirect[m] = head
+            c.setdefault("variants", []).append({"why": cfg.get("why", ""), **{k: v[k] for k in ("id", "name_cn", "name_en", "summary", "use_when", "avoid_when", "duration", "pitfalls", "how", "ways", "sound", "preview") if v.get(k)}})
+            c["aliases"] = list(dict.fromkeys((c.get("aliases") or []) + [v["name_cn"], v["name_en"], *(v.get("aliases") or [])]))
+            for k in ("genres", "mood", "position", "sources", "see_also", "related", "read_more", "take", "tested", "user_notes"):
+                c[k] = c[k] + [x for x in v.get(k) or [] if x not in c[k]]
+            c["ways"] = [w for w in WAYS if w in c["ways"] + v["ways"]]
+    items = [e for e in items if e["id"] not in redirect]
+    for e in items:
+        e["related"] = [r for r in dict.fromkeys(redirect.get(r, r) for r in e["related"]) if r != e["id"]]
     ids = {e["id"] for e in items}
     ref_ids = {r["id"] for r in refs}
     for e in items:
@@ -100,7 +118,7 @@ def main():
                               LEVELS.index(e["level"]) if e["level"] in LEVELS else 9))
     problems += sou.unify("转场", items)
     meta = {"total": len(items), "kinds": KINDS, "types": TYPES, "genres": list(dict.fromkeys(map(sou.genre, GENRES))), "moods": MOODS, "positions": POSITIONS,
-            "ways": WAYS, "levels": LEVELS, "built": datetime.date.today().isoformat()}
+            "ways": WAYS, "levels": LEVELS, "redirect": redirect, "built": datetime.date.today().isoformat()}
     (ROOT / "library.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "site" / "library.js").write_text(
         "window.LIB=" + json.dumps(items, ensure_ascii=False) + ";\nwindow.REFS=" + json.dumps(refs, ensure_ascii=False)
@@ -111,6 +129,7 @@ def main():
     (ROOT / "site" / "library.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
     (ROOT / "site" / "refs.json").write_text(json.dumps(refs, ensure_ascii=False), encoding="utf-8")
     (ROOT / "site" / "sources.json").write_text(json.dumps(sources, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "site" / "redirect.json").write_text(json.dumps(redirect, ensure_ascii=False), encoding="utf-8")
     kc = Counter(e["kind"] for e in items)
     idx = "\n".join(f"- {e['id']}｜{e['name_cn']}（{e['name_en']}）｜{e['kind']} / {e['type']}｜{e['summary'].split('预览：')[0].strip()}｜验过没：{e['tested_brief']}" for e in items)
     (ROOT / "site" / "llms.txt").write_text(
@@ -124,7 +143,7 @@ def main():
         f"- 提示词都没在视频模型上试过；剪辑软件里的位置标了「位置未核实」的是凭经验写的。\n- 剪映 / CapCut 自带特效转场不要默认能商用，见 sources.json 的「不收」。\n\n## 全部条目\n{idx}\n",
         encoding="utf-8")
     (ROOT / "data" / "build-problems.txt").write_text("\n".join(problems), encoding="utf-8")
-    print(f"共 {len(items)} 条：", dict(Counter(e["kind"] for e in items)), f"；别的库的引用 {len(refs)} 条")
+    print(f"共 {len(items)} 条：", dict(Counter(e["kind"] for e in items)), f"；另有 {len(redirect)} 条重复的并进了主卡；别的库的引用 {len(refs)} 条")
     print(f"问题 {len(problems)} 条" + ("（见 data/build-problems.txt）" if problems else ""))
     for p in problems[:30]: print("  -", p)
 

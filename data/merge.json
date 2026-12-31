@@ -1,0 +1,9 @@
+{
+ "_说明": "只并真正重复的：同一个效果在库里出现两次、名字不同（尺度见运镜库 data/SCHEMA.md 末尾，用户 2026-12-10 定；拿不准就不并）。键是留下的主卡，merge 里的卡号并进去：名字和别名进主卡，做法、预览、翻车点留在主卡的 variants（另一种做法），旧卡号用 get / 网页 #卡号 都会转到主卡。想拆回来把卡号从 merge 里删掉再 build。",
+ "tf-slice-wipe": {
+  "merge": [
+   "tf-window-slices"
+  ],
+  "why": "ffmpeg 的 xfade hrslice 和 gl-transitions 的 WindowSlices 是同一个算法，出来的画面一样，hlslice 只是左右反过来（2026-12-31 逐帧比过）"
+ }
+}

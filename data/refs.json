@@ -501,7 +501,12 @@
   "lib": "视频风格图鉴",
   "group": "HyperFrames 转场零件（代码渲染）",
   "where": "MCP video-style-atlas 的 get_style(\"hfpart-before-after-wipe\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
-  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-before-after-wipe"
+  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-before-after-wipe",
+  "aka": [
+   "前后对比分屏",
+   "Comparison Split",
+   "hfpart-comparison-split"
+  ]
  },
  {
   "id": "hfpart-chromatic-aberration-wipe",
@@ -511,15 +516,6 @@
   "group": "HyperFrames 转场零件（代码渲染）",
   "where": "MCP video-style-atlas 的 get_style(\"hfpart-chromatic-aberration-wipe\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
   "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-chromatic-aberration-wipe"
- },
- {
-  "id": "hfpart-comparison-split",
-  "name_cn": "前后对比分屏",
-  "name_en": "Comparison Split",
-  "lib": "视频风格图鉴",
-  "group": "HyperFrames 转场零件（代码渲染）",
-  "where": "MCP video-style-atlas 的 get_style(\"hfpart-comparison-split\")，或 C:\\Users\\langh\\repos\\video-style-atlas\\catalog.json",
-  "url": "https://lixiaoshu125-lgtm.github.io/video-style-atlas/#hfpart-comparison-split"
  },
  {
   "id": "hfpart-curtain-reveal",

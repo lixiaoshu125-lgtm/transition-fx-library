@@ -302,7 +302,7 @@
   "how": {
    "ffmpeg": {
     "xfade": "hlslice / hrslice / vuslice / vdslice（四个方向）",
-    "note": "配方是 hlslice、0.6 秒、offset=1.9。四个方向换名字即可。切片的条数、错开程度固定，想要自己控制，用 gl-transitions 的 WindowSlices（见「窗格切换」）。"
+    "note": "配方是 hlslice、0.6 秒、offset=1.9。四个方向换名字即可。切片的条数、错开程度固定，想要自己控制，用 gl-transitions 的 WindowSlices（同一个算法，见这张卡的「另一种做法」）。"
    },
    "remotion": "没有同名内置；自己用 N 个相同的 <div> 各自 clipPath 一条，用 interpolate 给每条不同的延迟。",
    "hyperframes": [
@@ -1132,12 +1132,12 @@
    "段落切换"
   ],
   "duration": "0.6–1 秒（15–24 帧）；预览是 0.9 秒。",
-  "pitfalls": "条数太多（几十条）会变成噪点，太少（三四条）又像普通擦除；十来条是比较舒服的数量，改 count 参数时要先出样。竖屏上竖条会变得很窄很高，每条翻起来更像百叶，可以换成横条（需要改着色器，没试）。ffmpeg 里最接近的是 hlslice，但不是同一个东西（见「百叶窗划像」）。",
+  "pitfalls": "条数太多（几十条）会变成噪点，太少（三四条）又像普通擦除；十来条是比较舒服的数量，改 count 参数时要先出样。竖屏上竖条会变得很窄很高，每条翻起来更像百叶，可以换成横条（需要改着色器，没试）。要改条数、错开程度就用这一种；ffmpeg 的 hrslice / hlslice 出来一样，但这两样是固定的。",
   "how": {
    "gl": [
     "WindowSlices"
    ],
-   "gl_note": "Remotion 的 @remotion/transitions 没有同名的。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 WindowSlices.glsl，做法见仓库 tools/render_gl.py。ffmpeg 里最接近的是 xfade 的 hlslice / hrslice（见 tf-slice-wipe），不是同一个效果；xfade-easing 可能有改写版（没试过）。",
+   "gl_note": "Remotion 的 @remotion/transitions 没有同名的。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 WindowSlices.glsl，做法见仓库 tools/render_gl.py。ffmpeg 的 xfade hrslice 和它是同一个算法（条数固定 10、错开程度固定 0.5；2026-12-31 纯色画面逐帧比过，每帧差不到 0.5% 的像素），hlslice 是左右反过来；xfade-easing 可能有改写版（没试过）。",
    "hyperframes": [
     "hf-transitions-grid"
    ],

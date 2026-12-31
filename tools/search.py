@@ -101,6 +101,9 @@ def get(id):
     for e in lib():
         if k in (e["id"].lower(), e["name_cn"].lower(), e["name_en"].lower()) or k in [a.lower() for a in e.get("aliases") or []]:
             return {**e, "看预览": f"{ONLINE}#{e['id']}"}
+    for e in lib():  # 被并进主卡的旧卡号
+        if any(k == v["id"].lower() for v in e.get("variants") or []):
+            return {"旧卡号": f"{id} 已并进 {e['id']}，它那份做法在 variants 里", **e, "看预览": f"{ONLINE}#{e['id']}"}
     return {"错误": f"没有这条：{id}。用 search_fx 搜一下。"}
 
 

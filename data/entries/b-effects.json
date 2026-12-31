@@ -545,7 +545,6 @@
    },
    "remotion": "<AbsoluteFill> 里用 flex 或绝对定位放两个 <OffthreadVideo>，各自 objectFit: 'cover'。",
    "hyperframes": [
-    "hfpart-comparison-split",
     "hfpart-before-after-wipe"
    ],
    "editor": "剪映：把第二段放到画中画轨，两段各自缩放、移动、加蒙版（「画面 > 蒙版」，剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查）裁成半屏；或 特效 > 画面特效 > 分屏（那是把同一画面复制成多格）（特效的位置未核实）。"

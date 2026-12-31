@@ -2111,7 +2111,15 @@
    "切条",
    "blinds",
    "strips",
-   "venetian blinds"
+   "venetian blinds",
+   "窗格切换",
+   "Window slices",
+   "竖条翻转",
+   "窗格擦除",
+   "条带翻转",
+   "百叶翻页",
+   "window blinds",
+   "slices"
   ],
   "kind": "转场",
   "type": "推移与擦除",
@@ -2136,7 +2144,7 @@
   "how": {
    "ffmpeg": {
     "xfade": "hlslice / hrslice / vuslice / vdslice（四个方向）",
-    "note": "配方是 hlslice、0.6 秒、offset=1.9。四个方向换名字即可。切片的条数、错开程度固定，想要自己控制，用 gl-transitions 的 WindowSlices（见「窗格切换」）。",
+    "note": "配方是 hlslice、0.6 秒、offset=1.9。四个方向换名字即可。切片的条数、错开程度固定，想要自己控制，用 gl-transitions 的 WindowSlices（同一个算法，见这张卡的「另一种做法」）。",
     "filter": "[0:v][1:v]xfade=transition=hlslice:duration=0.6:offset=1.9[out]",
     "inputs": [
      "a",
@@ -2163,12 +2171,15 @@
    },
    {
     "key": "own"
+   },
+   {
+    "key": "gl-transitions"
    }
   ],
   "related": [
    "tf-wipe",
-   "tf-window-slices",
-   "tf-wind"
+   "tf-wind",
+   "tf-cube"
   ],
   "read_more": [],
   "ways": [
@@ -2187,7 +2198,41 @@
    }
   ],
   "tested_brief": "进过 1 次考场，没有单独的数",
-  "src_file": "c-transitions2.json"
+  "src_file": "c-transitions2.json",
+  "variants": [
+   {
+    "why": "ffmpeg 的 xfade hrslice 和 gl-transitions 的 WindowSlices 是同一个算法，出来的画面一样，hlslice 只是左右反过来（2026-12-31 逐帧比过）",
+    "id": "tf-window-slices",
+    "name_cn": "窗格切换",
+    "name_en": "Window slices",
+    "summary": "画面被竖条分成十来条窗格，逐条翻成新画面，从一边扫到另一边。预览：桥上两人的画面被竖条分开，一条条翻成城市远景。",
+    "use_when": "数据、排行榜、列表类内容；科技感发布片里切换大章节。想要比普通擦除更有设计感，又不想太花。",
+    "avoid_when": "人脸特写（脸被竖条分开）。文字或界面占满的画面（竖条边缘切到字）。一条片子里不要和别的擦除混用。",
+    "duration": "0.6–1 秒（15–24 帧）；预览是 0.9 秒。",
+    "pitfalls": "条数太多（几十条）会变成噪点，太少（三四条）又像普通擦除；十来条是比较舒服的数量，改 count 参数时要先出样。竖屏上竖条会变得很窄很高，每条翻起来更像百叶，可以换成横条（需要改着色器，没试）。要改条数、错开程度就用这一种；ffmpeg 的 hrslice / hlslice 出来一样，但这两样是固定的。",
+    "how": {
+     "gl": [
+      "WindowSlices"
+     ],
+     "gl_note": "Remotion 的 @remotion/transitions 没有同名的。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 WindowSlices.glsl，做法见仓库 tools/render_gl.py。ffmpeg 的 xfade hrslice 和它是同一个算法（条数固定 10、错开程度固定 0.5；2026-12-31 纯色画面逐帧比过，每帧差不到 0.5% 的像素），hlslice 是左右反过来；xfade-easing 可能有改写版（没试过）。",
+     "hyperframes": [
+      "hf-transitions-grid"
+     ],
+     "editor": "剪映：转场里的「百叶窗」类（位置未核实）。PR：视频过渡 > 擦除 > 百叶窗（Venetian Blinds）（位置未核实）。",
+     "gl_tested": "WindowSlices"
+    },
+    "ways": [
+     "代码框架零件",
+     "剪辑软件里做"
+    ],
+    "sound": "一串依次响起的「嗒嗒嗒」，快而整齐。",
+    "preview": {
+     "video": "media/tf-window-slices.mp4",
+     "poster": "media/tf-window-slices.jpg",
+     "note": "预览是用 gl-transitions 的 WindowSlices 着色器渲的，不是 ffmpeg。"
+    }
+   }
+  ]
  },
  {
   "id": "tf-squeeze",
@@ -2258,80 +2303,6 @@
   "read_more": [],
   "ways": [
    "ffmpeg 命令",
-   "代码框架零件",
-   "剪辑软件里做"
-  ],
-  "see_also": [],
-  "user_notes": [],
-  "take": [],
-  "tested": [],
-  "tested_brief": "没验过",
-  "src_file": "c-transitions2.json"
- },
- {
-  "id": "tf-window-slices",
-  "name_cn": "窗格切换",
-  "name_en": "Window slices",
-  "aliases": [
-   "竖条翻转",
-   "窗格擦除",
-   "条带翻转",
-   "百叶翻页",
-   "window blinds",
-   "slices"
-  ],
-  "kind": "转场",
-  "type": "推移与擦除",
-  "level": "进阶",
-  "summary": "画面被竖条分成十来条窗格，逐条翻成新画面，从一边扫到另一边。预览：桥上两人的画面被竖条分开，一条条翻成城市远景。",
-  "feel": "整齐、有节奏、像一排窗户依次亮起；机械感。",
-  "use_when": "数据、排行榜、列表类内容；科技感发布片里切换大章节。想要比普通擦除更有设计感，又不想太花。",
-  "avoid_when": "人脸特写（脸被竖条分开）。文字或界面占满的画面（竖条边缘切到字）。一条片子里不要和别的擦除混用。",
-  "genres": [
-   "产品宣传片",
-   "产品发布片"
-  ],
-  "mood": [
-   "科技感",
-   "轻快活泼"
-  ],
-  "position": [
-   "段落切换"
-  ],
-  "duration": "0.6–1 秒（15–24 帧）；预览是 0.9 秒。",
-  "pitfalls": "条数太多（几十条）会变成噪点，太少（三四条）又像普通擦除；十来条是比较舒服的数量，改 count 参数时要先出样。竖屏上竖条会变得很窄很高，每条翻起来更像百叶，可以换成横条（需要改着色器，没试）。ffmpeg 里最接近的是 hlslice，但不是同一个东西（见「百叶窗划像」）。",
-  "how": {
-   "gl": [
-    "WindowSlices"
-   ],
-   "gl_note": "Remotion 的 @remotion/transitions 没有同名的。HyperFrames / 浏览器里用 WebGL 跑 gl-transitions 的 WindowSlices.glsl，做法见仓库 tools/render_gl.py。ffmpeg 里最接近的是 xfade 的 hlslice / hrslice（见 tf-slice-wipe），不是同一个效果；xfade-easing 可能有改写版（没试过）。",
-   "hyperframes": [
-    "hf-transitions-grid"
-   ],
-   "editor": "剪映：转场里的「百叶窗」类（位置未核实）。PR：视频过渡 > 擦除 > 百叶窗（Venetian Blinds）（位置未核实）。",
-   "gl_tested": "WindowSlices"
-  },
-  "sound": "一串依次响起的「嗒嗒嗒」，快而整齐。",
-  "preview": {
-   "video": "media/tf-window-slices.mp4",
-   "poster": "media/tf-window-slices.jpg",
-   "note": "预览是用 gl-transitions 的 WindowSlices 着色器渲的，不是 ffmpeg。"
-  },
-  "sources": [
-   {
-    "key": "gl-transitions"
-   },
-   {
-    "key": "own"
-   }
-  ],
-  "related": [
-   "tf-slice-wipe",
-   "tf-wipe",
-   "tf-cube"
-  ],
-  "read_more": [],
-  "ways": [
    "代码框架零件",
    "剪辑软件里做"
   ],
@@ -6450,7 +6421,6 @@
    },
    "remotion": "<AbsoluteFill> 里用 flex 或绝对定位放两个 <OffthreadVideo>，各自 objectFit: 'cover'。",
    "hyperframes": [
-    "hfpart-comparison-split",
     "hfpart-before-after-wipe"
    ],
    "editor": "剪映：把第二段放到画中画轨，两段各自缩放、移动、加蒙版（「画面 > 蒙版」，剪映官网功能页 jianying.com/pc/features/smart-mask/ ，2026-12-27 查）裁成半屏；或 特效 > 画面特效 > 分屏（那是把同一画面复制成多格）（特效的位置未核实）。"
